@@ -1,0 +1,6 @@
+{%- comment -%} A competition's title. Its link covers the whole card or row, and opens the certificate, the project or the post {%- endcomment -%}
+{%- assign a = include.a -%}{%- assign c = nil -%}{%- if a.certificate %}{% assign c = site.data.certificates | where: "title", a.certificate | first %}{% endif -%}
+{%- if c and a.image == nil %}{% assign shot = '/assets/img/certs/' | append: c.image | relative_url %}<a class="whole" data-open-cert href="{{ c.link | default: shot }}" target="_blank" rel="noopener">
+{%- elsif a.project %}<a class="whole" href="{{ '/projects/' | append: a.project | append: '/' | relative_url }}">
+{%- else %}<a class="whole" href="{{ a.post }}" target="_blank" rel="noopener">{% endif -%}
+{{ a.title }}{% include icon.html name="out" %}</a>

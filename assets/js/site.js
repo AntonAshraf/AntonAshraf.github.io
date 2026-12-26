@@ -175,7 +175,7 @@ if (viewer) {
   document.addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     // a whole competition card opens its certificate
-    const c = e.target.closest('[data-cert]') || (e.target.closest('[data-open-cert]') && $('[data-cert]', e.target.closest('.pcard')));
+    const c = e.target.closest('[data-cert]') || (e.target.closest('[data-open-cert]') && $('[data-cert]', e.target.closest('.pcard, .board > li')));
     if (!c) return;
     e.preventDefault();
     all = $$('[data-cert]').filter(x => !x.hidden && x.offsetParent);

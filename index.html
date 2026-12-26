@@ -70,7 +70,7 @@ body_class: home
         <li data-see>
           <span class="rank">{{ a.rank }}</span>
           <div>
-            <h3>{{ a.title }} <span class="year">{{ a.year }}</span></h3>
+            <h3>{% include award-title.html a=a %} <span class="year">{{ a.year }}</span></h3>
             <p>{{ a.detail }}</p>
             {% include award-links.html a=a %}
           </div>
@@ -80,10 +80,10 @@ body_class: home
       <p class="more"><a class="btn btn-line" href="{{ '/competitions/' | relative_url }}">All {{ site.data.awards.size }} competitions</a></p>
     </div>
     <div class="results-photos">
-      <figure>{% include photo.html image="../media/arab-winner.webp" alt="Ducky Cart named first place winner of the 2025 Arab IoT and AI Challenge, on stage in Dubai" %}<figcaption>Arab IoT &amp; AI Challenge, first place, 2025</figcaption></figure>
-      <figure>{% include photo.html image="../media/egypt-winner.webp" alt="The team on stage at the Egypt IoT and AI Challenge finals with the first place check" %}<figcaption>Egypt IoT &amp; AI Challenge, first place, 2025</figcaption></figure>
+      <figure><a href="{{ '/competitions/' | relative_url }}">{% include photo.html image="../media/arab-winner.webp" alt="Ducky Cart named first place winner of the 2025 Arab IoT and AI Challenge, on stage in Dubai" %}</a><figcaption>Arab IoT &amp; AI Challenge, first place, 2025</figcaption></figure>
+      <figure><a href="{{ '/competitions/' | relative_url }}">{% include photo.html image="../media/egypt-winner.webp" alt="The team on stage at the Egypt IoT and AI Challenge finals with the first place check" %}</a><figcaption>Egypt IoT &amp; AI Challenge, first place, 2025</figcaption></figure>
       <figure><a href="https://youtu.be/5Nz7k-L29yA?t=744" target="_blank" rel="noopener">{% include photo.html image="../media/tv-interview.webp" alt="The Ducky Cart interview on Al-Hayat TV. Opens the video" %}</a><figcaption>Interview on Al-Hayat TV, 2025</figcaption></figure>
-      <figure>{% include photo.html image="../media/hack24.webp" alt="The Hack24 finalists on stage with the second place check" %}<figcaption>Hack24, second place, 2024</figcaption></figure>
+      <figure><a href="{{ '/competitions/' | relative_url }}">{% include photo.html image="../media/hack24.webp" alt="The Hack24 finalists on stage with the second place check" %}</a><figcaption>Hack24, second place, 2024</figcaption></figure>
     </div>
   </div>
 </section>
