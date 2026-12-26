@@ -4,14 +4,14 @@ import { stage, loop, C, clamp, lerp, all, bind, calm, auto } from './kit.js';
 export function mount(el) {
   const q = bind(el), s = stage(q.stage, w => w < 560 ? [620, 420] : [860, 540]), { c } = s;
   const pin = { green: 0, red: 0, blue: 0, buzzer: 0, fan: 0, door: 0 }, NAMES = { green: 'Green LED', red: 'Red LED', blue: 'Blue LED', buzzer: 'Buzzer', fan: 'Fan', door: 'Door servo' };
-  let card = null, fire = false, thief = false, busy = false, door = 0, spin = 0, speed = 0, t = 0, cardT = 0, walker = 0;
-  const sleep = ms => new Promise(r => setTimeout(r, ms)), lcd = (a, b = '') => { q.lcd.textContent = a + '\n' + b; };
+  let card = null, fire = false, thief = false, busy = false, door = 0, spin = 0, speed = 0, t = 0, cardT = 0, walker = 0, turn = 0;
+  const HALT = {}, sleep = ms => { const mine = turn; return new Promise((ok, no) => setTimeout(() => mine === turn ? ok() : no(HALT), ms)); }, lcd = (a, b = '') => { q.lcd.textContent = a + '\n' + b; };
   const set = o => { Object.assign(pin, o); q.pins.innerHTML = Object.keys(NAMES).map(k => `<li${pin[k] ? '' : ' data-off'}><span>${NAMES[k]}</span><span>${k === 'door' ? (pin.door ? 'open' : 'closed') : pin[k] ? 'on' : 'off'}</span></li>`).join(''); };
   const buttons = () => { q.fire.textContent = fire ? 'Put out the fire' : 'Light a fire'; q.fire.setAttribute('aria-pressed', fire); };
   const idle = () => { set({ green: 0, red: 0, blue: 0, buzzer: 0, fan: 0, door: 0 }); lcd('  Happy House'); };
 
-  async function run() {
-    if (busy) return; busy = true;
+  async function run() { if (busy) return; busy = true; try { await work(); busy = false; } catch (e) { if (e !== HALT) throw e; } }
+  async function work() {
     while (card || fire || thief) {
       if (card) {
         const n = card; cardT = 1; lcd(' Card Detected!', '   ' + n); await sleep(1500);
@@ -22,8 +22,9 @@ export function mount(el) {
       if (fire) { set({ blue: 1, fan: 1, buzzer: 1 }); lcd('Fire Alarm!', 'Evacuate Now!'); while (fire && !card && !thief) await sleep(120); idle(); }
       if (thief) { lcd('Thief detected!!', 'Call 911'); for (let i = 0; i < 3; i++) { set({ green: 1, red: 1, blue: 1, buzzer: 1 }); await sleep(280); set({ green: 0, red: 0, blue: 0, buzzer: 0 }); await sleep(180); } await sleep(700); thief = false; idle(); }
     }
-    busy = false;
   }
+  // the visitor took over: drop whatever the auto play was doing, keep a fire burning
+  const handOver = () => { turn++; busy = false; card = null; thief = false; walker = cardT = 0; idle(); if (fire) run(); };
   q.known.onclick = () => { card = card || '1234567890'; run(); }; q.unknown.onclick = () => { card = card || '2718281828'; run(); };
   q.fire.onclick = () => { fire = !fire; buttons(); run(); }; q.laser.onclick = () => { thief = true; walker = 1; run(); };
 
@@ -69,5 +70,5 @@ export function mount(el) {
   auto(el, async hold => {
     await hold(700); q.known.onclick(); await rest(hold); q.unknown.onclick(); await rest(hold);
     q.fire.onclick(); await hold(3400); q.fire.onclick(); await rest(hold); q.laser.onclick(); await rest(hold);
-  }, () => { if (fire) q.fire.onclick(); });
+  }, handOver);
 }

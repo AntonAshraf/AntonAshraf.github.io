@@ -3,6 +3,7 @@ title: Fanzawy
 year: 2024
 type: Mobile
 summary: A football app for finding players and teams, with profiles, statistics and Google sign-in.
+why: "Matches, tables and players in one place, with favorites saved to your account."
 repo: https://github.com/Abdelmalek-Osama/football-application
 role: Developer
 team: Course project

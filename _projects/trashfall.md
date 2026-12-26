@@ -3,6 +3,11 @@ title: TrashFall
 year: 2024
 type: Games and VR
 summary: A 2D arcade game drawn from scratch in OpenGL. Catch the falling trash before it hits the ground.
+why: "Drawing, movement and collisions that a game engine normally handles, all written by hand."
+download: https://github.com/AntonAshraf/TrashFall-game/releases/download/v1.0.0/TrashFall.zip
+download_note: 35 MB
+links:
+  - { icon: image, label: Screenshots, url: "https://github.com/AntonAshraf/TrashFall-game#screenshots" }
 demo: trashfall
 repo: https://github.com/AntonAshraf/TrashFall-game
 role: Game and graphics code

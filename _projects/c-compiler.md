@@ -3,6 +3,7 @@ title: C compiler and SIC assembler
 year: 2023
 type: Systems
 summary: A small compiler for C while loops, built phase by phase, and an assembler for the SIC teaching computer.
+why: "Every stage between source code and object code is visible, so each step can be checked."
 repo: https://github.com/AntonAshraf/C-Compiler
 cover: false
 role: Compiler phases and assembler

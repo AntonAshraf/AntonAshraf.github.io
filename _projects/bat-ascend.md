@@ -3,6 +3,9 @@ title: Bat Ascend
 year: 2023
 type: Games and VR
 summary: A 3D climbing game. Guide a bat up a mountain through falling meteors.
+why: "A complete game from start to finish: rules, physics, lives and an ending."
+download: https://github.com/AntonAshraf/Bat-Ascend/releases/download/v1.1/Bat-ascend.zip
+download_note: 48 MB
 repo: https://github.com/AntonAshraf/Bat-Ascend
 video: https://github.com/AntonAshraf/Bat-Ascend#video-demonstration
 role: Developer

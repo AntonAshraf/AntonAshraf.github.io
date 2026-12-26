@@ -16,7 +16,9 @@ layout: default
     {%- endif %}
     {%- if page.result %}<p class="head-win">{% if page.award %}{% include tech-icon.html name="~trophy" %}{% else %}{% include tech-icon.html name="~check" %}{% endif %}{{ page.result }}</p>{% endif %}
     <p class="lead">{{ page.summary }}</p>
+    {%- if page.why %}<p class="why"><strong>Why it matters</strong> {{ page.why }}</p>{% endif %}
     <p class="actions head-go">{% include project-links.html project=page demo="#demo" all=true size="btn-lg" %}</p>
+    {% include project-more.html project=page head=true %}
     {%- if page.code_note %}<p class="code-note">{% include tech-icon.html name="~lock" %}{{ page.code_note }}</p>{% endif %}
     {% include tech-chips.html tech=page.tech %}
   </div>

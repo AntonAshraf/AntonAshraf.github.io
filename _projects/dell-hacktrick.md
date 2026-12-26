@@ -3,6 +3,9 @@ title: Dell HackTrick solution
 year: 2023
 type: Vision and AI
 summary: An agent that finds its way through a maze and rescues children by solving security riddles. Placed 7th of more than 250 teams in Dell's hackathon.
+why: "We tested two learning approaches, saw they would not finish training in time, and switched to a solver that placed 7th."
+video: https://drive.google.com/file/d/1LxfVQ65y8XL_YCMNslwYWoG3N1_UGquq/view
+post: https://www.linkedin.com/posts/anton-ashraf_delltechnologies-hackathon-hacktrick-activity-7045016044549095426-_ljc
 facts:
   Result: "7th of 250+ teams"
   Team: Digital Squad

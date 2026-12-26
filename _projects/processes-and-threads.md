@@ -3,6 +3,7 @@ title: Processes and threads
 year: 2024
 type: Systems
 summary: "Two operating systems programs in C: one splits work across processes, the other runs a restaurant on threads."
+why: "Shows how to run work in parallel without lost or mixed-up orders."
 repo: https://github.com/AntonAshraf/Multi-Process-and-Threading-Assignments
 cover: false
 role: Developer

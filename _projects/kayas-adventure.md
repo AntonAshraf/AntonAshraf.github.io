@@ -3,8 +3,10 @@ title: Kaya's Adventure
 year: 2023
 type: Games and VR
 summary: A 3D platformer. Find the magic staff, raise the platforms and reach the sacred tree within 360 seconds.
+why: "A full game world built end to end, free to download and play."
+download: https://github.com/AntonAshraf/Kayas-Adventure/releases/download/v1.0/Kaya.s.Adventure.zip
+download_note: 181 MB
 repo: https://github.com/AntonAshraf/Kayas-Adventure
-download: https://github.com/AntonAshraf/Kaya-s-Adventure/releases/download/v1.0/Kaya.s.Adventure.zip
 video: https://github.com/AntonAshraf/Kayas-Adventure#overview
 role: Developer
 highlights:

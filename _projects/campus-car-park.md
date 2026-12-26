@@ -3,6 +3,9 @@ title: Campus car park
 year: 2022
 type: Robotics and hardware
 summary: A 50-space parking system in VHDL with ID checks, guest tickets, payment and a fire sensor.
+why: "Designed so drivers see the free spaces before they enter and the gate opens without an attendant."
+links:
+  - { icon: image, label: Screenshots, url: "https://github.com/MahmoudHanyFathalla/Car-parking-system#screenshots" }
 repo: https://github.com/MahmoudHanyFathalla/Car-parking-system
 team: Six students
 highlights:

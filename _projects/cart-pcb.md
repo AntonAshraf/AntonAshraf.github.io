@@ -3,6 +3,9 @@ title: Ducky Cart circuit board
 year: 2025
 type: Robotics and hardware
 summary: The custom board that runs the smart cart. It plugs onto a Raspberry Pi 5 and replaces a tangle of jumper wires with one connector for power, weight, lights and battery monitoring.
+why: "One plug-in board replaces loose wires, so the weight readings are steadier and a cart is quick to repair."
+links:
+  - { icon: cart, label: The cart, url: "/projects/ducky-cart/" }
 featured: 3
 demo: pcb
 image: ../media/cart-pcb.webp

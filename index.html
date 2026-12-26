@@ -33,6 +33,7 @@ body_class: home
       <div>
         {% include tech-chips.html tech=lead.tech limit=9 %}
         <p class="actions">{% include project-links.html project=lead %}<a class="btn btn-line" href="{{ lead.url | relative_url }}">How it works</a></p>
+        {% include project-more.html project=lead %}
       </div>
     </div>
     {% include demos/{{ lead.demo }}.html %}
@@ -51,6 +52,7 @@ body_class: home
         <p>{{ p.summary }}</p>
         {% include tech-chips.html tech=p.tech limit=6 %}
         <p class="actions">{% include project-links.html project=p %}<a class="btn btn-line" href="{{ p.url | relative_url }}">Details<span class="sr"> of {{ p.title }}</span></a></p>
+        {% include project-more.html project=p %}
         {%- if p.caption %}<p class="note">{{ p.caption }}</p>{% endif %}
       </div>
     </article>

@@ -3,6 +3,10 @@ title: ManageHub
 year: 2023
 type: Web and software
 summary: "A desktop platform for running a shop: customers, products, brands, categories, orders and transactions in one place."
+why: "Catalog, stock, customers and sales stay in one database instead of separate spreadsheets."
+links:
+  - { icon: image, label: Screenshots, url: "https://github.com/AntonAshraf/ManageHub#screenshots" }
+  - { icon: layers, label: Database diagram, url: "https://github.com/AntonAshraf/ManageHub#database-schema" }
 repo: https://github.com/AntonAshraf/ManageHub
 role: Developer
 highlights:

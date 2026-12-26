@@ -3,6 +3,10 @@ title: Bug tracking system
 year: 2023
 type: Web and software
 summary: A desktop app for testers, developers, project managers and admins, with bug assignment, email alerts, live chat and performance reports. Built with four engineers.
+why: "Reporting, assigning, chatting and measuring happen in one app instead of scattered messages."
+download: https://drive.google.com/file/d/12byXj7YPoz5PnPjLM8Yik39bnZG6mGOt/view
+download_note: needs Java
+video: https://github.com/AntonAshraf/BugTrackingSystem#users
 repo: https://github.com/AntonAshraf/BugTrackingSystem
 team: Five engineers
 highlights:

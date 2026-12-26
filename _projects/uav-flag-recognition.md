@@ -3,6 +3,8 @@ title: UAV flag recognition
 year: 2022
 type: Vision and AI
 summary: The model that detects and identifies flags for the Anubis team at the UMSIC 2022 unmanned systems competition.
+why: "Finds and names flags in aerial images, a slow job for someone watching the video."
+certificates: [UMSIC 2022]
 role: Trained the detection model
 team: Anubis UAV team
 code_note: The code is not public.

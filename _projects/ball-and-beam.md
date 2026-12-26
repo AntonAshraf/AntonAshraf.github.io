@@ -3,6 +3,8 @@ title: Ball and beam control
 year: 2023
 type: Robotics and hardware
 summary: A PID controller that keeps a ball balanced on a tilting beam. An ultrasonic sensor finds the ball and a servo tilts the beam to correct it.
+why: "Feedback control is what keeps drones level and ovens at temperature. Here you can see what each setting does."
+video: https://github.com/AntonAshraf/Ball-Beam-PID-Control#readme
 featured: 8
 demo: beam
 image: cards/ball-and-beam.webp

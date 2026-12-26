@@ -1,11 +1,6 @@
 {%- assign p = include.project -%}{%- assign big = include.size | default: "" -%}
 {%- if include.demo and p.demo %}<a class="btn {{ big }}" href="{{ include.demo }}">{% include icon.html name="play" %} Try the demo<span class="sr"> of {{ p.title }}</span></a>{% endif -%}
 {%- if p.repo %}<a class="btn btn-code {{ big }}" href="{{ p.repo }}" target="_blank" rel="noopener">{% include icon.html name="github" %} Code on GitHub<span class="sr"> for {{ p.title }}</span></a>{% endif -%}
-{%- if p.design %}<a class="btn btn-code {{ big }}" href="{{ p.design }}" target="_blank" rel="noopener">{% include tech-icon.html name="~board" %} Open the board design<span class="sr"> of {{ p.title }}</span></a>{% endif -%}
+{%- if p.design %}<a class="btn btn-code {{ big }}" href="{{ p.design }}" target="_blank" rel="noopener">{% include tech-icon.html name="~board" %} {% if include.short %}Board design{% else %}Open the board design{% endif %}<span class="sr"> of {{ p.title }}</span></a>{% endif -%}
 {%- if p.app %}<a class="btn btn-code {{ big }}" href="{{ p.app }}" target="_blank" rel="noopener">{% include icon.html name="download" %} Get the app<span class="sr">, {{ p.title }}</span></a>{% endif -%}
-{%- if include.all -%}
-{%- if p.video %}<a class="btn btn-line {{ big }}" href="{{ p.video }}" target="_blank" rel="noopener">{% include icon.html name="video" %} Watch the video<span class="sr"> about {{ p.title }}</span></a>{% endif -%}
-{%- if p.download %}<a class="btn btn-line {{ big }}" href="{{ p.download }}">{% include icon.html name="download" %} Download<span class="sr"> {{ p.title }}</span></a>{% endif -%}
-{%- if p.live %}<a class="btn btn-line {{ big }}" href="{{ p.live }}" target="_blank" rel="noopener">{% include icon.html name="out" %} Visit the website<span class="sr"> of {{ p.title }}</span></a>{% endif -%}
-{%- if p.post %}<a class="btn btn-line {{ big }}" href="{{ p.post }}" target="_blank" rel="noopener">{% include icon.html name="linkedin" %} Read the announcement<span class="sr"> about {{ p.title }}</span></a>{% endif -%}
-{%- endif -%}
+{%- if include.all and p.download %}<a class="btn btn-line {{ big }}" href="{{ p.download }}">{% include icon.html name="download" %} Download{% if p.download_note %} <small>{{ p.download_note }}</small>{% endif %}<span class="sr"> {{ p.title }}</span></a>{% endif -%}

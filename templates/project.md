@@ -3,6 +3,7 @@ title: My project
 year: 2026
 type: Vision and AI
 summary: One or two sentences on what it does and what you built.
+why: One sentence on who it helps and how.
 role: Developer
 
 # Everything below is optional. Delete what you don't need.
@@ -10,9 +11,14 @@ team: Four students
 result: 1st place, Some Competition
 award: true                     # only if the result is a prize
 repo: https://github.com/AntonAshraf/my-project
-video: https://youtu.be/...
-live: https://...
 download: https://...
+download_note: 48 MB
+video: https://youtu.be/...
+post: https://www.linkedin.com/posts/...   # the LinkedIn post about it
+live: https://...
+certificates: [UAV Competition 2024]      # titles from _data/certificates.yml
+links:                          # any other link. Icons are the ~ names in _data/icons.yml
+  - { icon: image, label: Screenshots, url: "https://..." }
 code_note: The code is not public.
 highlights:                     # up to four. Icons are the ~ names in _data/icons.yml
   - { icon: target, value: "95%", label: "accuracy on 1,000 test images" }

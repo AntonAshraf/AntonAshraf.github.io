@@ -3,6 +3,10 @@ title: Barcode detector
 year: 2025
 type: Vision and AI
 summary: Finds a barcode in a photo with a fine-tuned YOLO model, cuts it out with SAM 2, cleans it up and decodes it. Runs as a Flask web app.
+why: "Reads a barcode that is tilted or on a curved bottle, without lining it up by hand."
+links:
+  - { icon: image, label: Screenshots, url: "https://github.com/AntonAshraf/Barcode-segmentation#screenshots" }
+  - { icon: layers, label: Dataset, url: "https://universe.roboflow.com/my-workspace-n464v/barcode-detection-mziov" }
 featured: 5
 demo: barcode
 image: barcode.webp

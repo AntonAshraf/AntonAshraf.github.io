@@ -3,6 +3,10 @@ title: MATE ROV vision missions
 year: 2022
 type: Vision and AI
 summary: "Computer vision missions for RobEn's underwater robot: mapping a shipwreck, measuring fish, docking and following a transect line."
+why: "The pilot gets a map and measurements instead of raw video."
+certificates: [MATE ROV Egypt 2022]
+links:
+  - { icon: box, label: rovlib on PyPI, url: "https://pypi.org/project/rovlib/" }
 repo: https://github.com/RobEn-AAST/AI-MATE-ROV-2022
 role: Vision developer
 team: RobEn club, AASTMT

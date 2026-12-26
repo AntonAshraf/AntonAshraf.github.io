@@ -3,6 +3,8 @@ title: VR for autism therapy
 year: 2024
 type: Games and VR
 summary: A virtual reality project that lets people with autism practice social situations and daily living skills in a safe space. It won first place out of 22 teams.
+why: "A calm place to repeat a hard situation as often as needed, before facing it for real."
+certificates: [Mixed Reality]
 award: true
 result: 1st place, NAID Mixed Reality
 role: Team lead

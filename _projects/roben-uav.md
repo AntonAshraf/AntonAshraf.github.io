@@ -3,6 +3,8 @@ title: RobEn UAV system
 year: 2024
 type: Robotics and hardware
 summary: The software behind the fixed-wing aircraft RobEn entered in the Military Technical College's UAV competition. I designed the full software architecture and led the engineering team.
+why: "The aircraft searches the field and recognizes targets, so people on the ground don't have to."
+certificates: [UAV Competition 2024]
 featured: 2
 demo: uav
 image: uav.webp

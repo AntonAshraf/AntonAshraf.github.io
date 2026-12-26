@@ -3,6 +3,7 @@ title: Simple Auto Refresh
 year: 2026
 type: Web and software
 summary: A Chrome and Edge extension that reloads the tabs you choose on a timer, and tells you when a page has changed.
+why: "Wait for a page to change without pressing refresh yourself."
 repo: https://github.com/AntonAshraf/chrome-auto-refresh
 role: Developer
 highlights:

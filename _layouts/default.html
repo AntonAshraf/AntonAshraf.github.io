@@ -13,7 +13,10 @@
 <meta property="og:title" content="{{ page_title | escape }}">
 <meta property="og:description" content="{{ page_desc | escape }}">
 <meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}">
-<meta property="og:image" content="{{ '/assets/img/share.png' | absolute_url }}">
+{%- assign shot = '/assets/img/share/' | append: page.slug | append: '.jpg' -%}{%- assign hit = site.static_files | where: "path", shot -%}{%- unless hit.size > 0 -%}{%- assign shot = '/assets/img/share.png' -%}{%- endunless %}
+<meta property="og:image" content="{{ shot | absolute_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b3a46">
 <link rel="icon" href="{{ '/assets/img/icon.svg' | relative_url }}" type="image/svg+xml">

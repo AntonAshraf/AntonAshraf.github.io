@@ -27,7 +27,10 @@ It then appears by itself in the project list, the filters, the skill counts and
 - **Picture on the card:** put `my-project.webp` (900 x 600, same name as the file) in `assets/img/cards/`. Without one, the card shows an icon.
 - `role`, `team`, `result` and `highlights` fill the quick facts. Add `award: true` if the result is a prize.
 - `featured: 7` also shows it on the home page, in that position. It then needs an `image`, placed in `assets/img/`.
-- Buttons: `repo` (Code on GitHub), `app`, `design`, `video`, `download`, `live` and `post`. If the code is private, say so in `code_note`.
+- `why` is one sentence on why the project matters.
+- Buttons: `repo` (Code on GitHub), `app`, `design` and `download`, with `download_note` for its size. If the code is private, say so in `code_note`.
+- Small links: `video`, `post` (LinkedIn post), `live` (website), `certificates` (titles from `_data/certificates.yml`) and `links` for anything else.
+- **Preview on LinkedIn:** a `my-project.jpg` (1200 x 630) in `assets/img/share/` is the picture shown when the page is shared.
 - `media` adds images or `.mp4` recordings, placed in `assets/media/`. `prints` shows sample output of a program.
 - `won`, `steps` and `related` add a prize list, a step-by-step with short clips, and links to other projects. See `_projects/ducky-cart.md`.
 - `demo` and `model` connect a project to an interactive demo or a 3D model (see below).

@@ -3,6 +3,7 @@ title: EasyGlobe
 year: 2024
 type: Mobile
 summary: Look up any country's geography, population and culture, and convert currencies at current rates.
+why: "What a traveler looks up first, in one place: currency, language, time zone and dialing code."
 repo: https://github.com/AntonAshraf/EasyGlobe
 role: Developer
 highlights:

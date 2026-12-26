@@ -11,7 +11,10 @@
     <h2><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h2>
     {%- if p.result %}<p class="pcard-win">{% if p.award %}{% include tech-icon.html name="~trophy" %}{% else %}{% include tech-icon.html name="~check" %}{% endif %}{{ p.result }}</p>{% endif %}
     <p>{{ p.summary }}</p>
+    {%- if p.why %}<p class="why"><strong>Why it matters</strong> {{ p.why }}</p>{% endif %}
+    {%- if p.highlights %}{% assign from = 0 %}{% if p.award %}{% assign from = 1 %}{% endif %}<ul class="pcard-facts">{% for h in p.highlights limit: 2 offset: from %}<li><strong>{{ h.value }}</strong> {{ h.label }}</li>{% endfor %}</ul>{% endif %}
     {% include tech-chips.html tech=p.tech limit=5 %}
-    <p class="pcard-go">{% include project-links.html project=p %}<a class="btn btn-line" href="{{ p.url | relative_url }}">{% if p.demo %}Demo and details{% else %}Details{% endif %}<span class="sr"> of {{ p.title }}</span></a></p>
+    <p class="pcard-go">{% include project-links.html project=p short=true %}<a class="btn btn-line" href="{{ p.url | relative_url }}">{% if p.demo %}{% if p.repo or p.design %}Demo{% else %}Try the demo{% endif %}{% else %}Details{% endif %}<span class="sr"> of {{ p.title }}</span></a></p>
+    {% include project-more.html project=p %}
   </div>
 </li>

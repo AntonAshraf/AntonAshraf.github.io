@@ -3,6 +3,8 @@ title: ROV camera streaming
 year: 2023
 type: Robotics and hardware
 summary: Live video from three cameras on an underwater robot. A Raspberry Pi sends the frames over C++ sockets, and a Python and Flask receiver plugs into the team's control station.
+why: "The pilot sees three views at once, from one small computer inside the robot."
+certificates: [MATE ROV Egypt 2023]
 featured: 6
 demo: rov
 image: rov.webp

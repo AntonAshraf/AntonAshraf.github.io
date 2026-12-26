@@ -3,6 +3,7 @@ title: Networks and sockets
 year: 2024
 type: Systems
 summary: A wide-area network for a mock bank branch, and client-server programs over TCP and UDP.
+why: "Departments stay separate on one network, and the devices are managed over encrypted connections."
 repo: https://github.com/AntonAshraf/Network-Config-and-Sockets
 role: Developer
 highlights:

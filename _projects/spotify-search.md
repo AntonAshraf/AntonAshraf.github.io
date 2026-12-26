@@ -3,6 +3,9 @@ title: Spotify Search
 year: 2024
 type: Mobile
 summary: Search for an artist's top tracks or a song's lyrics, with explicit lyrics hidden.
+why: "Music and lyrics in one search, with explicit words hidden."
+links:
+  - { icon: image, label: Screenshots, url: "https://github.com/AntonAshraf/Spotify-Search#screenshots" }
 repo: https://github.com/AntonAshraf/Spotify-Search
 role: Developer
 highlights:

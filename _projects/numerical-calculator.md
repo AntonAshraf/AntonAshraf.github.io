@@ -3,6 +3,9 @@ title: Numerical calculator
 year: 2023
 type: Systems
 summary: Finds the root of an equation with five numerical methods, then plots the function and shows the working for every iteration.
+why: "Students can check every step of their working, not only the final answer."
+download: https://github.com/AntonAshraf/Numerical-Calculator/raw/main/Application.exe
+download_note: Windows, 87 MB
 demo: roots
 repo: https://github.com/AntonAshraf/Numerical-Calculator
 role: Desktop app and methods

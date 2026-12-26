@@ -3,6 +3,11 @@ title: Ducky Cart
 year: 2025
 type: Robotics and hardware
 summary: A smart shopping cart that reads each product's barcode, weighs it to make sure, and lets you pay without a checkout line. Tested in a Spinneys supermarket.
+why: "Shoppers skip the checkout line, and the store catches unscanned items at the cart."
+post: https://www.linkedin.com/posts/arabiotaichallenge_arabaiotchallenge-expandnorthstar-innovationshowcase-activity-7385666444224700416-62Jm
+links:
+  - { icon: award, label: Certificate, url: "/assets/media/nrsc-2025.webp" }
+  - { icon: board, label: Circuit board, url: "/projects/cart-pcb/" }
 featured: 1
 demo: cart
 image: ../media/ducky-cart.webp
@@ -66,6 +71,7 @@ tech:
   OpenAI: Suggests recipes from what you bought
 media:
   - { src: cart-wiring.webp, alt: "Wiring diagram: battery, buck converter, custom board, load cells, light strip, Raspberry Pi, cameras and speakers", caption: "How everything connects. From the graduation book." }
+  - { src: cart-scan-camera.webp, alt: A small camera in a black 3D-printed bracket on the side of the yellow basket, caption: One of the two scanning cameras in its 3D-printed bracket. }
   - { src: cart-light-bar.webp, alt: The light bar on the cart, with speaker grilles at both ends, caption: The light bar with a speaker at each end. }
   - { src: cart-nav-camera.webp, alt: Top view of the light bar with the small navigation camera marked, caption: The navigation camera sits on top and looks at the ceiling. }
   - { src: cart-load-cells.webp, alt: The black platform inside the cart with four load cells marked, caption: Four load cells under the platform. }

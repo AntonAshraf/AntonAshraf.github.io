@@ -3,6 +3,9 @@ title: Temperature monitor
 year: 2023
 type: Robotics and hardware
 summary: A microcontroller that reads a sensor, shows the temperature on a display, and switches motors when it gets too hot.
+why: "Motors start on their own as it gets hotter, with a warning on the display before it is dangerous."
+links:
+  - { icon: image, label: Circuit, url: "https://github.com/AntonAshraf/Microprocessor-Temperature-Monitoring#overview" }
 repo: https://github.com/AntonAshraf/Microprocessor-Temperature-Monitoring
 role: Firmware
 highlights:

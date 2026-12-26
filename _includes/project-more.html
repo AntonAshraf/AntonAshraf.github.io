@@ -1,0 +1,9 @@
+{%- comment -%} The small link row of a project: download, video, LinkedIn post, certificate, website and anything in `links` {%- endcomment -%}
+{%- assign p = include.project -%}{%- capture row -%}
+{%- if p.download and include.head == nil %}<li><a href="{{ p.download }}">{% include tech-icon.html name="~download" %}Download{% if p.download_note %} <small>{{ p.download_note }}</small>{% endif %}<span class="sr"> {{ p.title }}</span></a></li>{% endif -%}
+{%- if p.video %}<li><a href="{{ p.video }}" target="_blank" rel="noopener">{% include tech-icon.html name="~play" %}Video<span class="sr"> of {{ p.title }}</span></a></li>{% endif -%}
+{%- if p.post %}<li><a href="{{ p.post }}" target="_blank" rel="noopener">{% include tech-icon.html name="~linkedin" %}LinkedIn post<span class="sr"> about {{ p.title }}</span></a></li>{% endif -%}
+{%- for t in p.certificates %}{% assign c = site.data.certificates | where: "title", t | first %}{% if c %}{% assign shot = '/assets/img/certs/' | append: c.image | relative_url %}<li><a href="{{ c.link | default: shot }}" target="_blank" rel="noopener" title="{{ c.title | escape }}">{% include tech-icon.html name="~award" %}Certificate<span class="sr">, {{ c.title }}</span></a></li>{% endif %}{% endfor -%}
+{%- for l in p.links %}{% assign key = "~" | append: l.icon %}{% assign first = l.url | slice: 0 %}<li>{% if first == "/" %}<a href="{{ l.url | relative_url }}">{% else %}<a href="{{ l.url }}" target="_blank" rel="noopener">{% endif %}{% include tech-icon.html name=key %}{{ l.label }}<span class="sr">, {{ p.title }}</span></a></li>{% endfor -%}
+{%- if p.live %}<li><a href="{{ p.live }}" target="_blank" rel="noopener">{% include tech-icon.html name="~globe" %}Website<span class="sr"> of {{ p.title }}</span></a></li>{% endif -%}
+{%- endcapture -%}{%- if row != "" %}<ul class="more-links" aria-label="More on {{ p.title }}">{{ row }}</ul>{% endif -%}
