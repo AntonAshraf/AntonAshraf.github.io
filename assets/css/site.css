@@ -248,6 +248,11 @@ h2 a:hover,h3 a:hover{text-decoration-color:var(--hot)}
 .pcard-blank{display:grid;place-items:center;aspect-ratio:3/2;background:#0b3a46;color:#8fc7cc}.pcard-blank .ti{width:34%;height:auto;aspect-ratio:1}
 .pcard-tag{position:absolute;left:0;bottom:0;display:inline-flex;align-items:center;gap:.5em;padding:.5em .85em;background:#0b3a46;color:#f1f8f8;font-weight:650;font-size:.95rem}
 @media (hover:hover){.pcard:hover{border-color:var(--ink)}.pcard:hover .pcard-media img{transform:scale(1.04)}}
+/* the title's link covers its card, so a click anywhere opens it. Buttons and small links stay on top */
+.pcard,.card{position:relative}.whole{text-decoration-color:transparent}.whole::after{content:"";position:absolute;inset:0;z-index:1}.pcard .btn,.card .btn,.pcard .more-links a,.card .more-links a{position:relative;z-index:2}
+.whole .icon{display:inline-block;width:.62em;height:.62em;margin-left:.45em;color:var(--mute);transition:transform .3s var(--ease),color .2s}.pcard:hover .whole .icon,.card:hover .whole .icon{color:var(--hot);transform:translate(2px,-2px)}
+.pcard-text>.more-links:last-child{margin-top:auto}
+.pcard:hover .whole,.card:hover .whole{text-decoration-color:var(--hot)}.whole:focus-visible{outline:none}.whole:focus-visible::after{outline:3px solid var(--hot);outline-offset:3px}
 .pcard-text{display:flex;flex-direction:column;gap:10px;padding:20px 20px 22px;flex:1}
 .pcard-meta{display:flex;gap:12px;color:var(--mute);font-size:.94rem}.pcard-meta span{padding-left:12px;border-left:1px solid var(--line)}
 .pcard h2,.pcard h3{font-size:1.35rem;line-height:1.15;letter-spacing:-.012em}

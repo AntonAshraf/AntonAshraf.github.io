@@ -173,8 +173,10 @@ if (viewer) {
     verify.href = c.dataset.link || '#';
   };
   document.addEventListener('click', e => {
-    const c = e.target.closest('[data-cert]');
-    if (!c || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    // a whole competition card opens its certificate
+    const c = e.target.closest('[data-cert]') || (e.target.closest('[data-open-cert]') && $('[data-cert]', e.target.closest('.pcard')));
+    if (!c) return;
     e.preventDefault();
     all = $$('[data-cert]').filter(x => !x.hidden && x.offsetParent);
     open(all.indexOf(c));

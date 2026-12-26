@@ -25,7 +25,8 @@ permalink: /competitions/
       {%- endif %}
       <div class="pcard-text">
         <p class="rank{% unless a.prize %} rank-quiet{% endunless %}">{{ a.rank }}</p>
-        <h2>{{ a.title }}</h2>
+        {%- assign own = '/projects/' | append: a.project | append: '/' | relative_url -%}
+        <h2>{% if c and a.image == nil %}{% assign shot = '/assets/img/certs/' | append: c.image | relative_url %}<a class="whole" data-open-cert href="{{ c.link | default: shot }}" target="_blank" rel="noopener">{{ a.title }}{% include icon.html name="out" %}</a>{% elsif a.project %}<a class="whole" href="{{ own }}">{{ a.title }}{% include icon.html name="out" %}</a>{% else %}<a class="whole" href="{{ a.post }}" target="_blank" rel="noopener">{{ a.title }}{% include icon.html name="out" %}</a>{% endif %}</h2>
         <p class="pcard-meta">{{ a.year }}<span>{{ a.type }}</span></p>
         <p>{{ a.detail }}</p>
         {% include award-links.html a=a %}

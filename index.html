@@ -47,11 +47,11 @@ body_class: home
         <span class="try">{% if p.demo %}{% include icon.html name="play" %} Live demo{% else %}{% include icon.html name="download" %} Live app{% endif %}</span>
       </a>
       <div class="card-text">
-        <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+        <h3><a class="whole" href="{{ p.url | relative_url }}">{{ p.title }}{% include icon.html name="out" %}</a></h3>
         {%- if p.result %}<p class="pcard-win">{% if p.award %}{% include tech-icon.html name="~trophy" %}{% else %}{% include tech-icon.html name="~check" %}{% endif %}{{ p.result }}</p>{% endif %}
         <p>{{ p.summary }}</p>
         {% include tech-chips.html tech=p.tech limit=6 %}
-        <p class="actions">{% include project-links.html project=p %}<a class="btn btn-line" href="{{ p.url | relative_url }}">Details<span class="sr"> of {{ p.title }}</span></a></p>
+        {%- capture go %}{% include project-links.html project=p %}{% endcapture %}{% assign go = go | strip %}{% if go != "" %}<p class="actions">{{ go }}</p>{% endif %}
         {% include project-more.html project=p %}
         {%- if p.caption %}<p class="note">{{ p.caption }}</p>{% endif %}
       </div>
