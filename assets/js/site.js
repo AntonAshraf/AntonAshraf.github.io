@@ -9,6 +9,14 @@ if (parts.length) {
   addEventListener('scroll', mark, { passive: true }); mark();
 }
 
+// Project pages: once the main buttons scroll away, their links stay on screen in a bar
+const pbar = $('[data-pbar]');
+if (pbar) {
+  const go = $('.project-head .head-go'), root = document.documentElement;
+  const move = () => { const on = go.getBoundingClientRect().bottom < 70; if (on === pbar.inert) { pbar.inert = !on; root.classList.toggle('has-pbar', on); } };
+  addEventListener('scroll', move, { passive: true }); addEventListener('resize', move); move();
+}
+
 // Reveal: only things that start below the fold wait, so nothing is hidden on load
 $$('.card-text, .feature-text, .flight > li, .about-text, .cert, .media figure').forEach(el => {
   if (!calm && el.getBoundingClientRect().top > innerHeight) el.dataset.wait = '';

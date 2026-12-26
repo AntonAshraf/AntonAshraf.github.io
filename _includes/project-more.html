@@ -1,8 +1,14 @@
-{%- comment -%} The small link row of a project: download, video, LinkedIn post, certificate, website and anything in `links` {%- endcomment -%}
+{%- comment -%} The link row of a project: download, video, LinkedIn post, certificate, website and anything in `links`. With bar=true also the demo, code, design and app {%- endcomment -%}
 {%- assign p = include.project -%}{%- capture row -%}
+{%- if include.bar -%}
+{%- if p.demo %}<li><a href="#demo">{% include tech-icon.html name="~play" %}Demo</a></li>{% endif -%}
+{%- if p.repo %}<li><a class="main" href="{{ p.repo }}" target="_blank" rel="noopener">{% include tech-icon.html name="~github" %}Code<span class="wide"> on GitHub</span></a></li>{% endif -%}
+{%- if p.design %}<li><a class="main" href="{{ p.design }}" target="_blank" rel="noopener">{% include tech-icon.html name="~board" %}<span class="wide">Board </span>Design</a></li>{% endif -%}
+{%- if p.app %}<li><a class="main" href="{{ p.app }}" target="_blank" rel="noopener">{% include tech-icon.html name="~download" %}Get the app</a></li>{% endif -%}
+{%- endif -%}
 {%- if p.download and include.head == nil %}<li><a href="{{ p.download }}">{% include tech-icon.html name="~download" %}Download{% if p.download_note %} <small>{{ p.download_note }}</small>{% endif %}<span class="sr"> {{ p.title }}</span></a></li>{% endif -%}
 {%- if p.video %}<li><a href="{{ p.video }}" target="_blank" rel="noopener">{% include tech-icon.html name="~play" %}Video<span class="sr"> of {{ p.title }}</span></a></li>{% endif -%}
-{%- if p.post %}<li><a href="{{ p.post }}" target="_blank" rel="noopener">{% include tech-icon.html name="~linkedin" %}LinkedIn post<span class="sr"> about {{ p.title }}</span></a></li>{% endif -%}
+{%- if p.post %}<li><a href="{{ p.post }}" target="_blank" rel="noopener">{% include tech-icon.html name="~linkedin" %}LinkedIn<span class="wide"> post</span><span class="sr"> about {{ p.title }}</span></a></li>{% endif -%}
 {%- for t in p.certificates %}{% assign c = site.data.certificates | where: "title", t | first %}{% if c %}{% assign shot = '/assets/img/certs/' | append: c.image | relative_url %}<li><a href="{{ c.link | default: shot }}" target="_blank" rel="noopener" title="{{ c.title | escape }}">{% include tech-icon.html name="~award" %}Certificate<span class="sr">, {{ c.title }}</span></a></li>{% endif %}{% endfor -%}
 {%- for l in p.links %}{% assign key = "~" | append: l.icon %}{% assign first = l.url | slice: 0 %}<li>{% if first == "/" %}<a href="{{ l.url | relative_url }}">{% else %}<a href="{{ l.url }}" target="_blank" rel="noopener">{% endif %}{% include tech-icon.html name=key %}{{ l.label }}<span class="sr">, {{ p.title }}</span></a></li>{% endfor -%}
 {%- if p.live %}<li><a href="{{ p.live }}" target="_blank" rel="noopener">{% include tech-icon.html name="~globe" %}Website<span class="sr"> of {{ p.title }}</span></a></li>{% endif -%}

@@ -6,6 +6,7 @@ layout: default
 {%- assign list = top | concat: rest -%}
 {%- assign next = list[0] -%}
 {%- for f in list -%}{%- if f.url == page.url -%}{%- assign i = forloop.index | modulo: list.size -%}{%- assign next = list[i] -%}{%- endif -%}{%- endfor -%}
+<div class="pbar no-print" data-pbar inert><div class="wrap"><a class="pbar-name" href="#main">{{ page.title }}<span class="sr">, back to the top</span></a>{% include project-more.html project=page bar=true %}</div></div>
 <section class="field title-band"><div class="wrap project-head">
   <div>
     <p class="crumb"><a href="{{ '/projects/' | relative_url }}">Projects</a></p>
