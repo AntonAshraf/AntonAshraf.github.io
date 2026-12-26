@@ -80,8 +80,8 @@ layout: default
   <ul>
     {%- for w in page.won %}
     <li{% if w.image %} class="won-photo"{% endif %}>
-      {%- if w.image %}{% assign big = w.full | default: w.image %}<a href="{{ '/assets/media/' | append: big | relative_url }}" target="_blank"><img src="{{ '/assets/media/' | append: w.image | relative_url }}" alt="{{ w.alt | escape }}" width="1200" height="800" loading="lazy" decoding="async"></a>{% endif %}
-      <div><p class="rank">{{ w.rank }}</p><h3>{% if w.link %}<a href="{{ w.link }}" target="_blank" rel="noopener">{{ w.title }}</a>{% else %}{{ w.title }}{% endif %}</h3><p>{{ w.year }}. {{ w.text }}</p></div>
+      {%- if w.image %}{% assign big = w.full | default: w.image %}<a class="{% if w.link %}won-img{% else %}whole{% endif %}" href="{{ '/assets/media/' | append: big | relative_url }}" target="_blank"><img src="{{ '/assets/media/' | append: w.image | relative_url }}" alt="{{ w.alt | escape }}" width="1200" height="800" loading="lazy" decoding="async"></a>{% endif %}
+      <div><p class="rank">{{ w.rank }}</p><h3>{% if w.link %}<a class="whole" href="{{ w.link }}" target="_blank" rel="noopener">{{ w.title }}{% include icon.html name="out" %}</a>{% else %}{{ w.title }}{% endif %}</h3><p>{{ w.year }}. {{ w.text }}</p></div>
     </li>
     {%- endfor %}
   </ul>

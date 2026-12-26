@@ -26,7 +26,7 @@ body_class: home
   <article class="feature">
     <div class="feature-text">
       <div>
-        <h3><a href="{{ lead.url | relative_url }}">{{ lead.title }}</a></h3>
+        <h3><a class="whole" href="{{ lead.url | relative_url }}">{{ lead.title }}{% include icon.html name="out" %}</a></h3>
         {%- if lead.result %}<p class="pcard-win">{% include tech-icon.html name="~trophy" %}{{ lead.result }}</p>{% endif %}
         <p class="feature-sum">{{ lead.summary }}</p>
       </div>
