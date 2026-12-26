@@ -148,7 +148,7 @@ h2 a:hover,h3 a:hover{text-decoration-color:var(--hot)}
 .glance{border-bottom:1px solid var(--line);padding-block:clamp(40px,5vw,72px)}
 .glance h2{font-size:clamp(1.5rem,1.2rem + 1vw,2.1rem)}
 .glance ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--gap);margin-block:22px 30px}
-.glance li a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 16px;align-items:center;padding-block:18px;border-top:1px solid var(--line);text-decoration:none;height:100%}
+.glance li a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 16px;align-content:start;padding-block:18px;border-top:1px solid var(--line);text-decoration:none;height:100%}
 .glance .ti{width:34px;height:34px;grid-row:span 2;color:var(--hot)}
 .glance strong{font-size:1.35rem;font-weight:750;font-stretch:112%;line-height:1.15}.glance li span{color:var(--mute);line-height:1.4}
 .glance li a:hover strong{text-decoration:underline;text-decoration-color:var(--hot);text-decoration-thickness:3px;text-underline-offset:.2em}
@@ -252,7 +252,7 @@ h2 a:hover,h3 a:hover{text-decoration-color:var(--hot)}
 .project-head{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px clamp(32px,6vw,96px);align-items:end}
 .crumb{margin-bottom:12px}.head-win{margin-top:16px;font-size:1.12rem}.head-win .ti{color:var(--hot)}.head-go{margin-block:26px 20px}.code-note{display:flex;align-items:center;gap:.6em;margin-bottom:18px;color:var(--on-mute)}
 .highs{padding-top:clamp(24px,3vw,44px)}.highs ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,45%),1fr));gap:0 var(--gap)}
-.highs li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:center;padding-block:14px;border-top:3px solid var(--ink)}.highs .ti{width:30px;height:30px;grid-row:span 2;color:var(--hot)}
+.highs li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-content:start;padding-block:14px;border-top:3px solid var(--ink)}.highs .ti{width:30px;height:30px;grid-row:span 2;color:var(--hot)}
 .highs strong{font-size:1.35rem;font-weight:750;font-stretch:112%;line-height:1.15}.highs span{color:var(--mute);line-height:1.35}
 .spec>div{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:16px;padding-block:9px;border-top:1px solid var(--field-line)}
 .spec dt{color:var(--on-mute)}
@@ -271,7 +271,7 @@ h2 a:hover,h3 a:hover{text-decoration-color:var(--hot)}
 .steps h3{margin-block:14px 6px;font-size:1.12rem}.steps h3::before{content:counter(s) ". ";color:var(--hot)}.steps p{color:var(--mute);line-height:1.5}
 .model-wrap{padding-top:clamp(52px,7vw,96px)}
 .repo{padding-bottom:clamp(44px,6vw,88px)}.repo h2{font-size:clamp(1.5rem,1.2rem + 1vw,2.1rem);margin-bottom:20px}
-.repo ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,45%),1fr));gap:0 var(--gap)}.repo li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:center;padding-block:14px;border-top:1px solid var(--line)}
+.repo ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,45%),1fr));gap:0 var(--gap)}.repo li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-content:start;padding-block:14px;border-top:1px solid var(--line)}
 .repo li .ti{width:26px;height:26px;grid-row:span 2}.repo strong{font-size:1.25rem;font-weight:750;font-stretch:110%;line-height:1.15}.repo li span{color:var(--mute);line-height:1.35}
 .langs{margin-top:18px}.langs-bar{display:flex;gap:3px;height:12px}.langs-bar i{background:#0b3a46;min-width:4px}.langs-bar i:nth-child(1){background:light-dark(#0b3a46,#8fc7cc)}.langs-bar i:nth-child(2){background:#3f97a1}.langs-bar i:nth-child(3){background:#ffc93c}.langs-bar i:nth-child(4){background:#7fa3ab}
 .langs p{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:12px}.langs span{display:inline-flex;align-items:center;gap:.5em}.langs span::before{content:"";width:12px;height:12px;background:#7fa3ab}.langs span:nth-child(1)::before{background:light-dark(#0b3a46,#8fc7cc)}.langs span:nth-child(2)::before{background:#3f97a1}.langs span:nth-child(3)::before{background:#ffc93c}
