@@ -18,7 +18,7 @@ about:
 
 # The strip under the opening film, for people in a hurry. Icons are the ~ names in icons.yml.
 glance:
-  - { icon: trophy, value: 1st place, text: "Arab IoT & AI Challenge 2025, with Ducky Cart", link: /projects/ducky-cart/ }
+  - { icon: trophy, value: 1st place, text: "Arab IoT & AI Challenge 2025, with Ducky Cart", link: /competitions/ }
   - { icon: phone, value: Live app, text: "Khalsen, on Google Play and the App Store", link: /projects/khalsen/ }
   - { icon: cloud, value: AWS certified, text: "Cloud Practitioner, valid until November 2027", link: /#certificates }
   - { icon: briefcase, value: DevOps, text: "Internship at Qayedny on DynamoDB, S3 and Cognito", link: /#experience }

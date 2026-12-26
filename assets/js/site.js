@@ -2,11 +2,12 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Menu
-const menu = $('.menu');
-menu.onclick = () => menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true');
-$('#nav').addEventListener('click', e => { if (e.target.closest('a')) menu.setAttribute('aria-expanded', false); });
-addEventListener('keydown', e => { if (e.key === 'Escape') menu.setAttribute('aria-expanded', false); });
+// The bar marks the part of the home page you are in
+const parts = $$('#nav a[href*="/#"]').map(a => [a, $(a.hash)]).filter(x => x[1]);
+if (parts.length) {
+  const mark = () => parts.forEach(([a, el]) => { const r = el.getBoundingClientRect(); r.top < innerHeight * .5 && r.bottom > innerHeight * .5 ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+  addEventListener('scroll', mark, { passive: true }); mark();
+}
 
 // Reveal: only things that start below the fold wait, so nothing is hidden on load
 $$('.card-text, .feature-text, .flight > li, .about-text, .cert, .media figure').forEach(el => {
@@ -155,8 +156,8 @@ if (viewer) {
   const open = i => {
     at = (i + all.length) % all.length;
     const c = all[at];
-    title.textContent = $('.cert-title', c).textContent;
-    meta.textContent = $('.cert-meta', c).innerText.replace(/\n+/g, '. ');
+    title.textContent = c.dataset.title || $('.cert-title', c).textContent;
+    meta.textContent = c.dataset.meta || $('.cert-meta', c).innerText.replace(/\n+/g, '. ');
     img.src = c.dataset.img;
     img.alt = `Certificate: ${title.textContent}`;
     verify.hidden = !c.dataset.link;
@@ -167,7 +168,7 @@ if (viewer) {
     const c = e.target.closest('[data-cert]');
     if (!c || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
-    all = $$('[data-cert]').filter(x => !x.hidden);
+    all = $$('[data-cert]').filter(x => !x.hidden && x.offsetParent);
     open(all.indexOf(c));
     viewer.showModal();
   });

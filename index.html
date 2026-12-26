@@ -66,16 +66,18 @@ body_class: home
     <div>
       <h2>Competition results</h2>
       <ol class="board">
-        {%- for a in site.data.awards %}
+        {%- for a in site.data.awards %}{% if a.home == false %}{% continue %}{% endif %}
         <li data-see>
           <span class="rank">{{ a.rank }}</span>
           <div>
-            <h3>{% if a.link %}<a href="{{ a.link }}" target="_blank" rel="noopener">{{ a.title }}</a>{% else %}{{ a.title }}{% endif %} <span class="year">{{ a.year }}</span></h3>
+            <h3>{{ a.title }} <span class="year">{{ a.year }}</span></h3>
             <p>{{ a.detail }}</p>
+            {% include award-links.html a=a %}
           </div>
         </li>
         {%- endfor %}
       </ol>
+      <p class="more"><a class="btn btn-line" href="{{ '/competitions/' | relative_url }}">All {{ site.data.awards.size }} competitions</a></p>
     </div>
     <div class="results-photos">
       <figure>{% include photo.html image="../media/arab-winner.webp" alt="Ducky Cart named first place winner of the 2025 Arab IoT and AI Challenge, on stage in Dubai" %}<figcaption>Arab IoT &amp; AI Challenge, first place, 2025</figcaption></figure>

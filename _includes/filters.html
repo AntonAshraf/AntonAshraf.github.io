@@ -2,7 +2,7 @@
   {%- if include.search %}<label class="find"><span class="sr">Search {{ include.noun }}</span>{% include tech-icon.html name="~search" %}<input type="search" placeholder="Search, for example Python" data-find-box autocomplete="off"></label>{% endif %}
   <div class="filter-row">
   <button type="button" aria-pressed="true" data-value="">All</button>
-  {%- if include.demos %}<button type="button" aria-pressed="false" data-value="demo">With a demo</button><button type="button" aria-pressed="false" data-value="win">Award winners</button>{% endif %}
+  {%- if include.demos %}<button type="button" aria-pressed="false" data-value="demo">With a demo</button><button type="button" aria-pressed="false" data-value="win">Award winners</button>{% elsif include.win %}<button type="button" aria-pressed="false" data-value="win">{{ include.win }}</button>{% endif %}
   {%- for g in include.groups %}<button type="button" aria-pressed="false" data-value="{{ g }}">{{ g }}</button>{% endfor %}
   </div>
   <p role="status" aria-live="polite">{{ include.total }} {{ include.noun }}</p>

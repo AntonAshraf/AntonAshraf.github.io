@@ -41,7 +41,7 @@ It then appears by itself in the project list, the filters, the skill counts and
 | --- | --- |
 | Name, headline, About text, email, links, résumé PDF | `_data/profile.yml` |
 | Jobs and leadership | `_data/experience.yml` |
-| Competition results | `_data/awards.yml` |
+| Competitions (their page, the home page and the résumé's text version) | `_data/awards.yml` |
 | Skills | `_data/skills.yml` |
 | The "At a glance" strip | `glance` in `_data/profile.yml` |
 | Contributors, commits and languages on project pages | `_data/repos.yml` |

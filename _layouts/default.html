@@ -5,7 +5,7 @@
 <html lang="{{ site.lang }}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{ page_title }}</title>
 <meta name="description" content="{{ page_desc | escape }}">
 <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
@@ -36,14 +36,13 @@
 <header class="top">
   <div class="wrap top-row">
     <a class="brand" href="{{ '/' | relative_url }}">{{ me.name }}</a>
-    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main">
-      {%- assign links = "Projects:/projects/,Experience:/#experience,Skills:/#skills,Certificates:/certifications.html,Résumé:/resume.html" | split: "," -%}
-      {%- for l in links -%}{%- assign p = l | split: ":" -%}
-      <a href="{{ p[1] | relative_url }}"{% if page.url == p[1] %} aria-current="page"{% endif %}>{{ p[0] }}</a>
+      {%- assign links = "Projects:/projects/:layers,Competitions:/competitions/:trophy,Experience:/#experience:briefcase,Skills:/#skills:code,Certificates:/certifications.html:award,Résumé:/resume.html:doc" | split: "," -%}
+      {%- for l in links -%}{%- assign p = l | split: ":" -%}{%- assign key = "~" | append: p[2] -%}
+      <a href="{{ p[1] | relative_url }}"{% if page.url == p[1] or p[0] == "Projects" and page.url contains "/projects/" %} aria-current="page"{% endif %}>{% include tech-icon.html name=key %}{{ p[0] }}</a>
       {%- endfor -%}
-      <a class="btn btn-sm" href="#contact" data-contact-open>Contact</a>
     </nav>
+    <a class="btn btn-sm" href="#contact" data-contact-open>Contact</a>
   </div>
 </header>
 <main id="main">

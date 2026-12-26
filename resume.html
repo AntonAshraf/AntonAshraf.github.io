@@ -61,7 +61,7 @@ permalink: /resume.html
 
   <section>
     <h2>Competition results</h2>
-    <dl class="cv-skills">{% for a in site.data.awards %}<div><dt>{{ a.rank }}</dt><dd>{{ a.title }}, {{ a.year }}</dd></div>{% endfor %}</dl>
+    <dl class="cv-skills">{% for a in site.data.awards %}{% if a.home == false %}{% continue %}{% endif %}<div><dt>{{ a.rank }}</dt><dd>{{ a.title }}, {{ a.year }}</dd></div>{% endfor %}</dl>
   </section>
 
   <section>

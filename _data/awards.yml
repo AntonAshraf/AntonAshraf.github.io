@@ -1,59 +1,191 @@
-# Competition results, best first. `link` is optional.
+# Competitions, best result first. They fill the Competitions page, and the ones without
+# `home: false` also show on the home page and in the résumé's text version.
 #
-# - rank: 1st
+# - rank: 1st                    # or "Took part"
+#   prize: true                  # optional, for a place or an award
 #   title: Competition name
 #   year: 2026
+#   type: Robotics               # a new value makes a new filter button
 #   detail: One sentence on what it was and how big the field was.
-#   link: https://...
+#   post: https://...            # optional, the LinkedIn post
+#   certificate: Certificate name    # optional, a title from _data/certificates.yml
+#   project: my-project          # optional, a file name from _projects
+#   repo: https://github.com/... # optional
+#   image: photo.webp            # optional, in assets/media, 1200 x 800. Without it the certificate is shown
+#   alt: What the photo shows
+#   links:                       # optional, anything else
+#     - { icon: tv, label: TV interview, url: "https://..." }
 
 - rank: 1st
+  prize: true
   title: Arab IoT & AI Challenge
   year: 2025
+  type: Innovation
   detail: With Ducky Cart, in the graduation projects track, after first place in the Egypt IoT & AI Challenge. Presented at GITEX Expand North Star in Dubai and interviewed on Al-Hayat TV.
-  link: https://www.linkedin.com/posts/arabiotaichallenge_arabaiotchallenge-expandnorthstar-innovationshowcase-activity-7385666444224700416-62Jm
+  post: https://www.linkedin.com/posts/arabiotaichallenge_arabaiotchallenge-expandnorthstar-innovationshowcase-activity-7385666444224700416-62Jm
+  project: ducky-cart
+  repo: https://github.com/Smart-Cart-System
+  image: arab-winner.webp
+  alt: Ducky Cart named first place winner of the 2025 Arab IoT and AI Challenge, on stage in Dubai
+  links:
+    - { icon: tv, label: TV interview, url: "https://youtu.be/5Nz7k-L29yA?t=744" }
 
 - rank: 1st
+  prize: true
+  home: false
+  title: Egypt IoT & AI Challenge
+  year: 2025
+  type: Innovation
+  detail: With Ducky Cart, in the graduation projects track. A prize of EGP 30,000 and a place in the Arab final.
+  post: https://www.linkedin.com/posts/egyptaiiot_closingceremony-egyptiotaichallenge-egyptiotai-activity-7374182389582925824-lLGA
+  project: ducky-cart
+  repo: https://github.com/Smart-Cart-System
+  image: egypt-winner.webp
+  alt: The team on stage at the Egypt IoT and AI Challenge finals with the first place check
+
+- rank: 1st
+  prize: true
   title: NAID Mixed Reality
   year: 2024
+  type: Innovation
   detail: Led the team that built a VR project for autism therapy, covering social interaction and daily living skills. 22 teams from 7 universities.
-  link: https://www.linkedin.com/posts/anton-ashraf_virtualreality-autismtherapy-naid-activity-7243646900829143040-6S1f
+  post: https://www.linkedin.com/posts/anton-ashraf_virtualreality-autismtherapy-naid-activity-7243646900829143040-6S1f
+  certificate: Mixed Reality
+  project: vr-autism-therapy
 
 - rank: 2nd
+  prize: true
   title: MATE ROV Egypt
   year: 2025
+  type: Robotics
   detail: With RobEn's underwater robotics team. Also won Best Product Demonstration and Bang for the Buck.
-  link: https://www.linkedin.com/posts/anton-ashraf_rov-auv-marinerobotics-activity-7324411283351465984-Izuq
+  post: https://www.linkedin.com/posts/anton-ashraf_rov-auv-marinerobotics-activity-7324411283351465984-Izuq
+  certificate: MATE ROV Egypt 2025
 
 - rank: 2nd
+  prize: true
   title: Hack24, AUC and e& Egypt
   year: 2024
+  type: Innovation
   detail: With Ducky Cart, in a month-long open innovation challenge. 86 teams chosen from 141 applications. $500 prize.
-  link: https://www.linkedin.com/posts/anton-ashraf_hack24-innovationchallenge-aastmt-activity-7271939238928019460-_LPF
+  post: https://www.linkedin.com/posts/anton-ashraf_hack24-innovationchallenge-aastmt-activity-7271939238928019460-_LPF
+  project: ducky-cart
+  repo: https://github.com/Smart-Cart-System
+  image: hack24.webp
+  alt: The Hack24 finalists on stage with the second place check
 
 - rank: 3rd
+  prize: true
   title: Fugro AUV Challenge
   year: 2025
+  type: Robotics
   detail: An autonomous underwater vehicle challenge, with team RobEn.
-  link: https://www.linkedin.com/posts/anton-ashraf_rov-auv-marinerobotics-activity-7324411283351465984-Izuq
+  post: https://www.linkedin.com/posts/anton-ashraf_rov-auv-marinerobotics-activity-7324411283351465984-Izuq
+
+- rank: Best poster
+  prize: true
+  home: false
+  title: National Radio Science Conference
+  year: 2025
+  type: Innovation
+  detail: Best graduation project poster at NRSC 2025, for the research behind Ducky Cart.
+  project: ducky-cart
+  repo: https://github.com/Smart-Cart-System
+  image: nrsc-2025.webp
+  alt: Certificate of Best Graduation Project Poster from NRSC 2025
+  certificate_image: nrsc-2025.webp
 
 - rank: 4th
+  prize: true
   title: Rally Startup
   year: 2024
+  type: Business
   detail: Led the Mokbel startup team in the Arab Academy's Rally competition.
-  link: https://www.linkedin.com/posts/anton-ashraf_startup-mokbel-aastrally-activity-7241072421636558848-PQWK
+  post: https://www.linkedin.com/posts/anton-ashraf_startup-mokbel-aastrally-activity-7241072421636558848-PQWK
 
 - rank: 7th
+  prize: true
   title: Dell HackTrick
   year: 2023
+  type: Programming
   detail: Out of more than 250 teams in an eight-day programming challenge. Also won Best Spirit Team.
-  link: https://www.linkedin.com/posts/anton-ashraf_delltechnologies-hackathon-hacktrick-activity-7045016044549095426-_ljc
+  post: https://www.linkedin.com/posts/anton-ashraf_delltechnologies-hackathon-hacktrick-activity-7045016044549095426-_ljc
+  project: dell-hacktrick
+  repo: https://github.com/OmarAhmed-A/DigitalSquad
+  image: hacktrick.webp
+  alt: Team Digital Squad receiving the Best Spirit award at Dell HackTrick
 
 - rank: 13th
   title: ICPC AAST Collegiate Programming Contest
   year: 2021
+  type: Programming
   detail: The Arab Academy's collegiate programming contest, held under ICPC.
+  certificate: "13th place, ICPC AAST contest"
 
 - rank: Top 25%
   title: IEEEXtreme 17.0
   year: 2023
+  type: Programming
   detail: A 24-hour programming competition with 17,000 participants worldwide.
+  certificate: IEEEXtreme 17.0
+
+- rank: Took part
+  home: false
+  title: UAV Competition
+  year: 2024
+  type: Robotics
+  detail: The Military Technical College's international competition in Cairo. I designed the software architecture and led the team that built it.
+  certificate: UAV Competition 2024
+  project: roben-uav
+
+- rank: Took part
+  home: false
+  title: MATE ROV Egypt
+  year: 2024
+  type: Robotics
+  detail: The regional underwater robotics competition, with team RobEn.
+  certificate: MATE ROV Egypt 2024
+
+- rank: Took part
+  home: false
+  title: Venture Capital Case Competition
+  year: 2024
+  type: Business
+  detail: A venture capital case study by Shorooq Partners and the American University in Cairo.
+  certificate: Venture Capital Case Competition
+
+- rank: Took part
+  home: false
+  title: MATE ROV Egypt
+  year: 2023
+  type: Robotics
+  detail: The regional underwater robotics competition, with team RobEn.
+  certificate: MATE ROV Egypt 2023
+  project: rov-camera-streaming
+
+- rank: Took part
+  home: false
+  title: IEEEXtreme 16.0
+  year: 2022
+  type: Programming
+  detail: A 24-hour programming competition with more than 14,600 participants worldwide.
+  certificate: IEEEXtreme 16.0
+
+- rank: Took part
+  home: false
+  title: UMSIC, unmanned systems
+  year: 2022
+  type: Robotics
+  detail: Trained the flag recognition model for the Anubis UAV team at the Military Technical College.
+  certificate: UMSIC 2022
+  project: uav-flag-recognition
+
+- rank: Took part
+  home: false
+  title: MATE ROV Egypt
+  year: 2022
+  type: Robotics
+  detail: Computer vision missions for RobEn's underwater robot, from mapping a wreck to measuring fish.
+  certificate: MATE ROV Egypt 2022
+  project: mate-rov-vision
+  repo: https://github.com/RobEn-AAST/AI-MATE-ROV-2022
