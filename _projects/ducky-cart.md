@@ -46,11 +46,11 @@ model:
     - { at: battery, name: Battery, text: "12 V, 15,000 mAh. The cart warns the store at 20% and 10%, and shuts down safely at 5%." }
     - { at: tablet, name: Tablet, text: "A React screen in Arabic and English with the basket, offers, a store map and payment." }
 won:
-  - { rank: 1st, title: Arab IoT & AI Challenge, year: 2025, text: "Regional winner in the graduation projects track, at GITEX Expand North Star in Dubai.", link: "https://www.linkedin.com/posts/arabiotaichallenge_arabaiotchallenge-expandnorthstar-innovationshowcase-activity-7385666444224700416-62Jm" }
-  - { rank: 1st, title: Egypt IoT & AI Challenge, year: 2025, text: "Winner in the graduation projects track, which led to the regional final.", link: "https://www.linkedin.com/posts/egyptaiiot_closingceremony-egyptiotaichallenge-egyptiotai-activity-7374182389582925824-lLGA", image: egypt-iot-ai.webp, alt: "Two team members at a laptop during the hackathon phase of the Egypt IoT & AI Challenge" }
-  - { rank: Best poster, title: "National Radio Science Conference, NRSC 2025", year: 2025, text: "Best graduation project poster.", image: nrsc-2025.webp, alt: "Certificate of Best Graduation Project Poster from NRSC 2025, listing the six team members" }
+  - { rank: 1st, title: Arab IoT & AI Challenge, year: 2025, text: "Regional winner in the graduation projects track, at GITEX Expand North Star in Dubai.", link: "https://www.linkedin.com/posts/arabiotaichallenge_arabaiotchallenge-expandnorthstar-innovationshowcase-activity-7385666444224700416-62Jm", image: arab-winner.webp, full: arab-winner-full.webp, alt: "Two team members on stage in Dubai with the first place award and the Egyptian flag" }
+  - { rank: 1st, title: Egypt IoT & AI Challenge, year: 2025, text: "First place and EGP 30,000 in the graduation projects track, which led to the regional final.", link: "https://www.linkedin.com/posts/egyptaiiot_closingceremony-egyptiotaichallenge-egyptiotai-activity-7374182389582925824-lLGA", image: egypt-winner.webp, full: egypt-winner-full.webp, alt: "The team on stage at the Egypt IoT & AI Challenge finals with the first place check" }
+  - { rank: On TV, title: Interview on Al-Hayat TV, year: 2025, text: "The cart on national television, in the program Success Story with Mona El-Maraghy.", link: "https://youtu.be/5Nz7k-L29yA?t=744", image: tv-interview.webp, full: tv-interview-full.webp, alt: "The host and the Ducky Cart guest during the television interview" }
   - { rank: 2nd, title: "Hack24, AUC and e& Egypt", year: 2024, text: "86 teams, chosen from 141 applications. $500 prize.", link: "https://www.linkedin.com/posts/anton-ashraf_hack24-innovationchallenge-aastmt-activity-7271939238928019460-_LPF", image: hack24.webp, alt: "The team on stage at Hack24 with the second place check" }
-  - { rank: TV, title: Interview on Al-Hayat TV, year: 2025, text: "The team explains the cart on national television.", link: "https://youtu.be/5Nz7k-L29yA?t=744" }
+  - { rank: Best poster, title: "National Radio Science Conference, NRSC 2025", year: 2025, text: "Best graduation project poster.", image: nrsc-2025.webp, alt: "Certificate of Best Graduation Project Poster from NRSC 2025, listing the six team members" }
 related: [cart-pcb, barcode-detector]
 tech:
   Python: "All the software on the cart: cameras, weight, lights, sound and network"
@@ -71,6 +71,7 @@ tech:
   OpenAI: Suggests recipes from what you bought
 media:
   - { src: cart-wiring.webp, alt: "Wiring diagram: battery, buck converter, custom board, load cells, light strip, Raspberry Pi, cameras and speakers", caption: "How everything connects. From the graduation book." }
+  - { src: egypt-iot-ai.webp, alt: Two team members at a laptop during the hackathon, caption: Working on the cart during the Egypt IoT & AI Challenge hackathon. }
   - { src: cart-scan-camera.webp, alt: A small camera in a black 3D-printed bracket on the side of the yellow basket, caption: One of the two scanning cameras in its 3D-printed bracket. }
   - { src: cart-light-bar.webp, alt: The light bar on the cart, with speaker grilles at both ends, caption: The light bar with a speaker at each end. }
   - { src: cart-nav-camera.webp, alt: Top view of the light bar with the small navigation camera marked, caption: The navigation camera sits on top and looks at the ceiling. }
