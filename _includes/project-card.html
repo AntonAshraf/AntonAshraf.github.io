@@ -1,0 +1,17 @@
+{%- assign p = include.p -%}
+{%- assign card = '/assets/img/cards/' | append: p.slug | append: '.webp' -%}{%- assign hit = site.static_files | where: "path", card -%}
+<li class="pcard" data-group="{{ p.type }}" data-stack="{% include tech-names.html tech=p.tech sep='|' %}" data-find="{{ p.title | append: ' ' | append: p.summary | append: ' ' | append: p.type | append: ' ' | append: p.result | downcase | escape }}"{% if p.demo %} data-demo-ready{% endif %}{% if p.award %} data-win{% endif %}>
+  <a class="pcard-media" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    {%- if hit.size > 0 %}<img src="{{ card | relative_url }}" alt="" width="900" height="600" loading="{% if include.eager %}eager{% else %}lazy{% endif %}" decoding="async">
+    {%- else %}<span class="pcard-blank">{% for t in p.tech limit: 1 %}{% assign tn = t[0] %}{% include tech-icon.html name=tn %}{% endfor %}</span>{% endif %}
+    {%- if p.demo %}<span class="pcard-tag">{% include icon.html name="play" %} Live demo</span>{% elsif p.app %}<span class="pcard-tag">{% include icon.html name="download" %} Live app</span>{% elsif p.download %}<span class="pcard-tag">{% include icon.html name="download" %} Playable</span>{% endif %}
+  </a>
+  <div class="pcard-text">
+    <p class="pcard-meta">{{ p.year }}<span>{{ p.type }}</span></p>
+    <h2><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h2>
+    {%- if p.result %}<p class="pcard-win">{% if p.award %}{% include tech-icon.html name="~trophy" %}{% else %}{% include tech-icon.html name="~check" %}{% endif %}{{ p.result }}</p>{% endif %}
+    <p>{{ p.summary }}</p>
+    {% include tech-chips.html tech=p.tech limit=5 %}
+    <p class="pcard-go">{% include project-links.html project=p %}<a class="btn btn-line" href="{{ p.url | relative_url }}">{% if p.demo %}Demo and details{% else %}Details{% endif %}<span class="sr"> of {{ p.title }}</span></a></p>
+  </div>
+</li>

@@ -1,9 +1,11 @@
 ---
 layout: default
 ---
-{%- assign featured = site.projects | where_exp: "p", "p.demo" | sort: "year" | reverse -%}
-{%- assign next = featured[0] -%}
-{%- for f in featured -%}{%- if f.url == page.url -%}{%- assign i = forloop.index | modulo: featured.size -%}{%- assign next = featured[i] -%}{%- endif -%}{%- endfor -%}
+{%- assign top = site.projects | where_exp: "p", "p.featured" | sort: "featured" -%}
+{%- assign rest = site.projects | where_exp: "p", "p.featured == nil" | sort: "year" | reverse -%}
+{%- assign list = top | concat: rest -%}
+{%- assign next = list[0] -%}
+{%- for f in list -%}{%- if f.url == page.url -%}{%- assign i = forloop.index | modulo: list.size -%}{%- assign next = list[i] -%}{%- endif -%}{%- endfor -%}
 <section class="field title-band"><div class="wrap project-head">
   <div>
     <p class="crumb"><a href="{{ '/projects/' | relative_url }}">Projects</a></p>
@@ -12,44 +14,102 @@ layout: default
     {%- else %}
     <h1>{{ page.title }}</h1>
     {%- endif %}
+    {%- if page.result %}<p class="head-win">{% if page.award %}{% include tech-icon.html name="~trophy" %}{% else %}{% include tech-icon.html name="~check" %}{% endif %}{{ page.result }}</p>{% endif %}
     <p class="lead">{{ page.summary }}</p>
-    <p class="links">{% include project-links.html project=page %}</p>
+    <p class="actions head-go">{% include project-links.html project=page demo="#demo" all=true size="btn-lg" %}</p>
+    {%- if page.code_note %}<p class="code-note">{% include tech-icon.html name="~lock" %}{{ page.code_note }}</p>{% endif %}
+    {% include tech-chips.html tech=page.tech %}
   </div>
   <dl class="spec">
+    {%- if page.role %}<div><dt>My role</dt><dd>{{ page.role }}</dd></div>{% endif %}
+    {%- if page.team %}<div><dt>Team</dt><dd>{{ page.team }}</dd></div>{% endif %}
     <div><dt>Year</dt><dd>{{ page.year }}</dd></div>
     <div><dt>Area</dt><dd>{{ page.type }}</dd></div>
     {%- for f in page.facts %}<div><dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd></div>{% endfor %}
   </dl>
 </div></section>
-{%- if page.demo %}
-<section class="wrap demo-wrap" aria-label="Interactive demo" style="view-transition-name:{{ page.demo }}-demo">{% include demos/{{ page.demo }}.html %}</section>
+{%- if page.highlights %}
+<section class="wrap highs" aria-label="In numbers"><ul>
+  {%- for h in page.highlights %}{% assign key = "~" | append: h.icon %}<li>{% include tech-icon.html name=key %}<strong>{{ h.value }}</strong><span>{{ h.label }}</span></li>{% endfor %}
+</ul></section>
 {%- endif %}
+{%- if page.demo == nil and page.media == nil and page.film == nil and page.boxes == nil and page.cover != false %}
+{%- assign card = '/assets/img/cards/' | append: page.slug | append: '.webp' -%}{%- assign hit = site.static_files | where: "path", card -%}
+{%- if hit.size > 0 %}
+<section class="wrap cover"><img src="{{ '/assets/img/cards/' | append: page.slug | append: '.webp' | relative_url }}" alt="{{ page.cover_alt | default: 'Illustration of the project' | escape }}" width="900" height="600"></section>
+{%- endif %}
+{%- endif %}
+{%- if page.demo %}
+<section class="wrap demo-wrap" id="demo" aria-label="Interactive demo">{% include demos/{{ page.demo }}.html %}</section>
+{%- endif %}
+{%- if page.steps %}
+<section class="wrap steps">
+  <h2>How it works in the store</h2>
+  <ol>
+    {%- for s in page.steps %}
+    <li><video muted loop playsinline preload="none" poster="{{ '/assets/media/' | append: s.clip | append: '.webp' | relative_url }}" width="480" height="270" data-clip aria-label="{{ s.title }}"><source src="{{ '/assets/media/' | append: s.clip | append: '.mp4' | relative_url }}" type="video/mp4"></video>
+      <h3>{{ s.title }}</h3><p>{{ s.text }}</p></li>
+    {%- endfor %}
+  </ol>
+</section>
+{%- endif %}
+{%- if page.model %}{% include model.html model=page.model title=page.title %}{% endif %}
 <section class="wrap project-body">
   <div class="prose">
-    <h2>How it works</h2>
+    <h2>{% if page.steps %}The engineering{% else %}How it works{% endif %}</h2>
     {{ content }}
   </div>
   <div class="tech">
     <h2>Technologies</h2>
-    <dl>{% for t in page.tech %}<div><dt>{{ t[0] }}</dt><dd>{{ t[1] }}</dd></div>{% endfor %}</dl>
+    <dl>{% for t in page.tech %}{% assign tn = t[0] %}<div>{% include tech-icon.html name=tn %}<dt>{{ t[0] }}</dt><dd>{{ t[1] }}</dd></div>{% endfor %}</dl>
   </div>
 </section>
-{%- if page.model %}{% include model.html model=page.model title=page.title %}{% endif %}
-{%- if page.media or page.demo == nil and page.image or page.boxes and page.demo == "uav" %}
+{% include repo-facts.html slug=page.slug %}
+{%- if page.prints %}
+<section class="wrap outputs">
+  <h2>What it prints</h2>
+  {%- for o in page.prints %}<figure><figcaption>{{ o.title }}</figcaption><pre tabindex="0">{{ o.text | escape }}</pre></figure>{% endfor %}
+</section>
+{%- endif %}
+{%- if page.won %}
+<section class="results won"><div class="wrap">
+  <h2>What it won</h2>
+  <ul>
+    {%- for w in page.won %}
+    <li{% if w.image %} class="won-photo"{% endif %}>
+      {%- if w.image %}<img src="{{ '/assets/media/' | append: w.image | relative_url }}" alt="{{ w.alt | escape }}" loading="lazy" decoding="async">{% endif %}
+      <div><p class="rank">{{ w.rank }}</p><h3>{% if w.link %}<a href="{{ w.link }}" target="_blank" rel="noopener">{{ w.title }}</a>{% else %}{{ w.title }}{% endif %}</h3><p>{{ w.year }}. {{ w.text }}</p></div>
+    </li>
+    {%- endfor %}
+  </ul>
+</div></section>
+{%- endif %}
+{%- if page.media or page.film or page.boxes %}
 <section class="wrap media">
-  {%- if page.boxes and page.demo == "uav" %}
-  <figure>{% include photo.html image=page.image alt=page.alt boxes=page.boxes class="shot-wide" %}{% if page.caption %}<figcaption>{{ page.caption }}</figcaption>{% endif %}</figure>
+  <h2>{% if page.film %}Video and photos{% else %}See it{% endif %}</h2>
+  {%- if page.film %}
+  <figure class="media-wide"><video controls muted playsinline preload="none" poster="{{ '/assets/media/' | append: page.film | replace: '.mp4', '.webp' | relative_url }}"><source src="{{ '/assets/media/' | append: page.film | relative_url }}" type="video/mp4"></video><figcaption>The full walkthrough in a Spinneys store. No sound.</figcaption></figure>
   {%- endif %}
+  {%- if page.boxes and page.demo == "uav" %}
+  <figure class="media-wide">{% include photo.html image=page.image alt=page.alt boxes=page.boxes class="shot-wide" %}{% if page.caption %}<figcaption>{{ page.caption }}</figcaption>{% endif %}</figure>
+  {%- endif %}
+  {%- if page.media %}<div class="media-grid">{% endif %}
   {%- for m in page.media %}
   <figure>
     {%- if m.src contains ".mp4" %}
-    <video controls muted loop playsinline preload="none" poster="{{ '/assets/media/' | append: m.poster | relative_url }}"><source src="{{ '/assets/media/' | append: m.src | relative_url }}" type="video/mp4"></video>
+    <video controls muted loop playsinline preload="none" poster="{{ '/assets/media/' | append: m.poster | relative_url }}" data-clip><source src="{{ '/assets/media/' | append: m.src | relative_url }}" type="video/mp4"></video>
     {%- else %}
-    <img src="{{ '/assets/media/' | append: m.src | relative_url }}" alt="{{ m.alt | escape }}" loading="lazy" decoding="async">
+    <a href="{{ '/assets/media/' | append: m.src | relative_url }}" target="_blank"><img src="{{ '/assets/media/' | append: m.src | relative_url }}" alt="{{ m.alt | escape }}" loading="lazy" decoding="async"></a>
     {%- endif %}
     <figcaption>{{ m.caption }}</figcaption>
   </figure>
   {%- endfor %}
+  {%- if page.media %}</div>{% endif %}
 </section>
 {%- endif %}
-<section class="wrap next"><a href="{{ next.url | relative_url }}"><span>Next demo</span>{{ next.title }}</a></section>
+{%- if page.related %}
+<section class="wrap related"><h2>Related projects</h2><ul class="pcards">
+  {%- for r in page.related %}{% for p in site.projects %}{% if p.slug == r %}{% include project-card.html p=p %}{% endif %}{% endfor %}{% endfor %}
+</ul></section>
+{%- endif %}
+<section class="wrap next"><a href="{{ next.url | relative_url }}"><span>Next project</span>{{ next.title }}</a></section>

@@ -19,7 +19,7 @@ boxes: # x, y, width, height in % of the image, then an optional label
 caption: Boxes are unedited output from a stock object detector, run on this photo.
 facts:
   Event: Military Technical College, Cairo
-  Role: Software architect and team lead
+  Dates: July 27 to August 1, 2024
 model:
   name: uav
   note: Its shape follows the photo of the aircraft below.
@@ -30,6 +30,13 @@ model:
     - { at: tail, name: Tail, text: "The fin and tailplane hold its heading and pitch." }
     - { at: prop, name: Propeller, text: "Pulls the aircraft along the search route." }
     - { at: gear, name: Landing gear, text: "Wheels for taking off and landing on sand." }
+role: Software architect and team lead
+team: RobEn club, AASTMT
+code_note: The team keeps this code private.
+highlights:
+  - { icon: person, value: "Architect", label: "designed the full software structure" }
+  - { icon: people, value: "Team lead", label: "led the engineers who built it" }
+  - { icon: award, value: "UAV Competition", label: "Military Technical College, 2024" }
 tech:
   Python: Main language for the mission software
   OpenCV: Image recognition on what the aircraft sees

@@ -23,11 +23,14 @@ How it works, in Markdown.
 
 It then appears by itself in the project list, the filters, the skill counts and the sitemap.
 
-- `type` can be an existing group (Vision and AI, Robotics and hardware, Web and software, Mobile, Games, Systems) or a new one.
+- `type` can be an existing group (Vision and AI, Robotics and hardware, Web and software, Mobile, Games and VR, Systems) or a new one.
+- **Picture on the card:** put `my-project.webp` (900 x 600, same name as the file) in `assets/img/cards/`. Without one, the card shows an icon.
+- `role`, `team`, `result` and `highlights` fill the quick facts. Add `award: true` if the result is a prize.
 - `featured: 7` also shows it on the home page, in that position. It then needs an `image`, placed in `assets/img/`.
-- `video`, `download`, `app` and `live` add more buttons. `logo` with `app` shows an app icon that opens the app's page.
+- Buttons: `repo` (Code on GitHub), `app`, `design`, `video`, `download`, `live` and `post`. If the code is private, say so in `code_note`.
+- `media` adds images or `.mp4` recordings, placed in `assets/media/`. `prints` shows sample output of a program.
+- `won`, `steps` and `related` add a prize list, a step-by-step with short clips, and links to other projects. See `_projects/ducky-cart.md`.
 - `demo` and `model` connect a project to an interactive demo or a 3D model (see below).
-- `media` adds images or `.mp4` recordings, placed in `assets/media/`.
 
 ## Change anything else
 
@@ -37,6 +40,9 @@ It then appears by itself in the project list, the filters, the skill counts and
 | Jobs and leadership | `_data/experience.yml` |
 | Competition results | `_data/awards.yml` |
 | Skills | `_data/skills.yml` |
+| The "At a glance" strip | `glance` in `_data/profile.yml` |
+| Contributors, commits and languages on project pages | `_data/repos.yml` |
+| Technology icons | `_data/icons.yml`, names from `assets/img/tech.svg` |
 | Certificates | `_data/certificates.yml`, with the image in `assets/img/certs/` |
 | Words in the opening film | `_includes/film.html` |
 | Colors and layout | `assets/css/site.css` |
@@ -47,11 +53,11 @@ Each data file starts with a short note on its fields. A skill links to its proj
 
 - **Pages:** Jekyll templates in `_layouts/` and `_includes/`.
 - **Opening film:** real-time 3D with three.js, in `assets/js/film/`. The aircraft, underwater robot and cart are built in code. It pauses off screen, lowers its resolution on slow devices, and becomes a still image for visitors who prefer reduced motion.
-- **Demos:** one small file each in `assets/js/demos/`, with matching markup in `_includes/demos/`. A project uses one through `demo: name`.
-- **3D models to take apart:** `model:` in a project file picks the aircraft (`uav`), robot (`rov`) or cart (`cart`) and lists its parts. See `_projects/rov-camera-streaming.md` for an example; the text of each part can be edited there.
+- **Demos:** one small file each in `assets/js/demos/`. They play by themselves until the visitor takes over, with matching markup in `_includes/demos/`. A project uses one through `demo: name`.
+- **3D models to take apart:** `model:` in a project file picks the aircraft (`uav`), robot (`rov`), cart (`cart`) or circuit board (`pcb`) and lists its parts. See `_projects/rov-camera-streaming.md` for an example; the text of each part can be edited there.
 
 To preview on your computer: `gem install jekyll -v 3.10.0`, then `jekyll serve`.
 
 ## Credits
 
-[three.js](https://threejs.org) (MIT), [Bootstrap Icons](https://icons.getbootstrap.com) (MIT) and the [Archivo](https://github.com/Omnibus-Type/Archivo) typeface (OFL).
+[three.js](https://threejs.org) (MIT), [Bootstrap Icons](https://icons.getbootstrap.com) (MIT), [Simple Icons](https://simpleicons.org) (CC0) and the [Archivo](https://github.com/Omnibus-Type/Archivo) typeface (OFL).

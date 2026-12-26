@@ -46,7 +46,7 @@ permalink: /resume.html
   <section>
     <h2>Selected projects</h2>
     {%- assign featured = site.projects | where_exp: "p", "p.featured" | sort: "featured" -%}
-    {%- for p in featured %}
+    {%- for p in featured limit: 6 %}
     <article class="cv-item">
       <header><h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3><span>{{ p.year }}</span></header>
       <p>{{ p.summary }}</p>

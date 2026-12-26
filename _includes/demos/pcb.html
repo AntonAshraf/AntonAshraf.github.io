@@ -1,0 +1,19 @@
+<div class="demo" data-demo="pcb" data-photo="{{ '/assets/media/cart-pcb.webp' | relative_url }}">
+  <div class="demo-stage"><canvas data-stage role="img" aria-label="The assembled circuit board with one circuit marked, next to a live diagram of that circuit"></canvas></div>
+  <div class="demo-bar">
+    <button class="chip" type="button" data-tab="battery" aria-pressed="true">Battery</button>
+    <button class="chip" type="button" data-tab="light" aria-pressed="false">Light bar</button>
+    <button class="chip" type="button" data-tab="weight" aria-pressed="false">Load cells</button>
+    <label class="demo-inline" data-for="battery">Battery voltage <output data-voltout>12.4 V</output><input type="range" min="8.8" max="12.6" step="0.1" value="12.4" data-volt></label>
+    <span class="demo-set" data-for="light" hidden>
+      <button class="chip" type="button" data-event="read">Barcode read</button><button class="chip" type="button" data-event="add">Item added</button><button class="chip" type="button" data-event="out">Item removed</button><button class="chip" type="button" data-event="bad">Not scanned</button>
+    </span>
+    <p data-for="weight" hidden>Drag the 1 kg box around the platform.</p>
+  </div>
+  <div class="demo-side">
+    <h4>What is happening</h4>
+    <p class="demo-status" data-status role="status"></p>
+    <ul class="demo-list"><li><span>Battery</span><span>divider and MCP3008</span></li><li><span>Light bar</span><span>2N2222 and IRF1010</span></li><li><span>Load cells</span><span>one shared HX711</span></li></ul>
+  </div>
+  <p class="demo-about">A simulation of the board's circuits. The battery limits and formulas are the ones in the cart's own monitoring service.</p>
+</div>

@@ -1,7 +1,7 @@
 // A 3D model to turn around and take apart. The parts and their text come from `model:` in the project file.
 import * as T from '../film/three.min.js';
-import { uav, rov, cart } from '../film/models.js';
-import { calm, clamp, lerp, all, bind, loop } from './kit.js';
+import { uav, rov, cart, pcb } from '../film/models.js';
+import { calm, clamp, lerp, all, bind, loop, auto } from './kit.js';
 
 const V = (x, y, z) => new T.Vector3(x, y, z), away = k => m => V(Math.sign(m.position.x) * k, 0, 0);
 // yaw and pitch of the camera, its distance, the point it looks at;
@@ -16,10 +16,15 @@ const KIT = {
     tether: { at: [.03, 1.35, .95], view: [2.2, .2], out: [0, 1.25, 0] }, thrusters: { at: [1.2, 0, -.7], view: [2.2, .1], out: m => V(Math.sign(m.position.x) * (Math.abs(m.position.x) > 1 ? 1.15 : .15), Math.abs(m.position.x) > 1 ? 0 : .62, 0) },
     lamps: { at: [-.62, -.42, -1.2], view: [2.95, 0], out: [0, -.35, -.75] }, float: { at: [.75, .95, -.6], view: [2.5, .5], out: [0, 1.15, 0] },
     frame: { out: away(.62) }, gripper: { out: [0, -.35, -.7] } } },
-  cart: { make: () => cart(true), view: [-.95, .26], far: 3.9, mid: [0, 1.12, 0], parts: {
-    camera: { at: [0, 2.2, .02], view: [-1.1, .1], out: [0, .5, 0] }, items: { at: [-.05, 1.35, 0], view: [-.8, .5], out: [0, .62, 0] },
-    edge: { at: [-.2, .46, -.05], view: [-1.2, .3], out: [-.8, -.04, 0] }, sensors: { at: [-.27, .63, -.5], view: [-1.3, -.22], out: [0, -.36, 0] },
-    tablet: { at: [-.05, 1.5, .8], view: [-.3, .35], out: [0, .25, .5] } } }
+  cart: { make: () => cart(true), view: [-.8, .3], far: 4.2, mid: [0, 1.08, 0], parts: {
+    camera: { at: [-.47, 1.42, .42], view: [-1.2, .35], out: m => V(Math.sign(m.position.x) * .42, .18, 0) }, scale: { at: [-.3, .68, -.2], view: [-1.1, .42], out: [0, -.02, 0] },
+    pi: { at: [-.14, .55, .12], view: [-1.25, .35], out: [-.72, -.06, .1] }, nav: { at: [0, 1.5, -.86], view: [-.85, -.2], out: [0, .3, -.3] },
+    light: { at: [0, 1.36, -.82], view: [-.35, .55], out: [0, .34, -.28] }, battery: { at: [-.1, .54, -.15], view: [-1.7, .2], out: [-.72, -.06, -.3] },
+    tablet: { at: [-.2, 1.58, .9], view: [-.25, .5], out: [0, .28, .42] }, items: { at: [-.05, 1.35, 0], view: [-.7, .5], out: [0, .75, 0] } } },
+  pcb: { make: pcb, view: [.35, .85], far: 7.4, mid: [0, -.05, .05], parts: {
+    hx: { at: [-.75, .5, .03], view: [-.35, .75], out: [0, .95, 0] }, cells: { at: [-1.88, .4, .28], view: [-.9, .6], out: [-.75, .3, 0] }, adc: { at: [1.14, .24, -.52], view: [.45, .7], out: [0, .9, 0] },
+    driver: { at: [1.05, .66, .68], view: [.6, .55], out: [.35, .75, .3] }, power: { at: [-1.4, .72, -.85], view: [-.4, .6], out: [-.3, .85, -.35] }, volt: { at: [-.55, .5, 1.13], view: [0, .6], out: [0, .4, .7] },
+    header: { at: [.45, .5, -1.19], view: [2.7, .5], out: [0, .5, -.75] }, pi: { at: [1.5, -.5, 1.2], view: [.6, .1], out: [0, -.85, 0] }, board: { out: [0, 0, 0] } } }
 };
 
 export function mount(el) {
@@ -102,4 +107,6 @@ export function mount(el) {
   }).observe(stage);
   canvas.addEventListener('webglcontextlost', () => el.classList.add('flat'));
   loop(el, dt => { if (!calm) step(dt); });
+  // shows each part in turn, then the whole thing taken apart
+  auto(el, async hold => { await hold(3200); for (let i = 0; i < picks.length; i++) { if (now !== i) pick(i); await hold(3000); } if (now >= 0) pick(now); await hold(700); if (!wantOpen) q.apart.onclick(); await hold(4200); if (wantOpen) q.apart.onclick(); idle = true; }, () => { idle = false; });
 }

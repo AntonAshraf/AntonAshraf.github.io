@@ -1,0 +1,150 @@
+# Facts from the git history of each public repository, written by a script on December 26, 2026.
+# Shown on the project page with the same file name. Leave a project out and its panel disappears.
+
+auto-refresh:
+  contributors: 1
+  commits: 5
+  period: "July 2026"
+  lines: "938"
+  languages: [["JavaScript", 56], ["CSS", 34], ["HTML", 10]]
+ball-and-beam:
+  contributors: 1
+  commits: 3
+  period: "December 2023"
+  lines: "468"
+  license: GPL-3.0
+  languages: [["C++", 88], ["C", 12]]
+barcode-detector:
+  contributors: 2
+  commits: 12
+  period: "January 2025"
+  lines: "452"
+  languages: [["Python", 42], ["CSS", 35], ["HTML", 13], ["Bash", 10]]
+bat-ascend:
+  contributors: 1
+  commits: 3
+  period: "August 2024"
+  lines: "229"
+  license: MIT
+  languages: [["C#", 100]]
+bug-tracker:
+  contributors: 5
+  commits: 141
+  period: "May 2023 to June 2023"
+  lines: "3,107"
+  license: MIT
+  languages: [["Java", 97], ["SQL", 3]]
+c-compiler:
+  contributors: 2
+  commits: 34
+  period: "December 2023 to August 2024"
+  lines: "1,451"
+  languages: [["C++", 68], ["C", 27], ["Assembly", 4]]
+campus-car-park:
+  contributors: 4
+  commits: 20
+  period: "January 2023 to February 2024"
+  lines: "617"
+  languages: [["VHDL", 100]]
+dell-hacktrick:
+  contributors: 4
+  commits: 48
+  period: "March 2023"
+  lines: "2,073"
+  languages: [["Python", 84], ["JavaScript", 9], ["CSS", 4], ["HTML", 2]]
+easyglobe:
+  contributors: 2
+  commits: 5
+  period: "November 2024"
+  lines: "636"
+  languages: [["Dart", 100]]
+fanzawy:
+  contributors: 3
+  commits: 18
+  period: "December 2024"
+  lines: "3,636"
+  languages: [["Dart", 100]]
+kayas-adventure:
+  contributors: 1
+  commits: 3
+  period: "August 2024"
+  lines: "307"
+  license: MIT
+  languages: [["C#", 100]]
+managehub:
+  contributors: 1
+  commits: 4
+  period: "January 2025"
+  lines: "3,251"
+  license: Apache-2.0
+  languages: [["Java", 96], ["SQL", 4]]
+mate-rov-vision:
+  contributors: 19
+  commits: 133
+  period: "April 2022 to May 2022"
+  lines: "696"
+  languages: [["Python", 100]]
+mummy-spin-of-death:
+  contributors: 1
+  commits: 3
+  period: "August 2024"
+  lines: "308"
+  license: MIT
+  languages: [["C#", 100]]
+networks-and-sockets:
+  contributors: 1
+  commits: 5
+  period: "March 2025"
+  lines: "108"
+  license: Apache-2.0
+  languages: [["Python", 100]]
+numerical-calculator:
+  contributors: 1
+  commits: 24
+  period: "October 2023 to November 2023"
+  lines: "728"
+  license: MIT
+  languages: [["Python", 100]]
+processes-and-threads:
+  contributors: 1
+  commits: 4
+  period: "March 2025"
+  lines: "163"
+  license: Apache-2.0
+  languages: [["C", 100]]
+smart-home:
+  contributors: 3
+  commits: 14
+  period: "May 2024 to June 2024"
+  lines: "534"
+  license: MIT
+  languages: [["C", 93], ["C++", 7]]
+spotify-search:
+  contributors: 2
+  commits: 9
+  period: "January 2025"
+  lines: "671"
+  license: Apache-2.0
+  languages: [["Dart", 100]]
+temperature-monitor:
+  contributors: 1
+  commits: 3
+  period: "March 2025"
+  lines: "180"
+  license: Apache-2.0
+  languages: [["Assembly", 100]]
+trashfall:
+  contributors: 1
+  commits: 5
+  period: "June 2024"
+  lines: "808"
+  license: MIT
+  languages: [["Python", 100]]
+ducky-cart:
+  contributors: 4
+  commits: 262
+  period: "October 2024 to November 2025"
+  lines: "14,676"
+  license: Apache-2.0
+  repositories: 4
+  languages: [["Python", 64], ["TypeScript", 33]]

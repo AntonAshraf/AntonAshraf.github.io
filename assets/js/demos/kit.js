@@ -56,3 +56,25 @@ export function box(s, x, y, w, h, label, t = 1, color = C.hot) {
   }
   c.restore();
 }
+
+// Plays a demo by itself until the visitor steps in. play(hold) is one round; hold(ms) waits, and only
+// counts time while the demo is on screen. A finger that is only scrolling the page does not stop it.
+export function auto(el, play, onstop) {
+  if (calm) return { on: () => false, stop() {} };
+  let done = false, seen = false, press = 0; const STOP = {};
+  const tag = document.createElement('p'); tag.className = 'demo-auto'; tag.textContent = matchMedia('(hover: hover)').matches ? 'Auto play. Click to take over' : 'Auto play. Tap to take over';
+  el.querySelector('.demo-stage').append(tag);
+  const stop = () => { if (done) return; done = true; clearTimeout(press); tag.remove(); if (onstop) onstop(); };
+  const by = e => { if (e.isTrusted) stop(); };
+  el.addEventListener('pointerdown', e => { if (!e.isTrusted) return; if (e.pointerType === 'mouse') stop(); else press = setTimeout(stop, 220); }, true);
+  ['pointercancel', 'touchmove'].forEach(n => el.addEventListener(n, () => { if (n === 'pointercancel') clearTimeout(press); }, { capture: true, passive: true }));
+  ['click', 'keydown', 'input'].forEach(n => el.addEventListener(n, by, true));
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .25 }).observe(el.querySelector('.demo-stage'));
+  const hold = ms => new Promise((ok, no) => {
+    let left = ms, last = performance.now();
+    const tick = now => { if (done) return no(STOP); if (seen && !document.hidden) left -= Math.min(100, now - last); last = now; left <= 0 ? ok() : requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+  (async () => { try { while (!done) { await hold(60); await play(hold); } } catch (e) { if (e !== STOP) throw e; } })();
+  return { on: () => !done, stop };
+}

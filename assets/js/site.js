@@ -14,7 +14,7 @@ $$('.card-text, .feature-text, .flight > li, .about-text, .cert, .media figure')
 });
 // Section headings rise word by word
 if (!calm) $$('main h2').forEach(h => {
-  if (h.closest('.film, .cv, .viewer, .rows') || h.getBoundingClientRect().top < innerHeight) return;
+  if (h.closest('.film, .cv, .viewer, .pcards, .related, .won') || h.getBoundingClientRect().top < innerHeight) return;
   h.innerHTML = h.textContent.trim().split(/\s+/).map((w, i) => `<span class="rise"><span style="--i:${i}">${w}</span></span>`).join(' ');
   h.classList.add('lift');
 });
@@ -103,6 +103,10 @@ if (flight) {
   }, { passive: true });
 }
 
+// Short clips play while they are on screen
+const clips = new IntersectionObserver(list => list.forEach(({ isIntersecting, target: v }) => { if (isIntersecting && !calm) v.play().catch(() => {}); else v.pause(); }), { threshold: .5 });
+$$('video[data-clip]').forEach(v => clips.observe(v));
+
 // Résumé page: PDF or text version
 const cvSwitch = $('[data-switch]');
 if (cvSwitch) {
@@ -116,20 +120,26 @@ if (cvSwitch) {
 const filters = $('[data-filters]');
 if (filters) {
   const items = $$('[data-list] > *'), out = $('p', filters), noun = filters.dataset.noun;
-  const buttons = $$('button', filters);
-  const show = (test, text) => {
+  const buttons = $$('button', filters), find = $('[data-find-box]', filters), none = $('[data-none]');
+  const show = (test, text, plain) => {
     const run = () => {
       let n = 0;
-      items.forEach(el => { const ok = test(el); el.hidden = !ok; el.style.display = ok ? '' : 'none'; if (ok) { n++; el.classList.add('seen'); } });
+      items.forEach(el => { const ok = test(el); el.hidden = !ok; el.style.display = ok ? '' : 'none'; if (ok) { n++; el.classList.add('seen'); } }); if (none) none.hidden = n > 0;
       out.textContent = `${n} ${n === 1 ? noun.replace(/s$/, '') : noun}${text || ''}`;
     };
-    document.startViewTransition && !calm ? document.startViewTransition(run) : run();
+    document.startViewTransition && !calm && !plain ? document.startViewTransition(run) : run();
   };
   const pick = v => {
     buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.value === v));
-    show(el => !v || (v === 'demo' ? 'demoReady' in el.dataset : el.dataset.group === v));
+    if (find) find.value = '';
+    show(el => !v || (v === 'demo' ? 'demoReady' in el.dataset : v === 'win' ? 'win' in el.dataset : el.dataset.group === v));
   };
   buttons.forEach(b => b.onclick = () => { history.replaceState(null, '', location.pathname); pick(b.dataset.value); });
+  // words can match a title, a technology or anything in the summary
+  if (find) find.addEventListener('input', () => {
+    const words = find.value.toLowerCase().split(/\s+/).filter(Boolean); buttons.forEach(b => b.setAttribute('aria-pressed', !words.length && !b.dataset.value));
+    show(el => { const hay = el.dataset.find + ' ' + el.dataset.stack.toLowerCase(); return words.every(w => hay.includes(w)); }, '', true);
+  });
   const skill = new URLSearchParams(location.search).get('skill');
   if (skill) {
     buttons.forEach(b => b.setAttribute('aria-pressed', false));

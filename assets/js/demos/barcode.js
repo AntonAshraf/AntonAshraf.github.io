@@ -1,6 +1,6 @@
 // The threshold and the decoding below really run in the browser, on the photos
 // (or the visitor's camera). The box and outline were prepared in advance.
-import { stage, loop, box, C, clamp, all, bind, calm, ease } from './kit.js';
+import { stage, loop, auto, box, C, clamp, all, bind, calm, ease } from './kit.js';
 
 const PHOTOS = {
   product: { poly: [[33, 49.8], [59.2, 48.1], [59.6, 60.2], [33.5, 61.9]] },
@@ -42,9 +42,9 @@ export function line(gray, W, H, y, th) {
 const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
 
 export async function mount(el) {
-  const q = bind(el), base = el.dataset.base, s = stage(q.stage, w => w < 560 ? [560, 440] : [820, 540]), { c } = s;
+  const q = bind(el), base = el.dataset.base, s = stage(q.stage, w => w < 560 ? [560, 400] : [820, 540]), { c } = s;
   const steps = all(el, '[data-step-n]'), picks = all(el, '[data-photo]'), bw = document.createElement('canvas'), bc = bw.getContext('2d', { willReadFrequently: true });
-  let photo, crop, gray, cur = 'product', step = 0, t = 0, scan = .5, hit = null, cam = null, auto = !calm, wait = 0;
+  let photo, crop, gray, cur = 'product', step = 0, t = 0, scan = .5, hit = null, cam = null;
   const say = m => { q.status.textContent = m; };
 
   const clean = () => {
@@ -57,8 +57,8 @@ export async function mount(el) {
     q.scanout.textContent = Math.round(scan * 100) + '%';
     if (step === 3) { q.code.textContent = hit ? hit.code : 'No code'; say(hit ? 'Read in your browser. The check digit matches.' : 'This line can’t be read. Move it, or set the threshold back to 90.'); }
   };
-  const go = (n, by) => {
-    if (by) auto = false; step = n; t = calm ? 1 : 0; steps.forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+  const go = n => {
+    step = n; t = calm ? 1 : 0; steps.forEach((b, i) => b.setAttribute('aria-pressed', i === n));
     q.levelbox.hidden = n < 2; q.scanbox.hidden = n < 3;
     if (n < 3) q.code.textContent = '';
     say(['A box is placed around the barcode. Its center is the hint for the next step.', 'Everything outside the outline is dropped.', 'Pixels darker than the threshold turn black, and the rest turn white.', ''][n]);
@@ -74,7 +74,7 @@ export async function mount(el) {
   // live camera: every frame stays on this device
   const stopCam = () => { if (!cam) return; cam.srcObject.getTracks().forEach(k => k.stop()); cam = null; q.camera.textContent = 'Use your camera'; };
   q.camera.onclick = async () => {
-    auto = false; if (cam) { await pick(cur); return go(0); }
+    if (cam) { await pick(cur); return go(0); }
     try {
       const v = document.createElement('video'); v.muted = v.playsInline = true; v.srcObject = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 } } });
       await v.play(); cam = v; q.camera.textContent = 'Stop camera'; q.levelbox.hidden = q.scanbox.hidden = true; q.code.textContent = ''; steps.forEach(b => { b.disabled = true; b.setAttribute('aria-pressed', false); }); picks.forEach(b => b.setAttribute('aria-pressed', false)); hit = null; say('Hold a product barcode level, inside the frame.');
@@ -115,12 +115,12 @@ export async function mount(el) {
         [...hit.code].forEach((d, i) => { if (t * 26 > i) c.fillText(d, i === 0 ? a - m * 6 : a + m * (i < 7 ? 3 + (i - .5) * 7 : 8 + (i - .5) * 7), y + h + 14); }); }
     }
   }
-  steps.forEach((b, i) => b.onclick = () => go(i, true));
-  picks.forEach(b => b.onclick = async () => { auto = false; await pick(b.dataset.photo); go(cam ? 0 : step); });
-  q.level.oninput = () => { auto = false; clean(); draw(); };
-  q.scan.oninput = () => { auto = false; scan = q.scan.value / 100; read(); draw(); };
+  steps.forEach((b, i) => b.onclick = () => go(i));
+  picks.forEach(b => b.onclick = async () => { await pick(b.dataset.photo); go(cam ? 0 : step); });
+  q.level.oninput = () => { clean(); draw(); };
+  q.scan.oninput = () => { scan = q.scan.value / 100; read(); draw(); };
   let drag = false; const move = e => { const k = Math.min((s.W - 40) / crop.width, (s.H - 120) / crop.height), h = crop.height * k; scan = clamp((s.at(e)[1] - (s.H - h) / 2 + 14) / h, .02, .98); q.scan.value = scan * 100; read(); draw(); };
-  q.stage.onpointerdown = e => { if (step === 3 && !cam) { drag = true; auto = false; q.stage.setPointerCapture(e.pointerId); move(e); } };
+  q.stage.onpointerdown = e => { if (step === 3 && !cam) { drag = true; q.stage.setPointerCapture(e.pointerId); move(e); } };
   q.stage.onpointermove = e => { if (drag) move(e); }; q.stage.onpointerup = q.stage.onpointercancel = () => { drag = false; };
 
   await pick('product'); go(0);
@@ -128,8 +128,14 @@ export async function mount(el) {
   loop(el, dt => {
     t = Math.min(1, t + dt * .9);
     if (cam && ++tick % 6 === 0) { const h = camRead(); if (h) { hit = h; q.code.textContent = h.code; say('Read from your camera. The check digit matches.'); } }
-    if (auto && (wait += dt) > 2.6) { wait = 0; step < 3 ? go(step + 1) : auto = false; }
     draw();
   });
   s.start(draw);
+  const lines = v => { scan = v; q.scan.value = v * 100; read(); };
+  auto(el, async hold => {
+    for (const n of ['product', 'box', 'ko7l']) {
+      await pick(n); go(0); await hold(2400); go(1); await hold(2200); go(2); await hold(1900);
+      go(3); for (let i = 0; i < 46; i++) { lines(.5 + Math.sin(i / 7) * .34); draw(); await hold(60); } lines(.5); await hold(1500);
+    }
+  });
 }

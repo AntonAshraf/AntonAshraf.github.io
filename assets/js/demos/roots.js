@@ -1,4 +1,4 @@
-import { stage, C, bind, all, calm, clamp } from './kit.js';
+import { stage, auto, C, bind, all, calm, clamp } from './kit.js';
 
 const F = {
   quad: { f: x => -2.3 * x * x + 3 * x + 12, d: x => -4.6 * x + 3, g: x => Math.sqrt((3 * x + 12) / 2.3), a: 1, b: 5, view: [-.5, 5.5], fixed: 'x = √((3x + 12) / 2.3)' },
@@ -17,7 +17,7 @@ const M = {
 function halve(p, more, pick, secant) { let a = p.a, b = p.b, was = null; while (true) { const x = pick(a, b, p.f), err = was === null ? Math.abs(b - a) / 2 : Math.abs(x - was); was = x; if (!more({ x, err, row: [a, b, x, err], span: [a, b], line: secant && [[a, p.f(a)], [b, p.f(b)]] })) return; if (p.f(a) * p.f(x) < 0) b = x; else a = x; } }
 
 export function mount(el) {
-  const q = bind(el), s = stage(q.stage, w => w < 560 ? [600, 460] : [820, 540]), { c } = s, chips = all(el, '[data-method]');
+  const q = bind(el), s = stage(q.stage, w => w < 560 ? [600, 400] : [820, 540]), { c } = s, chips = all(el, '[data-method]');
   let key = 'quad', method = 'bisection', steps = [], shown = 0, timer = 0;
   const reset = () => {
     clearInterval(timer); timer = 0; steps = []; const p = F[key]; let last; M[method].run(p, st => { steps.push(st); last = st; return st.err > TOL && steps.length < 40 && isFinite(st.x); });
@@ -46,4 +46,5 @@ export function mount(el) {
     if (method === 'fixed') { s.font(15, 600); c.fillStyle = C.duck; c.textAlign = 'left'; c.textBaseline = 'top'; c.fillText('Rewritten as ' + p.fixed, 16, 16); }
   }
   reset(); s.start(draw);
+  auto(el, async hold => { for (const b of chips) { b.onclick(); await hold(1100); while (shown < steps.length) { next(); await hold(shown < 4 ? 900 : 420); } await hold(2000); } });
 }

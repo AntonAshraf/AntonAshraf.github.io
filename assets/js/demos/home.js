@@ -1,8 +1,8 @@
 // Follows the main loop of SmartHome.c: card, then fire, then laser, one at a time.
-import { stage, loop, C, clamp, lerp, all, bind, calm } from './kit.js';
+import { stage, loop, C, clamp, lerp, all, bind, calm, auto } from './kit.js';
 
 export function mount(el) {
-  const q = bind(el), s = stage(q.stage, w => w < 560 ? [620, 480] : [860, 540]), { c } = s;
+  const q = bind(el), s = stage(q.stage, w => w < 560 ? [620, 420] : [860, 540]), { c } = s;
   const pin = { green: 0, red: 0, blue: 0, buzzer: 0, fan: 0, door: 0 }, NAMES = { green: 'Green LED', red: 'Red LED', blue: 'Blue LED', buzzer: 'Buzzer', fan: 'Fan', door: 'Door servo' };
   let card = null, fire = false, thief = false, busy = false, door = 0, spin = 0, speed = 0, t = 0, cardT = 0, walker = 0;
   const sleep = ms => new Promise(r => setTimeout(r, ms)), lcd = (a, b = '') => { q.lcd.textContent = a + '\n' + b; };
@@ -65,4 +65,9 @@ export function mount(el) {
     cardT = Math.max(0, cardT - dt * .7); walker = Math.max(0, walker - dt * .5); draw();
   });
   idle(); buttons(); s.start(draw);
+  const rest = async hold => { while (busy) await hold(120); await hold(1100); };
+  auto(el, async hold => {
+    await hold(700); q.known.onclick(); await rest(hold); q.unknown.onclick(); await rest(hold);
+    q.fire.onclick(); await hold(3400); q.fire.onclick(); await rest(hold); q.laser.onclick(); await rest(hold);
+  }, () => { if (fire) q.fire.onclick(); });
 }

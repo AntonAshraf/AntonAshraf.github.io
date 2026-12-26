@@ -155,59 +155,111 @@ const pack = (w, h, d, bg, fg, word) => {
   return g;
 };
 
-// Ducky Cart: wire basket, camera on an arm looking in, tablet on the handle
+// Ducky Cart, after the real one: black basket, yellow back panel and handle, a scanning camera
+// on each side, light bar with speakers at the front, tablet on the handle, weighing floor
 export function cart(kit) {
-  const g = new T.Group(), steel = mat('#5d747b', { metalness: .55, roughness: .35 }), dark = mat('#0c1f25', { roughness: .4 }), hot = mat('#ff5a1f');
-  g.part = 'frame';
-  const bars = [], V = (x, y, z) => new T.Vector3(x, y, z);
-  const bar = (a, b, r = .011) => bars.push([a, b, r]);
-  const lo = { x: .36, y: .66, f: -.62, b: .5 }, hi = { x: .5, y: 1.3, f: -.88, b: .62 };
-  const at = (k, sx, sz) => V(sx * (lo.x + (hi.x - lo.x) * k), lo.y + (hi.y - lo.y) * k, sz < 0 ? lo.f + (hi.f - lo.f) * k : lo.b + (hi.b - lo.b) * k);
+  const g = new T.Group(), black = mat('#313c40', { metalness: .25, roughness: .5 }), dark = mat('#0c1f25', { roughness: .4 }), yellow = mat('#ffc61a', { roughness: .45 }), gray = mat('#7d8d92', { metalness: .4, roughness: .4 });
+  const V = (x, y, z) => new T.Vector3(x, y, z), sets = { black: [], yellow: [] };
+  const bar = (a, b, r = .011, set = 'black') => sets[set].push([a, b, r]);
+  const lo = { x: .36, f: -.62, b: .5 }, hi = { x: .5, f: -.88, b: .62 }, Y0 = .66, Y1 = 1.3;
+  const at = (k, sx, sz) => V(sx * (lo.x + (hi.x - lo.x) * k), Y0 + (Y1 - Y0) * k, sz < 0 ? lo.f + (hi.f - lo.f) * k : lo.b + (hi.b - lo.b) * k);
   const mix = (a, b, t) => a.clone().lerp(b, t);
-  [0, .2, .4, .6, .8, 1].forEach(k => { const r = k === 1 ? .022 : .009, c = [at(k, -1, -1), at(k, 1, -1), at(k, 1, 1), at(k, -1, 1)]; c.forEach((p, i) => bar(p, c[(i + 1) % 4], r)); });
-  const wall = (a, b, n) => { for (let i = 0; i <= n; i++) bar(mix(at(0, ...a), at(0, ...b), i / n), mix(at(1, ...a), at(1, ...b), i / n), i % n ? .008 : .016); };
-  wall([-1, -1], [-1, 1], 13); wall([1, -1], [1, 1], 13); wall([-1, -1], [1, -1], 7); wall([-1, 1], [1, 1], 7);
-  for (let i = 1; i < 8; i++) bar(mix(at(0, -1, -1), at(0, 1, -1), i / 8), mix(at(0, -1, 1), at(0, 1, 1), i / 8), .007);
+  const wall = (a, b, n, set, rows, r) => {
+    for (let i = 0; i <= n; i++) bar(mix(at(0, ...a), at(0, ...b), i / n), mix(at(1, ...a), at(1, ...b), i / n), i % n ? r : .017, set);
+    for (let k = 0; k <= rows; k++) bar(at(k / rows, ...a), at(k / rows, ...b), k === rows ? .024 : r, set);
+  };
+  wall([-1, -1], [-1, 1], 14, 'black', 6, .009); wall([1, -1], [1, 1], 14, 'black', 6, .009); wall([-1, -1], [1, -1], 8, 'black', 6, .009); wall([-1, 1], [1, 1], 8, 'yellow', 6, .013);
   [-1, 1].forEach(s => {
-    bar(V(s * .34, .22, -.62), V(s * .38, .22, .56), .02); bar(V(s * .38, .22, .56), V(s * .42, 1.32, .72), .02); bar(V(s * .34, .22, -.62), V(s * .36, .66, -.2), .018); bar(V(s * .42, 1.32, .72), V(s * .42, 1.36, .86), .02);
+    bar(V(s * .34, .22, -.62), V(s * .38, .22, .56), .022); bar(V(s * .38, .22, .56), V(s * .46, 1.34, .74), .024); bar(V(s * .34, .22, -.62), V(s * .36, .66, -.2), .02); bar(V(s * .46, 1.34, .74), V(s * .46, 1.38, .88), .024, 'yellow');
   });
-  bar(V(-.34, .22, -.62), V(.34, .22, -.62), .018); bar(V(-.38, .22, .56), V(.38, .22, .56), .018);
-  const im = new T.InstancedMesh(new T.CylinderGeometry(1, 1, 1, 8), steel, bars.length), o = new T.Object3D(), up = V(0, 1, 0);
-  bars.forEach(([a, b, r], i) => { const d = b.clone().sub(a); o.position.copy(a).addScaledVector(d, .5); o.quaternion.setFromUnitVectors(up, d.clone().normalize()); o.scale.set(r, d.length(), r); o.updateMatrix(); im.setMatrixAt(i, o.matrix); });
-  im.castShadow = true; im.part = 'frame'; g.add(im);
-  add(g, new T.CylinderGeometry(.03, .03, .96, 14), hot, 0, 1.36, .88, 0, 0, Math.PI / 2);
+  bar(V(-.34, .22, -.62), V(.34, .22, -.62), .02); bar(V(-.38, .22, .56), V(.38, .22, .56), .02);
+  g.part = 'frame'; const o = new T.Object3D(), up = V(0, 1, 0);
+  Object.entries(sets).forEach(([k, bars]) => {
+    const im = new T.InstancedMesh(new T.CylinderGeometry(1, 1, 1, 8), k === 'black' ? black : yellow, bars.length);
+    bars.forEach(([a, b, r], i) => { const d = b.clone().sub(a); o.position.copy(a).addScaledVector(d, .5); o.quaternion.setFromUnitVectors(up, d.clone().normalize()); o.scale.set(r, d.length(), r); o.updateMatrix(); im.setMatrixAt(i, o.matrix); });
+    im.castShadow = true; im.part = 'frame'; g.add(im);
+  });
+  // child seat flaps and handle
+  [-.2, .2].forEach(x => add(g, new T.BoxGeometry(.34, .3, .02), yellow, x, 1.1, .6, -.18)); add(g, new T.CylinderGeometry(.032, .032, 1, 14), yellow, 0, 1.38, .9, 0, 0, Math.PI / 2);
   const wheels = [];
   [[-.34, -.6], [.34, -.6], [-.38, .54], [.38, .54]].forEach(([x, z]) => {
-    wheels.push(add(g, new T.CylinderGeometry(.09, .09, .05, 20), dark, x, .09, z, 0, 0, Math.PI / 2)); add(g, new T.BoxGeometry(.075, .12, .03), steel, x, .17, z);
+    wheels.push(add(g, new T.CylinderGeometry(.09, .09, .05, 20), dark, x, .09, z, 0, 0, Math.PI / 2)); add(g, new T.BoxGeometry(.075, .12, .03), gray, x, .17, z);
   });
-  // camera arm
+  // weighing floor
+  g.part = 'scale'; add(g, new T.BoxGeometry(.7, .03, 1.08), dark, 0, .665, -.06);
+  // scanning cameras on the rim, each looking across the basket
   g.part = 'camera';
-  add(g, new T.CylinderGeometry(.018, .018, .95, 10), dark, .47, 1.75, .6); add(g, new T.CylinderGeometry(.018, .018, .74, 10), dark, .235, 2.22, .31, Math.PI / 2, 0, -.69);
-  add(g, new T.BoxGeometry(.17, .1, .15), hot, 0, 2.2, .02); add(g, new T.CylinderGeometry(.045, .055, .07, 18), dark, 0, 2.12, .02);
-  const view = new T.ConeGeometry(.62, 1.35, 4, 1, true); view.rotateY(Math.PI / 4); view.scale(.95, 1, 1.25);
   const scan = new T.ShaderMaterial({
     transparent: true, depthWrite: false, side: T.DoubleSide, uniforms: { t: { value: 0 }, on: { value: 1 } },
     vertexShader: 'varying float y;void main(){y=uv.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: 'varying float y;uniform float t,on;void main(){float s=smoothstep(.05,0.,abs(fract(t)-(1.-y)));gl_FragColor=vec4(1.,.102,.014,(.05+.13*y+s*.5)*on);\n#include <colorspace_fragment>\n}'
+    fragmentShader: 'varying float y;uniform float t,on;void main(){float s=smoothstep(.06,0.,abs(fract(t)-(1.-y)));gl_FragColor=vec4(1.,.102,.014,(.03+.16*y*y+s*.4)*on);\n#include <colorspace_fragment>\n}'
   });
-  const sight = add(g, view, scan, 0, 1.42, .02); sight.castShadow = false; sight.ghost = true;
-  // tablet
-  const screen = label(320, 220, (c, W, H) => {
-    c.fillStyle = '#0b3a46'; c.fillRect(0, 0, W, H); c.fillStyle = '#ffc93c'; c.font = '800 34px Archivo, Arial'; c.fillText('Ducky Cart', 20, 46);
-    c.fillStyle = '#f1f8f8'; c.font = '600 25px Archivo, Arial'; ['Rubber duck', 'Milk', 'Cereal'].forEach((t, i) => { c.fillText(t, 20, 96 + i * 38); c.fillRect(230, 80 + i * 38, 66, 13); });
+  [-1, 1].forEach(s => {
+    add(g, new T.BoxGeometry(.07, .15, .13), dark, s * .47, 1.4, .42, 0, s * -.5, s * .12); add(g, new T.CylinderGeometry(.03, .034, .05, 18), mat('#8fd3e0', { emissive: '#1d6f80' }), s * .425, 1.4, .39, 0, s * -.5, Math.PI / 2);
+    const view = new T.ConeGeometry(.24, .66, 4, 1, true); view.rotateY(Math.PI / 4); view.translate(0, -.33, 0);
+    const beam = add(g, view, scan, s * .41, 1.4, .38, 0, s * -.5, s * -1.35); beam.castShadow = false; beam.ghost = true;
   });
-  const tab = new T.Group(); tab.part = 'tablet'; tab.position.set(-.05, 1.5, .8); tab.rotation.x = -.62; g.add(tab);
-  add(tab, new T.BoxGeometry(.42, .3, .025), dark); add(tab, new T.PlaneGeometry(.39, .27), new T.MeshBasicMaterial({ map: screen }), 0, 0, .014);
+  // light bar and speakers
+  g.part = 'light';
+  const glow = label(256, 32, (c, W, H) => { const l = c.createLinearGradient(0, 0, W, 0); ['#c9a4ff', '#fff', '#ffb3e6', '#a9c8ff', '#fff', '#d6a4ff'].forEach((k, i) => l.addColorStop(i / 5, k)); c.fillStyle = l; c.fillRect(0, 0, W, H); }), led = new T.MeshBasicMaterial({ map: glow });
+  add(g, new T.BoxGeometry(.9, .15, .09), dark, 0, 1.33, -.86); [-1, 1].forEach(s => { const p = add(g, new T.PlaneGeometry(.62, .1), led, 0, 1.33, -.86 + s * .047, 0, s < 0 ? Math.PI : 0); p.castShadow = false; });
+  [-1, 1].forEach(s => { for (let i = 0; i < 9; i++) add(g, new T.SphereGeometry(.007, 6, 5), gray, s * (.35 + (i % 3) * .026), 1.305 + (i / 3 | 0) * .026, -.812).castShadow = false; });
+  // navigation camera on top of the light bar, looking up at markers on the ceiling
+  g.part = 'nav'; add(g, new T.CylinderGeometry(.035, .04, .04, 18), dark, 0, 1.42, -.86); add(g, new T.CylinderGeometry(.022, .022, .015, 18), mat('#8fd3e0', { emissive: '#1d6f80' }), 0, 1.446, -.86);
+  if (kit) {
+    const tag = label(160, 160, (c, W) => { c.fillStyle = '#fff'; c.fillRect(0, 0, W, W); c.fillStyle = '#000'; c.fillRect(16, 16, 128, 128); c.fillStyle = '#fff'; [[1, 1], [2, 1], [4, 1], [1, 2], [4, 2], [2, 3], [3, 3], [1, 4], [4, 4], [3, 4]].forEach(([x, y]) => c.fillRect(16 + x * 21.3, 16 + y * 21.3, 21.6, 21.6)); });
+    add(g, new T.BoxGeometry(.42, .02, .42), [0, 1, 2, 3, 4, 5].map(k => k === 3 ? new T.MeshBasicMaterial({ map: tag }) : mat('#f1f8f8')), 0, 2.2, -.86);
+    const look = new T.ConeGeometry(.24, .74, 4, 1, true); look.rotateY(Math.PI / 4); look.rotateX(Math.PI); const up2 = add(g, look, scan, 0, 1.82, -.86); up2.castShadow = false; up2.ghost = true;
+  }
+  // tablet on the handle
+  const screen = label(360, 230, (c, W, H) => {
+    c.fillStyle = '#f1f8f8'; c.fillRect(0, 0, W, H); c.fillStyle = '#0b3a46'; c.font = '800 28px Archivo, Arial'; c.fillText('Shopping cart', 18, 40);
+    c.font = '600 22px Archivo, Arial'; ['Rubber duck', 'Milk', 'Cereal'].forEach((t, i) => { c.fillStyle = '#ffc93c'; c.fillRect(18, 62 + i * 40, 24, 24); c.fillStyle = '#0b3a46'; c.fillText(t, 52, 82 + i * 40); c.fillRect(210, 70 + i * 40, 50, 9); }); c.fillStyle = '#2458d8'; c.fillRect(280, 62, 62, 120); c.fillRect(18, 192, 100, 24);
+  });
+  const tab = new T.Group(); tab.part = 'tablet'; tab.position.set(-.2, 1.55, .9); tab.rotation.set(-.7, .12, 0); g.add(tab);
+  add(tab, new T.BoxGeometry(.46, .31, .03), dark); add(tab, new T.PlaneGeometry(.42, .27), new T.MeshBasicMaterial({ map: screen }), 0, 0, .017);
   // groceries: [object, x, z, y, turn]
   const items = [
-    [pack(.24, .42, .24, '#f1f8f8', '#2f6d9e', 'milk'), -.04, .02, .67, .25], [pack(.34, .5, .12, '#ff5a1f', '#ffc93c', 'cereal'), .04, -.5, .67, -.2],
-    [pack(.17, .36, .17, '#ffc93c', '#ff5a1f', 'juice'), .27, -.2, .67, .5], [duck(1.3), -.04, .03, 1.09, 2.6]
+    [pack(.24, .42, .24, '#f1f8f8', '#2f6d9e', 'milk'), -.04, .02, .68, .25], [pack(.34, .5, .12, '#ff5a1f', '#ffc93c', 'cereal'), .04, -.5, .68, -.2],
+    [pack(.17, .36, .17, '#ffc93c', '#ff5a1f', 'juice'), .27, -.2, .68, .5], [duck(1.3), -.04, .03, 1.1, 2.6]
   ].map(([m, x, z, y, r]) => { m.position.set(x, y, z); m.rotation.y = r; m.part = 'items'; g.add(m); return { m, y }; });
   if (kit) {
-    g.part = 'edge'; add(g, new T.BoxGeometry(.44, .11, .34), dark, 0, .44, -.05); add(g, new T.BoxGeometry(.36, .02, .26), mat('#0f6b3c'), 0, .505, -.05);
-    [[-.09, -.1], [.08, -.06], [-.02, .02]].forEach(([x, z], i) => add(g, new T.BoxGeometry(.09, .03, .06), i ? steel : mat('#ffc93c', { emissive: '#7a5a10' }), x, .53, z));
-    g.part = 'sensors'; [[-.27, -.5], [.27, -.5], [-.27, .38], [.27, .38]].forEach(([x, z]) => add(g, new T.CylinderGeometry(.055, .055, .03, 20), mat('#ffc93c', { emissive: '#7a5a10' }), x, .635, z));
+    const wood = mat('#b98a5a'), blue = mat('#2b2f86', { roughness: .4 });
+    g.part = 'pi'; add(g, new T.BoxGeometry(.4, .015, .5), wood, .02, .42, -.02); add(g, new T.BoxGeometry(.24, .014, .17), mat('#0f6b3c'), -.04, .47, .12); add(g, new T.BoxGeometry(.24, .014, .16), blue, -.04, .53, .12);
+    add(g, new T.BoxGeometry(.18, .025, .02), dark, -.04, .548, .05); [-.13, -.13, -.13].forEach((x, i) => add(g, new T.BoxGeometry(.025, .035, .035), mat('#f1f8f8'), x, .553, .09 + i * .045)); add(g, new T.BoxGeometry(.07, .02, .05), mat('#1f9a62'), -.06, .556, .13);
+    g.part = 'battery'; add(g, new T.BoxGeometry(.26, .13, .16), mat('#2458d8', { roughness: .45 }), .02, .5, -.15);
   }
-  g.userData = { wheels, scan, items, box: new T.Box3(V(-.55, 0, -.95), V(.55, 2.28, .95)) };
+  g.userData = { wheels, scan, items, led, box: new T.Box3(V(-.58, 0, -1), V(.58, 1.78, 1.05)) };
+  return g;
+}
+
+// The cart's circuit board on a Raspberry Pi, laid out like the real second version. Units: 1 = 2 cm
+export function pcb() {
+  const g = new T.Group(), X = mm => (mm - 42.1) / 20, Z = mm => (mm - 28.4) / 20, blue = mat('#26297c', { roughness: .38 }), pin = mat('#d9c06a', { metalness: .7, roughness: .3 }), black = mat('#15191d', { roughness: .5 }), white = mat('#f4f6f5'), green = mat('#5fae4e'), silver = mat('#b9c4c8', { metalness: .7, roughness: .3 }), hot = mat('#d8921f');
+  const put = (geo, m, x, z, y = 0, ...r) => add(g, geo, m, X(x), y, Z(z), ...r), T0 = .04;
+  g.part = 'board'; const o = poly([[0, 0], [84.2, 0], [84.2, 56.9], [79, 56.9], [79, 51], [42, 51], [42, 56.9], [0, 56.9]].map(([x, y]) => [X(x), -Z(y)])), b = new T.ExtrudeGeometry(o, { depth: .08, bevelEnabled: false }); b.rotateX(-Math.PI / 2); add(g, b, blue, 0, -.04, 0);
+  [[3.5, 3.5], [24, 53.8], [3.5, 53.5], [81.5, 53.8]].forEach(([x, z]) => put(new T.CylinderGeometry(.1, .1, .085, 18), pin, x, z, 0));
+  const mark = label(256, 256, (c) => { c.clearRect(0, 0, 256, 256); c.strokeStyle = c.fillStyle = '#c9c4ff'; c.lineWidth = 9; c.lineJoin = c.lineCap = 'round'; c.beginPath(); c.moveTo(58, 128); c.quadraticCurveTo(74, 176, 128, 174); c.quadraticCurveTo(186, 172, 182, 122); c.quadraticCurveTo(150, 112, 128, 124); c.quadraticCurveTo(90, 140, 58, 128); c.stroke(); c.beginPath(); c.arc(158, 84, 30, 0, 7); c.stroke(); c.beginPath(); c.moveTo(188, 80); c.lineTo(208, 90); c.lineTo(188, 98); c.stroke(); c.beginPath(); c.arc(164, 78, 4, 0, 7); c.fill(); c.font = '700 32px Archivo, Arial'; c.textAlign = 'center'; c.fillText('Ducky Cart', 126, 226); });
+  put(new T.PlaneGeometry(.95, .95), new T.MeshBasicMaterial({ map: mark, transparent: true }), 32, 31, .046, -Math.PI / 2).castShadow = false;
+  // the copper you can see
+  [[[8, 20], [20, 24]], [[8, 33], [20, 28]], [[8, 46], [20, 32]], [[17, 48], [20, 36]], [[37, 30], [44, 7]], [[60, 20], [56, 7]], [[66, 20], [64, 7]], [[50, 36], [48, 7]], [[70, 36], [76, 40]]].forEach(([a, c]) => { const x = X(c[0]) - X(a[0]), z = Z(c[1]) - Z(a[1]), l = Math.hypot(x, z), m = add(g, new T.BoxGeometry(l, .004, .022), mat('#5a62d6'), (X(a[0]) + X(c[0])) / 2, .043, (Z(a[1]) + Z(c[1])) / 2, 0, -Math.atan2(z, x), 0); m.castShadow = false; });
+  // 40-pin header
+  g.part = 'header'; put(new T.BoxGeometry(2.56, .12, .25), black, 51, 4.6, .1); for (let i = 0; i < 40; i++) put(new T.BoxGeometry(.03, .5, .03), pin, 26.9 + (i >> 1) * 2.54, 3.3 + (i & 1) * 2.54, .26);
+  // power: 5 V terminal, resettable fuse, capacitors
+  g.part = 'power'; put(new T.BoxGeometry(.4, .42, .46), green, 5.5, 13, .25); [-1, 1].forEach(s => put(new T.CylinderGeometry(.07, .07, .03, 14), silver, 5.5, 13 + s * 2.5, .47)); put(new T.CylinderGeometry(.3, .3, .1, 24), hot, 16, 11, .46, 0, 0, Math.PI / 2); put(new T.CylinderGeometry(.2, .2, .42, 24), silver, 27, 13, .26); [[21, 13], [24, 17]].forEach(([x, z]) => put(new T.BoxGeometry(.12, .16, .05), hot, x, z, .13));
+  // four load cell sockets
+  g.part = 'cells'; [[4.5, 23], [4.5, 34], [4.5, 45]].forEach(([x, z]) => { put(new T.BoxGeometry(.3, .32, .5), white, x, z, .2); for (let i = 0; i < 4; i++) put(new T.BoxGeometry(.025, .2, .025), silver, x, z - 3.75 + i * 2.5, .32); }); put(new T.BoxGeometry(.3, .32, .5), white, 14, 48, .2);
+  // HX711 amplifier on its sockets
+  g.part = 'hx'; put(new T.BoxGeometry(.12, .3, .95), black, 14.5, 29, .19); put(new T.BoxGeometry(.12, .3, .5), black, 40, 29, .19); put(new T.BoxGeometry(1.55, .05, 1), mat('#138a5a', { roughness: .4 }), 27, 29, .42); put(new T.BoxGeometry(.2, .06, .46), black, 29, 29, .47); [[22, 25], [22, 33], [34, 26]].forEach(([x, z]) => put(new T.BoxGeometry(.09, .05, .14), hot, x, z, .47));
+  // MCP3008 converter
+  g.part = 'adc'; put(new T.BoxGeometry(1.02, .16, .36), black, 65, 18, .12); for (let i = 0; i < 16; i++) put(new T.BoxGeometry(.03, .12, .04), silver, 56.1 + (i >> 1) * 2.54, i & 1 ? 21.9 : 14.1, .12); [[77.5, 16], [77.5, 27]].forEach(([x, z]) => { put(new T.CylinderGeometry(.05, .05, .26, 12), mat('#7ec8e0'), x, z, .1, Math.PI / 2); });
+  // light driver: resistors, transistors, MOSFETs, strip connector
+  g.part = 'driver'; [46, 49.5, 53].forEach(x => { put(new T.CylinderGeometry(.045, .045, .26, 12), mat('#7ec8e0'), x, 41, .1, Math.PI / 2); put(new T.CylinderGeometry(.08, .08, .16, 14, 1, false, 0, Math.PI * 1.2), black, x, 31, .16); });
+  [57.5, 63, 68.5].forEach(x => { put(new T.BoxGeometry(.22, .34, .42), black, x, 42, .22); put(new T.BoxGeometry(.05, .62, .44), silver, x + 2.4, 42, .34); }); put(new T.BoxGeometry(.3, .32, .56), white, 78, 43, .2);
+  g.part = 'volt'; put(new T.BoxGeometry(.46, .42, .4), green, 31, 51, .25); [-1, 1].forEach(s => put(new T.CylinderGeometry(.07, .07, .03, 14), silver, 31 + s * 2.5, 51, .47));
+  // Raspberry Pi 5 underneath
+  g.part = 'pi'; const P = -.72, gp = mat('#0f6b3c', { roughness: .45 }); put(new T.BoxGeometry(4.25, .07, 2.8), gp, 42, 28.4, P); put(new T.BoxGeometry(.75, .07, .75), silver, 32, 30, P + .07); put(new T.BoxGeometry(.6, .05, .55), black, 50, 26, P + .06); put(new T.BoxGeometry(2.56, .2, .25), black, 51, 4.6, P + .13);
+  [[80, 11], [80, 29]].forEach(([x, z]) => put(new T.BoxGeometry(.86, .4, .66), silver, x, z, P + .23)); put(new T.BoxGeometry(1.02, .36, .78), silver, 78, 46.5, P + .21); [[14, 54], [28, 54], [41, 54]].forEach(([x, z], i) => put(new T.BoxGeometry(i ? .34 : .44, .1, .26), silver, x, z, P + .08));
+  g.userData = { box: new T.Box3(new T.Vector3(-2.2, -.8, -1.5), new T.Vector3(2.4, .8, 1.5)) };
   return g;
 }

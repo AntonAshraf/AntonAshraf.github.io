@@ -1,23 +1,24 @@
 // Browser port of the PyOpenGL game. Numbers come from settings.py and main.py.
-import { stage, loop, C, clamp, bind, all } from './kit.js';
+import { stage, loop, auto, C, clamp, bind, all } from './kit.js';
 
 const W = 800, H = 600, BIN = 80, TRASH = 20, SPEED = 5 / .016, STEP = 20 / .033;
 export function mount(el) {
   const q = bind(el), s = stage(q.stage, () => [W, H]), { c } = s, keys = new Set();
-  let bin = W / 2, tx = 400, ty = H, score = 0, lives = 3, mode = 'ready', best = 0, clouds = [120, 420, 690], pop = null, kind = 0;
+  let bin = W / 2, tx = 400, ty = H, score = 0, lives = 3, mode = 'ready', best = 0, clouds = [120, 420, 690], pop = null, kind = 0, bot = false;
   const say = m => { q.status.textContent = m; }, stats = () => { q.score.textContent = score; q.lives.textContent = lives; q.best.textContent = best; };
   const drop = () => { ty = H; tx = Math.random() * (W - TRASH); kind = Math.random() * 3 | 0; };
-  const start = () => { score = 0; lives = 3; mode = 'play'; drop(); stats(); say('Catch it before it lands'); q.play.textContent = 'Restart'; q.stage.focus({ preventScroll: true }); };
-  q.play.onclick = start;
-  q.stage.onkeydown = e => { const k = e.key.toLowerCase(); if (['arrowleft', 'arrowright', 'a', 'd', ' '].includes(k)) e.preventDefault(); if (k === ' ' && mode !== 'play') start(); keys.add(k); };
+  const start = self => { bot = self === true; score = 0; lives = 3; mode = 'play'; drop(); stats(); say('Catch it before it lands'); q.play.textContent = 'Restart'; if (!bot) q.stage.focus({ preventScroll: true }); };
+  q.play.onclick = () => start();
+  q.stage.onkeydown = e => { const k = e.key.toLowerCase(); if (['arrowleft', 'arrowright', 'a', 'd', ' '].includes(k)) e.preventDefault(); if ((k === ' ' && mode !== 'play') || bot) start(); keys.add(k); };
   q.stage.onkeyup = e => keys.delete(e.key.toLowerCase()); q.stage.onblur = () => keys.clear();
-  q.stage.onpointerdown = e => { if (mode !== 'play') start(); bin = s.at(e)[0]; }; q.stage.onpointermove = e => { if (mode === 'play') bin = clamp(s.at(e)[0], BIN / 2, W - BIN / 2); };
+  q.stage.onpointerdown = e => { if (mode !== 'play' || bot) start(); bin = s.at(e)[0]; }; q.stage.onpointermove = e => { if (mode === 'play') bin = clamp(s.at(e)[0], BIN / 2, W - BIN / 2); };
 
   function step(dt) {
     clouds = clouds.map((x, i) => x > W + 90 ? -90 : x + (14 + i * 5) * dt); if (pop && (pop.t -= dt) < 0) pop = null; if (mode !== 'play') return;
     const dir = (keys.has('arrowright') || keys.has('d') ? 1 : 0) - (keys.has('arrowleft') || keys.has('a') ? 1 : 0); bin = clamp(bin + dir * STEP * dt, BIN / 2, W - BIN / 2);
+    if (bot) { const aim = tx + TRASH / 2 + (score % 6 === 5 ? 130 : 0); bin = clamp(bin + clamp(aim - bin, -1, 1) * Math.min(Math.abs(aim - bin), 330 * dt), BIN / 2, W - BIN / 2); }
     ty -= SPEED * dt; const m = tx + TRASH / 2;
-    if (ty < 100 && ty > 40 && bin - BIN / 2 < m && m < bin + BIN / 2) { score++; best = Math.max(best, score); pop = { x: bin, t: .6, m: score % 10 ? '+1' : 'Extra life' }; if (score % 10 === 0) { lives++; say('Ten more caught. One extra life.'); } drop(); stats(); }
+    if (ty < 100 && ty > 40 && bin - BIN / 2 < m && m < bin + BIN / 2) { score++; if (!bot) best = Math.max(best, score); pop = { x: bin, t: .6, m: score % 10 ? '+1' : 'Extra life' }; if (score % 10 === 0) { lives++; say('Ten more caught. One extra life.'); } drop(); stats(); }
     else if (ty < 0) { lives--; pop = { x: tx, t: .6, m: 'Missed' }; drop(); stats(); if (!lives) { mode = 'over'; say(`Game over with ${score} caught`); } else say(`${lives} ${lives === 1 ? 'life' : 'lives'} left`); }
   }
   const tree = (x, y, k) => { c.fillStyle = '#7a4a22'; c.fillRect(x - 9 * k, y - 60 * k, 18 * k, 60 * k); c.fillStyle = '#2f8a3b'; [[0, -108, 40], [-30, -82, 32], [30, -82, 32]].forEach(([a, b, r]) => { c.beginPath(); c.arc(x + a * k, y + b * k, r * k, 0, 7); c.fill(); }); };
@@ -34,4 +35,8 @@ export function mount(el) {
     if (mode !== 'play') { c.fillStyle = 'rgb(8 44 54/.72)'; c.fillRect(0, 0, W, H); c.fillStyle = C.white; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `850 ${Math.min(76, 60 * s.u)}px Archivo, Arial`; c.fillText(mode === 'over' ? `${score} caught` : 'TrashFall', W / 2, H * .42); s.font(18, 550); c.fillText(mode === 'over' ? 'Tap or press space to try again' : 'Tap, or press space, to start', W / 2, H * .42 + 62 * Math.min(s.u, 1.5)); }
   }
   stats(); loop(el, dt => { step(dt); draw(); }); s.start(draw);
+  auto(el, async hold => {
+    start(true); q.play.textContent = 'Play it yourself'; say('Playing by itself. Your turn whenever you like.');
+    while (mode === 'play') await hold(300); await hold(2500);
+  }, () => { if (bot) { bot = false; mode = 'ready'; score = 0; lives = 3; stats(); say(''); q.play.textContent = 'Start the game'; } });
 }

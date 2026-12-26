@@ -4,6 +4,12 @@ year: 2024
 type: Mobile
 summary: A football app for finding players and teams, with profiles, statistics and Google sign-in.
 repo: https://github.com/Abdelmalek-Osama/football-application
+role: Developer
+team: Course project
+highlights:
+  - { icon: phone, value: "3,600 lines", label: "of Dart" }
+  - { icon: chart, value: "Live football data", label: "matches, tables, teams and players" }
+  - { icon: lock, value: "Google sign-in", label: "through Firebase" }
 tech:
   Flutter: App interface
   Dart: App logic
@@ -17,3 +23,5 @@ media:
 ---
 
 Search for a player to see a profile and statistics, or for a team to see its squad. This was the final project for a mobile development course.
+
+**What is inside.** Match lists, league tables, team squads, player statistics and football news, plus favorites saved to each account in Firestore.

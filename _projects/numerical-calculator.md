@@ -5,6 +5,11 @@ type: Systems
 summary: Finds the root of an equation with five numerical methods, then plots the function and shows the working for every iteration.
 demo: roots
 repo: https://github.com/AntonAshraf/Numerical-Calculator
+role: Desktop app and methods
+highlights:
+  - { icon: chart, value: "5 methods", label: "to find the root of an equation" }
+  - { icon: check, value: "Step by step", label: "shows the working, not only the answer" }
+  - { icon: target, value: "3.027344", label: "bisection gives the same root here and in the app" }
 tech:
   Python: Methods and application logic
   Tkinter: Desktop interface

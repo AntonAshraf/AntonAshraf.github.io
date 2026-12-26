@@ -1,0 +1,4 @@
+<ul class="chips" aria-label="Technologies">
+  {%- for t in include.tech limit: include.limit %}{% assign tn = t[0] %}<li title="{{ t[1] | escape }}">{% include tech-icon.html name=tn %}{{ t[0] }}</li>{% endfor -%}
+  {%- if include.limit and include.tech.size > include.limit %}<li class="chips-more">+{{ include.tech.size | minus: include.limit }}</li>{% endif -%}
+</ul>

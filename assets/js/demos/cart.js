@@ -1,103 +1,118 @@
-import { stage, loop, box, C, clamp, lerp, all, bind, calm } from './kit.js';
+// Follows the real cart's rules (cart-perception on GitHub): a barcode alone adds nothing, the floor
+// has to feel the item too. Weight is matched within 10%, changes under 50 g are ignored.
+import { stage, loop, auto, C, clamp, lerp, all, bind, calm } from './kit.js';
 
 const GOODS = {
-  milk: { name: 'Milk', price: 42, w: 62, h: 104, art(c, w, h) { c.fillStyle = '#f1f8f8'; c.fillRect(-w / 2, -h * .8, w, h * .8); c.beginPath(); c.moveTo(-w / 2, -h * .8); c.lineTo(-w * .34, -h * .95); c.lineTo(w * .34, -h * .95); c.lineTo(w / 2, -h * .8); c.fill(); c.fillRect(-w * .36, -h, w * .72, h * .08); c.fillStyle = '#2f6d9e'; c.fillRect(-w / 2, -h * .34, w, h * .34); c.beginPath(); c.arc(0, -h * .34, w * .26, 0, 7); c.fill(); word(c, 'milk', 0, -h * .66, 16, '#2f6d9e'); } },
-  juice: { name: 'Juice', price: 35, w: 50, h: 88, art(c, w, h) { c.fillStyle = C.duck; c.beginPath(); c.roundRect(-w / 2, -h * .78, w, h * .78, 8); c.fill(); c.fillRect(-w * .2, -h * .92, w * .4, h * .2); c.fillStyle = C.hot; c.fillRect(-w * .24, -h, w * .48, h * .11); c.beginPath(); c.arc(0, -h * .32, w * .3, 0, 7); c.fill(); word(c, 'juice', 0, -h * .62, 14, C.ink); } },
-  cereal: { name: 'Cereal', price: 95, w: 78, h: 118, art(c, w, h) { c.fillStyle = C.hot; c.fillRect(-w / 2, -h, w, h); c.fillStyle = C.duck; c.beginPath(); c.arc(0, -h * .32, w * .34, 0, Math.PI); c.fill(); c.fillStyle = '#f1f8f8'; c.beginPath(); c.ellipse(0, -h * .32, w * .34, w * .09, 0, 0, 7); c.fill(); word(c, 'cereal', 0, -h * .76, 19, C.ink); } },
-  apple: { name: 'Apple', price: 12, w: 46, h: 50, art(c, w, h) { c.fillStyle = '#d8372b'; c.beginPath(); c.arc(-w * .19, -h * .44, w * .32, 0, 7); c.arc(w * .19, -h * .44, w * .32, 0, 7); c.fill(); c.beginPath(); c.ellipse(0, -h * .3, w * .4, h * .3, 0, 0, 7); c.fill(); c.strokeStyle = '#4b2a14'; c.lineWidth = 4; c.beginPath(); c.moveTo(0, -h * .7); c.quadraticCurveTo(2, -h * .9, 6, -h); c.stroke(); c.fillStyle = '#5da04a'; c.beginPath(); c.ellipse(13, -h * .9, 10, 5, -.4, 0, 7); c.fill(); } },
-  duck: { name: 'Rubber duck', price: 60, w: 80, h: 74, art(c, w, h) { c.fillStyle = C.duck; c.beginPath(); c.moveTo(-w * .5, -h * .52); c.quadraticCurveTo(-w * .42, 0, 0, 0); c.quadraticCurveTo(w * .44, 0, w * .38, -h * .4); c.quadraticCurveTo(0, -h * .5, -w * .2, -h * .38); c.closePath(); c.fill(); c.beginPath(); c.arc(w * .2, -h * .7, h * .29, 0, 7); c.fill(); c.fillStyle = '#eaa91c'; c.beginPath(); c.ellipse(-w * .08, -h * .26, w * .19, h * .13, -.15, 0, 7); c.fill(); c.fillStyle = C.hot; c.beginPath(); c.moveTo(w * .4, -h * .76); c.lineTo(w * .58, -h * .66); c.lineTo(w * .4, -h * .58); c.fill(); c.fillStyle = C.ink; c.beginPath(); c.arc(w * .27, -h * .78, 3.6, 0, 7); c.fill(); } }
+  milk: { name: 'Milk', price: 42, kg: 1040, code: '6221000010422', w: 62, h: 104, art(c, w, h) { c.fillStyle = '#f1f8f8'; c.fillRect(-w / 2, -h * .8, w, h * .8); c.beginPath(); c.moveTo(-w / 2, -h * .8); c.lineTo(-w * .34, -h * .95); c.lineTo(w * .34, -h * .95); c.lineTo(w / 2, -h * .8); c.fill(); c.fillRect(-w * .36, -h, w * .72, h * .08); c.fillStyle = '#2f6d9e'; c.fillRect(-w / 2, -h * .34, w, h * .34); c.beginPath(); c.arc(0, -h * .34, w * .26, 0, 7); c.fill(); word(c, 'milk', 0, -h * .66, 16, '#2f6d9e'); } },
+  juice: { name: 'Juice', price: 35, kg: 1010, code: '6221000010354', w: 50, h: 92, art(c, w, h) { c.fillStyle = C.duck; c.beginPath(); c.roundRect(-w / 2, -h * .78, w, h * .78, 8); c.fill(); c.fillRect(-w * .2, -h * .92, w * .4, h * .2); c.fillStyle = C.hot; c.fillRect(-w * .24, -h, w * .48, h * .11); c.beginPath(); c.arc(0, -h * .32, w * .3, 0, 7); c.fill(); word(c, 'juice', 0, -h * .62, 14, C.ink); } },
+  cereal: { name: 'Cereal', price: 95, kg: 430, code: '6221000010958', w: 78, h: 118, art(c, w, h) { c.fillStyle = C.hot; c.fillRect(-w / 2, -h, w, h); c.fillStyle = C.duck; c.beginPath(); c.arc(0, -h * .32, w * .34, 0, Math.PI); c.fill(); c.fillStyle = '#f1f8f8'; c.beginPath(); c.ellipse(0, -h * .32, w * .34, w * .09, 0, 0, 7); c.fill(); word(c, 'cereal', 0, -h * .76, 19, C.ink); } },
+  duck: { name: 'Rubber duck', price: 60, kg: 90, code: '6221000010606', w: 80, h: 74, art(c, w, h) { c.fillStyle = C.duck; c.beginPath(); c.moveTo(-w * .5, -h * .52); c.quadraticCurveTo(-w * .42, 0, 0, 0); c.quadraticCurveTo(w * .44, 0, w * .38, -h * .4); c.quadraticCurveTo(0, -h * .5, -w * .2, -h * .38); c.closePath(); c.fill(); c.beginPath(); c.arc(w * .2, -h * .7, h * .29, 0, 7); c.fill(); c.fillStyle = '#eaa91c'; c.beginPath(); c.ellipse(-w * .08, -h * .26, w * .19, h * .13, -.15, 0, 7); c.fill(); c.fillStyle = C.hot; c.beginPath(); c.moveTo(w * .4, -h * .76); c.lineTo(w * .58, -h * .66); c.lineTo(w * .4, -h * .58); c.fill(); c.fillStyle = C.ink; c.beginPath(); c.arc(w * .27, -h * .78, 3.6, 0, 7); c.fill(); } }
 };
+const LIGHT = { idle: null, blue: '#3d8bff', green: '#2fe37a', yellow: '#ffd43b', red: '#ff3b30' };
+const NOTE = { normal: 'Ready', unscanned: 'Not scanned', removal: 'Which item?', paid: 'Paid' };
 function word(c, t, x, y, px, col) { c.fillStyle = col; c.font = `800 ${px}px Archivo, Arial, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, x, y); }
 
 export function mount(el) {
-  const q = bind(el), s = stage(q.stage, w => w < 560 ? [560, 540] : [820, 560]), { c } = s;
-  const FLOOR = 318, L = -176, R = 176, MAX = 10;
-  let items = [], id = 0, scan = 0, flash = 0, paid = false;
-  const say = t => { q.status.textContent = t; };
+  const q = bind(el), s = stage(q.stage, w => w < 560 ? [600, 440] : [820, 540]), { c } = s;
+  const L = -182, R = 172, FLOOR = 300, RIM = 112, MAX = 9, GATE = [118, 62];
+  let items = [], id = 0, mode = 'normal', light = 'idle', lightFor = 0, scale = 0, t = 0, code = '', queue = Promise.resolve(), gen = 0;
+  const wait = ms => new Promise(ok => setTimeout(ok, calm ? 0 : ms)), say = m => { q.status.textContent = m; };
+  const inside = () => items.filter(i => i.phase !== 'out'), basket = () => inside().filter(i => i.known), grams = () => inside().filter(i => i.down).reduce((a, i) => a + i.g.kg, 0);
+  const glow = (k, sec = 1.6) => { light = k; lightFor = k === 'red' ? 1e9 : sec; };
+  const set = m => { mode = m; el.dataset.mode = m; q.state.textContent = NOTE[m]; q.fix.hidden = m !== 'unscanned' && m !== 'removal'; q.fix.textContent = m === 'removal' ? 'Scan the item you took' : 'Scan it now'; };
 
-  // rest each item on whatever is already below it
-  const pack = () => {
-    const placed = []; let x = L + 8;
-    items.forEach(it => {
-      const g = it.g; if (x + g.w > R - 6) x = L + 14;
-      it.tx = x + g.w / 2; x += g.w + 8;
-      it.ty = placed.reduce((y, p) => Math.abs(p.tx - it.tx) < (p.g.w + g.w) / 2 - 4 ? Math.min(y, p.ty - p.g.h) : y, FLOOR);
-      placed.push(it);
-    });
-  };
+  const pack = () => { const placed = []; let x = L + 14; inside().forEach(it => { const g = it.g; if (x + g.w > R - 10) x = L + 20; it.tx = x + g.w / 2; x += g.w + 9; it.ty = placed.reduce((y, p) => Math.abs(p.tx - it.tx) < (p.g.w + g.w) / 2 - 4 ? Math.min(y, p.ty - p.g.h) : y, FLOOR); placed.push(it); }); };
   const list = () => {
-    q.list.innerHTML = items.length ? '' : '<li data-off>The cart is empty</li>';
-    items.forEach(it => {
-      const li = document.createElement('li');
-      li.innerHTML = `<span>${it.g.name}</span><span>${it.g.price}</span><button class="demo-x" type="button" aria-label="Take out ${it.g.name}">Remove</button>`;
-      li.lastChild.onclick = () => { items = items.filter(i => i !== it); paid = false; pack(); list(); say(`${it.g.name} taken out`); };
-      q.list.append(li);
-    });
-    q.total.textContent = items.reduce((a, i) => a + i.g.price, 0) + ' EGP';
-    q.pay.disabled = !items.length || paid;
+    const b = basket(); q.list.innerHTML = b.length ? '' : '<li data-off>The basket is empty</li>';
+    b.forEach(it => { const li = document.createElement('li'); li.innerHTML = `<span>${it.g.name}</span><span>${it.g.price}</span><button class="demo-x" type="button" aria-label="Take out ${it.g.name}">Take out</button>`; li.lastChild.onclick = () => take(it); q.list.append(li); });
+    q.total.textContent = b.reduce((a, i) => a + i.g.price, 0) + ' EGP'; q.pay.disabled = !b.length || mode !== 'normal';
   };
-  const add = key => {
-    if (paid) { items = []; paid = false; }
-    if (items.length >= MAX) return say('The cart is full. Pay or take something out.');
-    const it = { id: id++, g: GOODS[key], x: 0, y: -90, vy: 0, rot: (Math.random() - .5) * .5, lock: 0, down: false };
-    items.push(it); pack(); it.x = it.tx; list(); say(`Camera sees something new`);
-    if (calm) { it.y = it.ty; it.down = true; it.lock = 1; it.rot = 0; say(`Recognized: ${it.g.name}`); draw(); }
-  };
-  all(el, '[data-add]').forEach(b => b.onclick = () => { stop(); add(b.dataset.add); });
-  q.pay.onclick = () => { stop(); paid = true; flash = 1; q.pay.disabled = true; say(`Paid ${q.total.textContent}. No checkout line.`); };
-  q.reset.onclick = () => { stop(); items = []; paid = false; pack(); list(); say('Pick something from the shelf'); draw(); };
+  // one thing at a time, like the cart's own loop
+  const next = job => { const mine = gen; queue = queue.then(() => mine === gen ? job(() => mine === gen) : 0); return queue; };
 
-  // a short intro until the visitor takes over
-  const timers = calm ? [] : ['milk', 'juice', 'duck'].map((k, i) => setTimeout(() => { if (i === 0 && !visible()) return; add(k); }, 900 + i * 1700));
-  const visible = () => { const b = el.getBoundingClientRect(); return b.top < innerHeight * 1.2; };
-  function stop() { timers.forEach(clearTimeout); }
+  const add = (key, skip) => next(async ok => {
+    if (mode === 'paid') { items = []; set('normal'); list(); }
+    if (mode !== 'normal') return say(mode === 'removal' ? 'First scan the item you took out' : 'First scan the item in the basket');
+    if (items.length >= MAX) return say('The basket is full. Pay or take something out.');
+    const g = GOODS[key], it = { id: id++, g, known: false, down: false, phase: 'hand', x: 310, y: 20, rot: 0, seen: 0 }; items.push(it); pack();
+    if (!skip) { it.phase = 'scan'; say('The camera looks for a barcode'); await wait(750); if (!ok()) return; it.seen = 1; code = g.code; q.code.textContent = code; glow('blue'); say(`Barcode read: ${g.name}. Waiting for the weight.`); await wait(650); if (!ok()) return; }
+    it.phase = 'drop'; it.vy = 0; if (calm) { it.x = it.tx; it.y = it.ty; it.down = true; }
+    while (ok() && !it.down) await wait(40); if (!ok()) return;
+    await wait(420); if (!ok()) return;
+    if (skip) { set('unscanned'); glow('red'); q.code.textContent = 'none'; say(`The floor feels ${g.kg} g more, but no barcode was read.`); }
+    else { it.known = true; glow('green'); say(`Barcode and ${g.kg} g agree. ${g.name} added.`); }
+    list(); draw(); await wait(500);
+  });
+  const fix = () => next(async ok => {
+    if (mode === 'unscanned') { const it = inside().find(i => !i.known); if (!it) return; it.seen = 1; q.code.textContent = it.g.code; glow('blue'); say('Scanned. Checking the weight.'); await wait(700); if (!ok()) return; it.known = true; set('normal'); glow('green'); say(`${it.g.name} added. Warning cleared.`); }
+    else if (mode === 'removal') { q.code.textContent = gone.g.code; glow('blue'); await wait(600); if (!ok()) return; set('normal'); glow('yellow'); say(`${gone.g.name} removed. Now it is certain.`); }
+    list(); draw();
+  });
+  let gone = null;
+  const take = it => next(async ok => {
+    if (mode !== 'normal' || !items.includes(it)) return; it.phase = 'out'; it.down = false; it.known = false; gone = it; list(); await wait(650); if (!ok()) return;
+    items = items.filter(i => i !== it); pack();
+    // which products could weigh this much, give or take 10%?
+    const kinds = [...new Set([...basket().map(i => i.g), it.g])].filter(g => Math.abs(it.g.kg - g.kg) <= g.kg * .1);
+    if (kinds.length === 1) { glow('yellow'); say(`${it.g.kg} g lighter. Only ${it.g.name.toLowerCase()} weighs that, so it is removed.`); }
+    else { set('removal'); glow('red'); say(`${it.g.kg} g lighter, but ${kinds.map(k => k.name.toLowerCase()).join(' and ')} weigh about the same.`); }
+    list(); draw();
+  });
+  const pay = () => next(async () => { if (mode !== 'normal' || !basket().length) return; const sum = q.total.textContent; set('paid'); glow('green', 3); list(); say(`Paid ${sum} on the cart. No checkout line.`); draw(); });
+  const reset = m => { gen++; queue = Promise.resolve(); items = []; gone = null; set('normal'); glow('idle'); q.code.textContent = 'none'; list(); say(m || 'Pick something from the shelf'); draw(); };
+
+  all(el, '[data-add]').forEach(b => b.onclick = () => add(b.dataset.add, false));
+  q.sneak.onclick = () => add('cereal', true); q.fix.onclick = fix; q.pay.onclick = pay; q.reset.onclick = () => reset();
 
   function draw() {
-    const { W, H } = s, cx = W < 700 ? W / 2 + 6 : W / 2 + 40; c.clearRect(0, 0, W, H);
-    c.fillStyle = C.deep; c.fillRect(0, 0, W, H); c.fillStyle = C.field; c.fillRect(0, H - 62, W, 62);
-    c.save(); c.translate(cx, H - 446);
-    // camera view
-    const camX = -20, camY = -46;
-    const g = c.createLinearGradient(0, camY, 0, FLOOR); g.addColorStop(0, 'rgb(255 90 31/.34)'); g.addColorStop(1, 'rgb(255 90 31/.04)');
-    c.fillStyle = g; c.beginPath(); c.moveTo(camX, camY + 14); c.lineTo(L - 6, 150); c.lineTo(L + 14, FLOOR); c.lineTo(R - 14, FLOOR); c.lineTo(R + 6, 150); c.fill();
-    if (!calm) { const t = (scan % 2.6) / 2.6, y = lerp(20, FLOOR, t), hw = lerp(40, 172, clamp((y - camY) / 230, 0, 1)); c.fillStyle = `rgb(255 160 110/${.5 * Math.sin(t * Math.PI)})`; c.fillRect(camX * (1 - t) - hw, y, hw * 2, 3); }
-    // back wire
-    wire(c, .35);
+    const { W, H, u } = s, cx = W / 2 - (W < 700 ? 30 : 20), top = H - 424; c.clearRect(0, 0, W, H); c.fillStyle = C.deep; c.fillRect(0, 0, W, H); c.fillStyle = C.field; c.fillRect(0, H - 46, W, 46);
+    c.save(); c.translate(cx, top);
+    const lit = LIGHT[light], blink = light === 'red' && t % .6 > .32, on = lit && !blink;
+    // back of the basket and the weighing floor
+    mesh(.28); c.fillStyle = '#101c20'; c.fillRect(L + 12, FLOOR, R - L - 24, 10);
+    // camera view across the opening
+    const cam = [R + 6, RIM - 40], active = items.some(i => i.phase === 'scan'); c.fillStyle = `rgb(255 90 31/${active ? .3 : .1})`; c.beginPath(); c.moveTo(cam[0] - 8, cam[1]); c.lineTo(GATE[0] - 108, GATE[1] - 78); c.lineTo(GATE[0] - 108, GATE[1] + 56); c.fill();
     items.forEach(it => { c.save(); c.translate(it.x, it.y); c.rotate(it.rot); it.g.art(c, it.g.w, it.g.h); c.restore(); });
-    wire(c, 1);
-    // frame, handle, wheels, camera arm, tablet
-    c.strokeStyle = C.teal; c.lineWidth = 9; c.lineCap = c.lineJoin = 'round';
-    c.beginPath(); c.moveTo(R + 14, 130); c.lineTo(R + 62, 104); c.stroke();
-    c.beginPath(); c.moveTo(R - 14, FLOOR + 4); c.lineTo(R + 6, 374); c.lineTo(L + 34, 374); c.lineTo(L + 52, FLOOR + 4); c.stroke();
-    [L + 46, R - 6].forEach(x => { c.fillStyle = C.dark; c.beginPath(); c.arc(x, 392, 21, 0, 7); c.fill(); c.fillStyle = C.teal; c.beginPath(); c.arc(x, 392, 7, 0, 7); c.fill(); });
-    c.strokeStyle = C.hot; c.lineWidth = 15; c.beginPath(); c.moveTo(R + 58, 104); c.lineTo(R + 88, 98); c.stroke();
-    c.strokeStyle = '#d8e8ea'; c.lineWidth = 7; c.beginPath(); c.moveTo(R + 20, 126); c.lineTo(R + 20, -70); c.lineTo(camX + 16, -70); c.stroke();
-    c.fillStyle = C.hot; c.beginPath(); c.roundRect(camX - 27, -86, 54, 33, 4); c.fill(); c.fillStyle = C.dark; c.fillRect(camX - 13, -54, 26, 13); c.fillStyle = flash > 0 || items.some(i => i.lock > 0 && i.lock < 1) ? C.duck : C.teal; c.fillRect(camX + 13, -76, 7, 7);
-    c.save(); c.translate(R + 48, 58); c.rotate(.14); c.fillStyle = C.dark; c.beginPath(); c.roundRect(-46, -34, 92, 66, 6); c.fill(); c.fillStyle = paid ? '#2d8a5f' : C.mid; c.fillRect(-40, -28, 80, 54);
-    word(c, paid ? 'Paid' : items.reduce((a, i) => a + i.g.price, 0) + ' EGP', 0, 0, 18, C.white); c.restore();
-    // detection
-    items.forEach((it, i) => { if (it.lock) box(s, it.x - it.g.w / 2 - 5, it.y - it.g.h - 5, it.g.w + 10, it.g.h + 10, i === items.length - 1 ? it.g.name : '', it.lock); });
+    mesh(1);
+    // yellow back panel, handle, frame, wheels
+    c.lineCap = c.lineJoin = 'round'; c.strokeStyle = '#ffc61a'; c.lineWidth = 11; c.beginPath(); c.moveTo(R + 20, RIM); c.lineTo(R - 4, FLOOR + 2); c.stroke(); c.lineWidth = 9; c.beginPath(); c.moveTo(R + 20, RIM); c.lineTo(R + 62, RIM - 16); c.stroke(); c.lineWidth = 16; c.beginPath(); c.moveTo(R + 60, RIM - 17); c.lineTo(R + 86, RIM - 22); c.stroke();
+    c.strokeStyle = '#46565b'; c.lineWidth = 9; c.beginPath(); c.moveTo(R - 12, FLOOR + 10); c.lineTo(R + 4, 356); c.lineTo(L + 36, 356); c.lineTo(L + 56, FLOOR + 10); c.stroke();
+    [L + 46, R - 6].forEach(x => { c.fillStyle = C.dark; c.beginPath(); c.arc(x, 368, 19, 0, 7); c.fill(); c.fillStyle = '#7d8d92'; c.beginPath(); c.arc(x, 368, 6, 0, 7); c.fill(); });
+    // light bar and speaker at the front
+    c.save(); if (on) { c.shadowColor = lit; c.shadowBlur = 34; } c.fillStyle = '#101c20'; c.beginPath(); c.roundRect(L - 38, RIM - 26, 74, 30, 5); c.fill(); if (on) c.fillStyle = lit; else if (lit) c.fillStyle = '#3a1512'; else { const g = c.createLinearGradient(L - 30, 0, L + 14, 0); g.addColorStop(0, '#c9a4ff'); g.addColorStop(.5, '#fff'); g.addColorStop(1, '#ffb3e6'); c.fillStyle = g; } c.fillRect(L - 32, RIM - 20, 46, 18); c.restore();
+    c.fillStyle = '#7d8d92'; for (let i = 0; i < 6; i++) { c.beginPath(); c.arc(L + 21 + (i % 2) * 7, RIM - 18 + (i / 2 | 0) * 7, 1.8, 0, 7); c.fill(); }
+    // scanning camera
+    c.fillStyle = '#101c20'; c.beginPath(); c.roundRect(cam[0] - 11, cam[1] - 18, 24, 36, 4); c.fill(); c.fillStyle = active ? C.hot : C.teal; c.beginPath(); c.arc(cam[0] - 9, cam[1], 6, 0, 7); c.fill(); c.strokeStyle = '#46565b'; c.lineWidth = 6; c.beginPath(); c.moveTo(cam[0] + 2, cam[1] + 18); c.lineTo(cam[0] + 6, RIM); c.stroke();
+    // tablet
+    c.save(); c.translate(R + 74, RIM - 62); c.rotate(.16); c.fillStyle = C.dark; c.beginPath(); c.roundRect(-52, -36, 104, 72, 7); c.fill(); c.fillStyle = mode === 'paid' ? '#2d8a5f' : mode === 'normal' ? '#f1f8f8' : '#d8372b'; c.fillRect(-45, -29, 90, 58); word(c, mode === 'paid' ? 'Paid' : mode === 'normal' ? q.total.textContent : 'Scan item', 0, 1, mode === 'normal' ? 19 : 17, mode === 'normal' ? '#0b3a46' : '#fff'); c.restore();
+    // scale readout
+    c.fillStyle = C.hot; c.fillRect(L + 92, FLOOR + 17, 108, 28); word(c, `${Math.round(scale).toLocaleString('en-US')} g`, L + 146, FLOOR + 32, 18, C.ink);
+    // names of the parts
+    if (W > 700) { c.font = '600 15px Archivo, Arial'; c.fillStyle = C.teal; c.textBaseline = 'middle'; c.textAlign = 'left'; c.textAlign = 'right'; c.fillText('scanning camera', cam[0] - 24, cam[1] - 96); c.fillText('light and speaker', L + 22, RIM - 44); c.fillText('weighing floor', L + 80, FLOOR + 32); }
+    items.forEach(it => { if (it.phase === 'scan' && it.seen) { const g = it.g; c.fillStyle = '#fff'; c.fillRect(it.x - 45, it.y - g.h - 40, 90, 31); c.fillStyle = '#000'; for (let i = 0; i < 26; i++) if ((+g.code[i % 13] + i) % 3) c.fillRect(it.x - 40 + i * 3.1, it.y - g.h - 36, 1 + (+g.code[i % 13] % 3) * .7, 23); } });
     c.restore();
   }
-  function wire(c, a) {
-    c.save(); c.globalAlpha = a; c.strokeStyle = '#b9d9dd'; c.lineCap = 'round';
-    const T = 128, B = FLOOR + 4, tl = L - 24, tr = R + 18, bl = L + 6, br = R - 8;
-    if (a < 1) { c.lineWidth = 2; c.beginPath(); c.moveTo(tl + 26, T - 18); c.lineTo(tr - 26, T - 18); c.stroke(); c.restore(); return; }
-    c.lineWidth = 2.2; c.beginPath();
-    for (let i = 1; i < 12; i++) { c.moveTo(lerp(tl, tr, i / 12), T); c.lineTo(lerp(bl, br, i / 12), B); }
-    for (let i = 1; i < 5; i++) { const t = i / 5; c.moveTo(lerp(tl, bl, t), lerp(T, B, t)); c.lineTo(lerp(tr, br, t), lerp(T, B, t)); }
-    c.stroke(); c.lineWidth = 7; c.lineJoin = 'round'; c.beginPath(); c.moveTo(tl, T); c.lineTo(bl, B); c.lineTo(br, B); c.lineTo(tr, T); c.closePath(); c.stroke(); c.restore();
+  function mesh(a) {
+    c.save(); c.globalAlpha = a; c.strokeStyle = '#6f8288'; c.lineCap = 'round'; const T = RIM, B = FLOOR + 8, tl = L - 26, tr = R + 18, bl = L + 6, br = R - 6;
+    if (a < 1) { c.lineWidth = 3; c.beginPath(); c.moveTo(tl + 26, T - 16); c.lineTo(tr - 20, T - 16); c.stroke(); c.restore(); return; }
+    c.lineWidth = 2.6; c.beginPath(); for (let i = 1; i < 13; i++) { c.moveTo(lerp(tl, tr, i / 13), T); c.lineTo(lerp(bl, br, i / 13), B); } for (let i = 1; i < 6; i++) { const k = i / 6; c.moveTo(lerp(tl, bl, k), lerp(T, B, k)); c.lineTo(lerp(tr, br, k), lerp(T, B, k)); } c.stroke();
+    c.strokeStyle = '#46565b'; c.lineWidth = 9; c.lineJoin = 'round'; c.beginPath(); c.moveTo(tr, T); c.lineTo(tl, T); c.lineTo(bl, B); c.lineTo(br, B); c.stroke(); c.restore();
   }
   loop(el, dt => {
-    scan += dt; flash = Math.max(0, flash - dt);
+    t += dt; lightFor -= dt; if (lightFor < 0) light = 'idle'; scale += (grams() - scale) * Math.min(1, dt * 9); if (Math.abs(scale - grams()) < 1) scale = grams();
     items.forEach(it => {
-      it.x += (it.tx - it.x) * Math.min(1, dt * 10);
-      if (it.y < it.ty - .5 || it.vy < 0) { it.vy += 2100 * dt; it.y += it.vy * dt; if (it.y >= it.ty) { it.y = it.ty; it.vy = it.vy > 260 ? -it.vy * .22 : 0; it.rot *= .3; if (!it.down) { it.down = true; say(`Recognized: ${it.g.name}`); } } }
-      else { it.y += (it.ty - it.y) * Math.min(1, dt * 12); it.vy = 0; it.rot *= Math.exp(-dt * 10); }
-      if (it.down) it.lock = Math.min(1, it.lock + dt * 2.2);
+      const go = (x, y, k) => { it.x += (x - it.x) * Math.min(1, dt * k); it.y += (y - it.y) * Math.min(1, dt * k); };
+      if (it.phase === 'scan') { go(GATE[0] - 60, GATE[1] + 34, 7); it.rot = Math.sin(t * 5) * .06; }
+      else if (it.phase === 'out') go(it.tx - 20, -160, 4);
+      else if (it.phase === 'drop' || it.phase === 'hand') { it.x += (it.tx - it.x) * Math.min(1, dt * 8); if (!it.down) { it.vy = (it.vy || 0) + 1900 * dt; it.y += it.vy * dt; if (it.y >= it.ty) { it.y = it.ty; it.down = true; it.phase = 'in'; } } }
+      else { it.x += (it.tx - it.x) * Math.min(1, dt * 9); it.y += (it.ty - it.y) * Math.min(1, dt * 9); it.rot *= Math.exp(-dt * 10); }
     });
     draw();
   });
-  pack(); list(); if (calm) ['milk', 'juice', 'duck'].forEach(add);
-  s.start(draw);
+  reset(); s.start(draw);
+  auto(el, async hold => {
+    reset(); await hold(500); await add('milk'); await hold(500); await add('duck'); await hold(700); await add('cereal', true); await hold(2600); await fix(); await hold(1500);
+    const d = basket().find(i => i.g === GOODS.duck); if (d) await take(d); await hold(2300); await pay(); await hold(3000);
+  }, () => { if (mode === 'paid') reset(); else if (mode === 'normal') say('Your turn. Pick something from the shelf.'); });
+  if (calm) { add('milk'); add('duck'); }
 }

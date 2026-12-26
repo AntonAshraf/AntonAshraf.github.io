@@ -7,6 +7,14 @@ facts:
   Result: "7th of 250+ teams"
   Team: Digital Squad
 repo: https://github.com/OmarAhmed-A/DigitalSquad
+award: true
+result: 7th of 250+ teams, Best Spirit Team
+role: Problem-solving team
+team: Digital Squad
+highlights:
+  - { icon: trophy, value: "7th place", label: "of more than 250 teams" }
+  - { icon: lock, value: "4 riddles", label: "captcha, login token, cipher, network capture" }
+  - { icon: award, value: "Best Spirit", label: "team award" }
 tech:
   Python: Maze agent and riddle solvers
   PyTorch: Deep Q-network trained during the first attempt
@@ -20,3 +28,5 @@ media:
 We began with reinforcement learning, first with an existing library and then with a deep Q-network written from scratch in PyTorch. The training did not converge, so we switched to an algorithmic solver, and that is what we submitted.
 
 Rescuing each child also meant solving a cybersecurity riddle, handled by our security group. We won Best Spirit Team as well.
+
+**How the final solver works.** It reads the maze, finds the shortest path to each child and then to the exit. At every child it solves one of four riddles: reading a captcha, editing a signed login token (JWT), breaking a cipher, or finding a flag in a network capture.

@@ -1,11 +1,11 @@
-import { stage, loop, box, C, clamp, all, bind, calm } from './kit.js';
+import { stage, loop, auto, box, C, clamp, all, bind, calm } from './kit.js';
 
 const TARGETS = [
   ['Egypt', .2, .24, ['#c8102e', '#f1f8f8', '#101820'], 0], ['France', .78, .2, ['#0b4ea2', '#f1f8f8', '#d8372b'], 1], ['Italy', .55, .5, ['#1f8a4c', '#f1f8f8', '#d8372b'], 1],
   ['Germany', .27, .74, ['#101820', '#d8372b', '#ffc93c'], 0], ['Japan', .86, .74, ['#f1f8f8', '#f1f8f8', '#f1f8f8'], 2]
 ];
 export function mount(el) {
-  const q = bind(el), s = stage(q.stage, w => w < 560 ? [560, 500] : [820, 540]), { c } = s, f = stage(q.feed, () => [320, 210]);
+  const q = bind(el), s = stage(q.stage, w => w < 560 ? [560, 430] : [820, 540]), { c } = s, f = stage(q.feed, () => [320, 210]);
   const cover = document.createElement('canvas'), cc = cover.getContext('2d'); let land, bare;
   let pos, ang, route, trail, found, flying, home, t = 0;
   const say = m => { q.status.textContent = m; };
@@ -63,6 +63,6 @@ export function mount(el) {
     TARGETS.forEach(([n, x, y], i) => { const a = -ang - Math.PI / 2, dx = x * W - pos[0], dy = y * H - pos[1], X = 160 + (dx * Math.cos(a) - dy * Math.sin(a)) * 3.3, Y = 105 + (dx * Math.sin(a) + dy * Math.cos(a)) * 3.3; if (found.has(i) && Math.abs(X - 160) < 190 && Math.abs(Y - 105) < 140) box(f, X - 82, Y - 82, 164, 164, n, (t - found.get(i)) * 2.2); });
   }
   s.onfit = () => { paintLand(); reset(); }; paintLand(); reset();
-  if (!calm) { route = [[.2, .5], [.3, .2], [.56, .47]].map(([x, y]) => [x * s.W, y * s.H]); flying = true; }
   loop(el, dt => { step(dt); draw(); }); s.start(draw); f.start(() => {});
+  auto(el, async hold => { await hold(700); q.survey.onclick(); while (route.length) await hold(200); await hold(3200); }, () => say(`${found.size} of 5 found so far. Click the map to add a waypoint.`));
 }

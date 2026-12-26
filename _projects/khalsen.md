@@ -3,12 +3,22 @@ title: Khalsen
 year: 2026
 type: Mobile
 summary: An app for splitting bills with friends, live on Google Play and the App Store in Arabic and English. It reads receipts, works out who owes whom, and settles up by InstaPay or cash.
+featured: 4
+image: cards/khalsen.webp
+alt: The Khalsen website and app
 logo: khalsen.webp
 app: https://khalsen.com/app
 live: https://khalsen.com
 facts:
-  Role: App developer and operator
   Platforms: Android and iPhone
+  Languages: Arabic and English
+role: App developer and operator
+result: Live on both app stores
+highlights:
+  - { icon: phone, value: "2 stores", label: "Google Play and the App Store" }
+  - { icon: check, value: "230+ tests", label: "run before every release" }
+  - { icon: bolt, value: "130+ updates", label: "sent straight to phones" }
+  - { icon: shield, value: "44 tables", label: "each one with row-level security" }
 tech:
   React Native: One app for Android and iPhone, built with Expo
   TypeScript: Used across the app and its server functions

@@ -1,0 +1,17 @@
+{%- assign r = site.data.repos[include.slug] -%}
+{%- if r %}
+<section class="wrap repo" aria-labelledby="repo-title">
+  <h2 id="repo-title">In the {% if r.repositories %}{{ r.repositories }} repositories{% else %}repository{% endif %}</h2>
+  <ul>
+    <li>{% include tech-icon.html name="~people" %}<strong>{{ r.contributors }}</strong><span>contributor{% if r.contributors != 1 %}s{% endif %} on GitHub</span></li>
+    <li>{% include tech-icon.html name="Git" %}<strong>{{ r.commits }}</strong><span>commits</span></li>
+    <li>{% include tech-icon.html name="~code" %}<strong>{{ r.lines }}</strong><span>lines of code</span></li>
+    <li>{% include tech-icon.html name="~clock" %}<strong>{{ r.period | split: " to " | last }}</strong><span>{% if r.period contains " to " %}last update, started {{ r.period | split: " to " | first }}{% else %}published{% endif %}</span></li>
+    {%- if r.license %}<li>{% include tech-icon.html name="~doc" %}<strong>{{ r.license }}</strong><span>open-source license</span></li>{% endif %}
+  </ul>
+  {%- if r.languages %}
+  <div class="langs"><div class="langs-bar" aria-hidden="true">{% for l in r.languages %}<i style="flex:{{ l[1] }}"></i>{% endfor %}</div>
+  <p>{% for l in r.languages %}{% assign ln = l[0] %}<span>{% include tech-icon.html name=ln %}{{ l[0] }} {{ l[1] }}%</span>{% endfor %}</p></div>
+  {%- endif %}
+</section>
+{%- endif %}

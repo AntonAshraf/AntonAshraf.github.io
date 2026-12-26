@@ -3,11 +3,18 @@ title: Smart home on a PIC16F877A
 year: 2024
 type: Robotics and hardware
 summary: A working model house with an RFID door lock, fire alarm and laser tripwire, all run by one microcontroller. Built by a team of four, down to the laser-cut body.
-featured: 5
+featured: 7
 demo: home
 image: demo-home.webp
 alt: Simulated model house with a door lock, fire alarm and laser tripwire
 repo: https://github.com/AntonAshraf/Smart-Home-PIC16f877A
+role: Firmware and circuit
+team: Four students
+highlights:
+  - { icon: cpu, value: "1 microcontroller", label: "PIC16F877A runs the whole house" }
+  - { icon: lock, value: "RFID door", label: "opens only for a known card" }
+  - { icon: bolt, value: "3 systems", label: "door, fire and intruder" }
+  - { icon: box, value: "Laser-cut body", label: "drawn in AutoCAD" }
 tech:
   C: Firmware for the microcontroller, written in mikroC
   PIC: PIC16F877A that reads every sensor and drives every output

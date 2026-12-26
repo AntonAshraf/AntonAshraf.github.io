@@ -1,10 +1,10 @@
 // Controller settings are the ones in the project's Arduino sketch:
 // P 2.05, I 0, D 0.85, target 15 cm, output -60..80 around a level servo angle of 102 degrees.
-import { stage, loop, C, clamp, all, bind, calm } from './kit.js';
+import { stage, loop, auto, C, clamp, all, bind, calm } from './kit.js';
 
 const LEN = 30, LEVEL = 102, RATIO = .16, G = 700, TICK = .14;
 export function mount(el) {
-  const q = bind(el), s = stage(q.stage, w => w < 560 ? [600, 560] : [860, 560]), { c } = s;
+  const q = bind(el), s = stage(q.stage, w => w < 560 ? [600, 440] : [860, 560]), { c } = s;
   let x = 24, v = 0, out = 0, servo = 0, sum = 0, was = 24, clock = 0, t = 0, trace = [], drag = null, calmFor = 0, told = '';
   const get = k => +q[k].value, say = m => { if (m !== told) q.status.textContent = told = m; };
   const show = () => { q.pout.textContent = get('p').toFixed(2); q.iout.textContent = get('i').toFixed(2); q.dout.textContent = get('d').toFixed(2); q.goalout.textContent = get('goal') + ' cm'; };
@@ -50,4 +50,8 @@ export function mount(el) {
   ['p', 'i', 'd', 'goal'].forEach(k => { q[k].oninput = () => { if (k === 'i') sum = 0; show(); }; });
   q.preset.onclick = () => { gains(2.05, 0, .85); q.goal.value = 15; show(); }; q.ponly.onclick = () => { gains(2.05, 0, 0); x = clamp(x + 6, 2, 28); }; q.push.onclick = () => { v += x > 15 ? -34 : 34; };
   show(); loop(el, dt => { step(dt); draw(); }); s.start(draw);
+  const aim = v => { q.goal.value = v; show(); };
+  auto(el, async hold => {
+    q.preset.onclick(); await hold(3600); q.push.onclick(); await hold(3800); aim(22); await hold(3600); aim(9); await hold(3600); aim(15); await hold(2600); q.ponly.onclick(); await hold(5200);
+  }, () => q.preset.onclick());
 }

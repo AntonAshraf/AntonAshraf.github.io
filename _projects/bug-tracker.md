@@ -4,6 +4,11 @@ year: 2023
 type: Web and software
 summary: A desktop app for testers, developers, project managers and admins, with bug assignment, email alerts, live chat and performance reports. Built with four engineers.
 repo: https://github.com/AntonAshraf/BugTrackingSystem
+team: Five engineers
+highlights:
+  - { icon: people, value: "4 roles", label: "tester, developer, manager, admin" }
+  - { icon: code, value: "3,100 lines", label: "of Java across 19 classes" }
+  - { icon: server, value: "Live chat", label: "between testers and developers" }
 tech:
   Java: Application logic, object-oriented throughout
   Java Swing: Desktop interface for all four roles

@@ -6,19 +6,34 @@ body_class: home
 {%- assign featured = site.projects | where_exp: "p", "p.featured" | sort: "featured" -%}
 {% include film.html %}
 
+<section class="glance" aria-labelledby="glance-title"><div class="wrap">
+  <h2 id="glance-title">At a glance</h2>
+  <ul>
+    {%- for g in me.glance %}{% assign key = "~" | append: g.icon %}
+    <li><a href="{{ g.link | relative_url }}">{% include tech-icon.html name=key %}<strong>{{ g.value }}</strong><span>{{ g.text }}</span></a></li>
+    {%- endfor %}
+  </ul>
+  <p class="actions"><a class="btn btn-lg" href="{{ me.resume_download }}">{% include icon.html name="download" %} Download résumé</a><a class="btn btn-line btn-lg" href="{{ me.github }}" target="_blank" rel="noopener">{% include icon.html name="github" %} GitHub</a><a class="btn btn-line btn-lg" href="{{ me.linkedin }}" target="_blank" rel="noopener">{% include icon.html name="linkedin" %} LinkedIn</a><button class="btn btn-line btn-lg" type="button" data-contact-open>{% include icon.html name="mail" %} Contact</button></p>
+</div></section>
+
 <section class="wrap section" id="projects">
   <div class="section-head">
-    <h2>Projects you can try</h2>
-    <p>Each one has an interactive demo, the technologies behind it and the source code where it is public.</p>
+    <h2>Featured projects</h2>
+    <p>The demos play by themselves. Click or tap any of them to take over.</p>
   </div>
 
   {%- assign lead = featured[0] %}
   <article class="feature">
     <div class="feature-text">
-      <h3><a href="{{ lead.url | relative_url }}">{{ lead.title }}</a></h3>
-      <p>{{ lead.summary }}</p>
-      <dl class="facts">{% for f in lead.facts %}<div><dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd></div>{% endfor %}</dl>
-      <p class="links"><a href="{{ lead.url | relative_url }}">How it works</a>{% include project-links.html project=lead %}</p>
+      <div>
+        <h3><a href="{{ lead.url | relative_url }}">{{ lead.title }}</a></h3>
+        {%- if lead.result %}<p class="pcard-win">{% include tech-icon.html name="~trophy" %}{{ lead.result }}</p>{% endif %}
+        <p class="feature-sum">{{ lead.summary }}</p>
+      </div>
+      <div>
+        {% include tech-chips.html tech=lead.tech limit=9 %}
+        <p class="actions">{% include project-links.html project=lead %}<a class="btn btn-line" href="{{ lead.url | relative_url }}">How it works</a></p>
+      </div>
     </div>
     {% include demos/{{ lead.demo }}.html %}
   </article>
@@ -26,20 +41,22 @@ body_class: home
   <div class="cards">
     {%- for p in featured offset: 1 %}
     <article class="card{% if forloop.first %} card-wide{% endif %}">
-      <a class="card-media" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true" style="view-transition-name:{{ p.demo }}-demo">
+      <a class="card-media" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true">
         {% include photo.html image=p.image alt="" boxes=p.boxes %}
-        <span class="try">{% include icon.html name="play" %} Try the demo</span>
+        <span class="try">{% if p.demo %}{% include icon.html name="play" %} Live demo{% else %}{% include icon.html name="download" %} Live app{% endif %}</span>
       </a>
       <div class="card-text">
         <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+        {%- if p.result %}<p class="pcard-win">{% if p.award %}{% include tech-icon.html name="~trophy" %}{% else %}{% include tech-icon.html name="~check" %}{% endif %}{{ p.result }}</p>{% endif %}
         <p>{{ p.summary }}</p>
-        <p class="stack">{% include tech-names.html tech=p.tech %}</p>
+        {% include tech-chips.html tech=p.tech limit=6 %}
+        <p class="actions">{% include project-links.html project=p %}<a class="btn btn-line" href="{{ p.url | relative_url }}">Details<span class="sr"> of {{ p.title }}</span></a></p>
         {%- if p.caption %}<p class="note">{{ p.caption }}</p>{% endif %}
       </div>
     </article>
     {%- endfor %}
   </div>
-  <p class="more"><a class="btn btn-line" href="{{ '/projects/' | relative_url }}">All {{ site.projects.size }} projects</a></p>
+  <p class="more"><a class="btn btn-lg" href="{{ '/projects/' | relative_url }}">See all {{ site.projects.size }} projects</a></p>
 </section>
 
 <section class="results" id="results">
@@ -116,7 +133,7 @@ body_class: home
           {%- for s in g.items %}
           {%- assign n = 0 -%}
           {%- for p in site.projects -%}{%- for t in p.tech -%}{%- if t[0] == s -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
-          {%- if n > 0 %}<a style="--i:{{ forloop.index }}" href="{{ '/projects/' | relative_url }}?skill={{ s | cgi_escape }}">{{ s }}<sup>{{ n }}<span class="sr"> projects</span></sup></a>{% else %}<span style="--i:{{ forloop.index }}">{{ s }}</span>{% endif -%}
+          {%- if n > 0 %}<a style="--i:{{ forloop.index }}" href="{{ '/projects/' | relative_url }}?skill={{ s | cgi_escape }}">{% include tech-icon.html name=s %}{{ s }}<sup>{{ n }}<span class="sr"> projects</span></sup></a>{% else %}<span style="--i:{{ forloop.index }}">{% include tech-icon.html name=s %}{{ s }}</span>{% endif -%}
           {%- endfor %}
         </dd>
       </div>

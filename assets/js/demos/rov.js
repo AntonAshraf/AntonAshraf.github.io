@@ -1,8 +1,8 @@
-import { stage, loop, C, clamp, lerp, all, bind, calm } from './kit.js';
+import { stage, loop, C, clamp, lerp, all, bind, calm, auto } from './kit.js';
 
 const FW = 1000, FH = 600;
 export function mount(el) {
-  const q = bind(el), s = stage(q.stage, w => w < 560 ? [620, 480] : [860, 540]), { c } = s;
+  const q = bind(el), s = stage(q.stage, w => w < 560 ? [620, 400] : [860, 540]), { c } = s;
   const feeds = all(el, '[data-feed]').map(cv => ({ s: stage(cv, () => [320, 180]), way: cv.dataset.feed }));
   let x = 430, y = 270, vx = 0, vy = 0, tx = 430, ty = 270, t = 0, last = -1, log = [{ t: 0, x, y }], shown = log[0], idle = 0, packets = [];
   const keys = new Set(), say = m => { q.status.textContent = m; };
@@ -66,4 +66,9 @@ export function mount(el) {
   const note = () => { q.delayout.textContent = q.delay.value + ' ms'; q.fpsout.textContent = q.fps.value + ' per second'; const d = +q.delay.value; say(d > 700 ? 'The robot has moved long before the pilot sees it.' : +q.fps.value < 8 ? 'The picture jumps, so small movements are hard to judge.' : d > 250 ? 'The pilot starts to overshoot.' : 'Smooth enough to steer by camera.'); };
   q.delay.oninput = q.fps.oninput = note; note(); screens();
   loop(el, dt => { step(dt); draw(); }); s.start(() => { draw(); screens(); }); feeds.forEach(f => f.s.start(screens));
+  const set = (d, r) => { q.delay.value = d; q.fps.value = r; note(); };
+  auto(el, async hold => {
+    const to = async (a, b, ms) => { tx = a; ty = b; touched = true; await hold(ms); };
+    set(120, 24); await to(250, 300, 2600); await to(640, 430, 3200); set(1000, 24); await to(900, 380, 3400); await to(520, 200, 3200); set(120, 5); await to(760, 420, 3400);
+  }, () => set(120, 24));
 }

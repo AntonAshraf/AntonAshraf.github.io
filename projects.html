@@ -4,29 +4,20 @@ title: Projects
 description: Projects by Anton Ashraf in computer vision, robotics, embedded systems, software, mobile, games and systems programming, with interactive demos and source code.
 permalink: /projects/
 ---
-{%- assign list = site.projects | sort: "year" | reverse -%}
+{%- assign top = site.projects | where_exp: "p", "p.featured" | sort: "featured" -%}
+{%- assign rest = site.projects | where_exp: "p", "p.featured == nil" | sort: "year" | reverse -%}
+{%- assign list = top | concat: rest -%}
 {%- assign demos = list | where_exp: "p", "p.demo" -%}
 <section class="field title-band"><div class="wrap">
   <h1>Projects</h1>
-  <p class="lead">Graduation, competition and coursework projects. The {{ demos.size }} marked Demo run right here in the page. Every project lists its technologies and what each one does.</p>
+  <p class="lead">Strongest first. {{ demos.size }} of the {{ list.size }} have a live demo, and each page says what the project does, what I built and which technologies it uses.</p>
 </div></section>
 <section class="wrap section-tight">
   {%- assign groups = list | map: "type" | uniq -%}
-  {% include filters.html groups=groups total=list.size noun="projects" demos=true %}
-  <ul class="rows" data-list>
-    {%- for p in list %}
-    <li data-group="{{ p.type }}" data-stack="{% include tech-names.html tech=p.tech sep='|' %}"{% if p.demo %} data-demo-ready{% endif %}>
-      <span class="row-year">{{ p.year }}</span>
-      <div>
-        <h2><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h2>
-        <p>{{ p.summary }}</p>
-      </div>
-      <div class="row-side">
-        <p class="stack">{% include tech-names.html tech=p.tech %}</p>
-        <p class="links">{% include project-links.html project=p demo=true %}</p>
-      </div>
-    </li>
-    {%- endfor %}
+  {% include filters.html groups=groups total=list.size noun="projects" demos=true search=true %}
+  <ul class="pcards" data-list>
+    {%- for p in list %}{% if forloop.index < 4 %}{% include project-card.html p=p eager=true %}{% else %}{% include project-card.html p=p %}{% endif %}{% endfor %}
   </ul>
+  <p class="none" data-none hidden>Nothing matches. Try another word, or pick All.</p>
   <p class="more"><a class="btn btn-line" href="https://github.com/AntonAshraf/University-Projects" target="_blank" rel="noopener">{% include icon.html name="github" %} Full university archive</a></p>
 </section>

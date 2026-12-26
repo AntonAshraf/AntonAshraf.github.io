@@ -4,6 +4,28 @@ year: 2024
 type: Systems
 summary: "Two operating systems programs in C: one splits work across processes, the other runs a restaurant on threads."
 repo: https://github.com/AntonAshraf/Multi-Process-and-Threading-Assignments
+cover: false
+role: Developer
+highlights:
+  - { icon: layers, value: "3 child processes", label: "each with its own job" }
+  - { icon: people, value: "10 customers", label: "ordering at the same time" }
+  - { icon: lock, value: "3 semaphores", label: "keep the orders in line" }
+prints:
+  - title: "Restaurant program, first lines of a real run"
+    text: |
+      Chef preparing order...
+      Customer placing order...
+      Order placed by customer
+      Customer placing order...
+      Order placed by customer
+      Waiter serving order...
+      Order served by waiter
+      Order prepared by chef
+  - title: "Process program, given 7 and a list of numbers"
+    text: |
+      All tasks completed. Results are in their respective files.
+      Factorial of 7 = 5040
+      Average = 72.166667
 tech:
   C: Both programs
   POSIX threads: Customers, chefs and waiters running at once

@@ -3,7 +3,7 @@ title: ROV camera streaming
 year: 2023
 type: Robotics and hardware
 summary: Live video from three cameras on an underwater robot. A Raspberry Pi sends the frames over C++ sockets, and a Python and Flask receiver plugs into the team's control station.
-featured: 4
+featured: 6
 demo: rov
 image: rov.webp
 alt: 3D model of an underwater robot with its lamps on
@@ -17,6 +17,14 @@ model:
     - { at: thrusters, name: Thrusters, text: "Move the robot while the pilot steers by the video." }
     - { at: lamps, name: Lamps, text: "Light the scene for the cameras." }
     - { at: float, name: Foam float, text: "Keeps the robot level in the water." }
+role: Software developer
+team: RobEn club, AASTMT
+code_note: The team keeps this code private.
+highlights:
+  - { icon: camera, value: "3 cameras", label: "streaming at the same time" }
+  - { icon: cpu, value: "1 Raspberry Pi", label: "inside the robot" }
+  - { icon: bolt, value: "C++ sender", label: "for speed on small hardware" }
+  - { icon: server, value: "Flask receiver", label: "fits the existing control station" }
 tech:
   C++: Captures and sends frames on the robot, where speed matters
   Sockets: Carry the video from the robot to the surface

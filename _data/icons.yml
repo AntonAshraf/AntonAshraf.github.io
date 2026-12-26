@@ -1,0 +1,134 @@
+# Which icon each technology uses. The names on the right are symbols in assets/img/tech.svg.
+# A technology that is not listed here gets a plain square icon. Names with ~ are for highlights.
+"Python": python
+"C++": cplusplus
+"C": c
+"C#": csharp
+"Java": openjdk
+"Java Swing": openjdk
+"Dart": dart
+"TypeScript": typescript
+"JavaScript": javascript
+"Bash": gnubash
+"OpenCV": opencv
+"PyTorch": pytorch
+"AWS": amazonaws
+"Docker": docker
+"GitHub Actions": githubactions
+"Jenkins": jenkins
+"Ansible": ansible
+"DigitalOcean": digitalocean
+"Supabase": supabase
+"Firebase": firebase
+"Vercel": vercel
+"Sentry": sentry
+"PostHog": posthog
+"Linux": linux
+"Git": git
+"Jira": jira
+"Django": django
+"Flask": flask
+"FastAPI": fastapi
+"GraphQL": graphql
+"PostgreSQL": postgresql
+"DynamoDB": amazondynamodb
+"SQLite": sqlite
+"Firestore": firebase
+"React Native": react
+"React": react
+"Flutter": flutter
+"Unity": unity
+"OpenGL": opengl
+"HTML": html5
+"CSS": css3
+"Arduino": arduino
+"Raspberry Pi": raspberrypi
+"Google Cloud Vision": googlecloud
+"Chrome extension API": googlechrome
+"Maven": apachemaven
+"Jupyter": jupyter
+"Cisco Packet Tracer": cisco
+"Cisco IOS": cisco
+"SymPy": sympy
+"AutoCAD": autodesk
+"OpenAI": openai
+"Expo": expo
+"EasyEDA": easyeda
+"SQL": i-database
+"MySQL": i-database
+"Assembly": i-cpu
+"VHDL": i-motherboard
+"PIC": i-cpu
+"AT89C52": i-cpu
+"YOLO": i-bounding-box
+"Object detection": i-bounding-box
+"SAM 2": i-scissors
+"Sockets": i-hdd-network
+"WebSockets": i-arrow-left-right
+"PID control": i-sliders
+"Ultrasonic sensor": i-soundwave
+"Servo motor": i-gear
+"jsoup": i-search
+"REST APIs": i-cloud-arrow-down
+"Tkinter": i-window
+"Matplotlib": i-graph-up
+"POSIX threads": i-diagram-3
+"Semaphores": i-stoplights
+"Proteus": i-diagram-2
+"LM35 sensor": i-thermometer-half
+"Pygame": i-controller
+"rovlib": i-camera-video
+"AprilTags": i-qr-code
+"Load cells": i-speedometer2
+"pyzbar": i-upc-scan
+"systemd": i-gear-wide-connected
+"Reinforcement learning": i-diagram-3
+"Mission planning": i-geo-alt
+"Virtual reality": i-headset-vr
+"~camera": i-camera-video
+"~scale": i-speedometer2
+"~battery": i-battery-half
+"~pin": i-geo-alt
+"~trophy": i-trophy
+"~award": i-award
+"~people": i-people
+"~person": i-person
+"~clock": i-clock
+"~code": i-code-slash
+"~cpu": i-cpu
+"~chart": i-graph-up
+"~image": i-images
+"~check": i-check2-circle
+"~shield": i-shield-check
+"~phone": i-phone
+"~play": i-play-fill
+"~lock": i-lock
+"~cap": i-mortarboard
+"~light": i-lightbulb
+"~cart": i-cart3
+"~server": i-server
+"~controller": i-controller
+"~target": i-bullseye
+"~layers": i-layers
+"~sliders": i-sliders
+"~mail": i-envelope
+"~link": i-box-arrow-up-right
+"~linkedin": i-linkedin
+"~search": i-search
+"~download": i-download
+"~board": i-motherboard
+"~cloud": i-cloud
+"~sound": i-volume-up
+"~barcode": i-upc-scan
+"~briefcase": i-briefcase
+"~tv": i-tv
+"~eye": i-eye
+"~globe": i-globe
+"~bolt": i-lightning-charge
+"~qr": i-qr-code
+"~card": i-credit-card
+"~tree": i-tree
+"~thermo": i-thermometer-half
+"~box": i-box-seam
+"~doc": i-file-earmark-text
+"~github": i-github

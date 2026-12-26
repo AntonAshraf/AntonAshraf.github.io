@@ -4,6 +4,12 @@ year: 2022
 type: Vision and AI
 summary: "Computer vision missions for RobEn's underwater robot: mapping a shipwreck, measuring fish, docking and following a transect line."
 repo: https://github.com/RobEn-AAST/AI-MATE-ROV-2022
+role: Vision developer
+team: RobEn club, AASTMT
+highlights:
+  - { icon: target, value: "Vision missions", label: "map, measure, dock and follow" }
+  - { icon: image, value: "8 photos", label: "stitched into one map of the wreck" }
+  - { icon: camera, value: "rovlib", label: "our own camera library, on PyPI" }
 tech:
   Python: Mission programs
   OpenCV: Color detection, cropping, stitching and measurement

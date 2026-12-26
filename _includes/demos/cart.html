@@ -1,19 +1,21 @@
 <div class="demo" data-demo="cart">
-  <div class="demo-stage"><canvas data-stage role="img" aria-label="A shopping cart with a camera above it. Items drop in and are recognized."></canvas></div>
-  <div class="demo-side">
-    <h4>Basket</h4>
-    <ul class="demo-list demo-scroll" data-list tabindex="0" aria-label="Items in the basket"></ul>
-    <p class="demo-total"><span>Total</span> <strong data-total>0 EGP</strong></p>
-    <button class="btn" type="button" data-pay disabled>Pay at the cart</button>
-    <p class="demo-status" data-status role="status">Pick something from the shelf</p>
-  </div>
+  <div class="demo-stage"><canvas data-stage role="img" aria-label="A shopping cart with a scanning camera on its rim, a light bar and a weighing floor. Items are scanned, dropped in and weighed."></canvas></div>
   <div class="demo-bar">
     <button class="chip" type="button" data-add="milk">Milk</button>
     <button class="chip" type="button" data-add="juice">Juice</button>
     <button class="chip" type="button" data-add="cereal">Cereal</button>
-    <button class="chip" type="button" data-add="apple">Apple</button>
     <button class="chip" type="button" data-add="duck">Rubber duck</button>
+    <button class="btn" type="button" data-sneak>Skip the scan</button>
+    <button class="btn" type="button" data-fix hidden>Scan it now</button>
+    <p class="demo-status" data-status role="status">Pick something from the shelf</p>
+  </div>
+  <div class="demo-side">
+    <ul class="demo-list demo-read"><li><span>Cart state</span><strong data-state>Ready</strong></li><li><span>Last barcode</span><strong data-code>none</strong></li></ul>
+    <h4>Basket</h4>
+    <ul class="demo-list demo-scroll" data-list tabindex="0" aria-label="Items in the basket"></ul>
+    <p class="demo-total"><span>Total</span> <strong data-total>0 EGP</strong></p>
+    <button class="btn" type="button" data-pay disabled>Pay at the cart</button>
     <button class="chip chip-quiet" type="button" data-reset>Empty the cart</button>
   </div>
-  <p class="demo-about">A simulation of the idea, made for this page. It does not run the project's own software, and the prices are examples.</p>
+  <p class="demo-about">A simulation that follows the rules in the cart's own code: scan plus weight to add, weight within 10% to remove, changes under 50 g ignored. Try taking out milk when juice is in the basket too. Products, weights and prices are examples.</p>
 </div>

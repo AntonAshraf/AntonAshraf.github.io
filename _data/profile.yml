@@ -16,6 +16,15 @@ about:
   - From 2021 to 2025 I led the software and AI team at RobEn, AASTMT's robotics club. That meant setting the architecture, interviewing and mentoring engineers, and delivering the image recognition our UAV and ROV missions depended on.
   - Cloud is the other half of my work. I am an AWS Certified Cloud Practitioner, and as a DevOps intern at Qayedny I helped build and run infrastructure on DynamoDB, S3 and Cognito.
 
+# The strip under the opening film, for people in a hurry. Icons are the ~ names in icons.yml.
+glance:
+  - { icon: trophy, value: 1st place, text: "Arab IoT & AI Challenge 2025, with Ducky Cart", link: /projects/ducky-cart/ }
+  - { icon: phone, value: Live app, text: "Khalsen, on Google Play and the App Store", link: /projects/khalsen/ }
+  - { icon: cloud, value: AWS certified, text: "Cloud Practitioner, valid until November 2027", link: /#certificates }
+  - { icon: briefcase, value: DevOps, text: "Internship at Qayedny on DynamoDB, S3 and Cognito", link: /#experience }
+  - { icon: people, value: Team lead, text: "Software and AI at RobEn, 2021 to 2025", link: /#experience }
+  - { icon: cap, value: Dual B.S.E., text: "Computer Engineering, Egypt and the UK, 2025", link: /#experience }
+
 email: anton0ashraf@gmail.com
 github: https://github.com/AntonAshraf
 linkedin: https://www.linkedin.com/in/anton-ashraf/
