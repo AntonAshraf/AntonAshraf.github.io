@@ -1,0 +1,19 @@
+<div class="demo" data-demo="rov">
+  <div class="demo-stage"><canvas class="demo-grip" data-stage tabindex="0" role="application" aria-label="Underwater robot. Use the arrow keys to drive it."></canvas></div>
+  <div class="demo-side">
+    <div class="feeds">
+      <figure><canvas data-feed="front" role="img" aria-label="Front camera"></canvas><figcaption>Front</figcaption></figure>
+      <figure><canvas data-feed="down" role="img" aria-label="Down camera"></canvas><figcaption>Down</figcaption></figure>
+      <figure><canvas data-feed="back" role="img" aria-label="Back camera"></canvas><figcaption>Back</figcaption></figure>
+    </div>
+  </div>
+  <div class="demo-bar demo-knobs">
+    <label>Network delay <output data-delayout>120 ms</output><input type="range" min="0" max="1500" step="20" value="120" data-delay></label>
+    <label>Frame rate <output data-fpsout>24 per second</output><input type="range" min="2" max="30" value="24" data-fps></label>
+    <div class="demo-pad" role="group" aria-label="Drive the robot">
+      <button class="chip" type="button" data-go="-1,0">Left</button><button class="chip" type="button" data-go="1,0">Right</button><button class="chip" type="button" data-go="0,-1">Up</button><button class="chip" type="button" data-go="0,1">Down</button>
+    </div>
+    <p class="demo-status" data-status role="status"></p>
+  </div>
+  <p class="demo-about">Drag the robot, use the arrow keys, or press the buttons. This is a simulation made for this page, with delay and frame rate you can change.</p>
+</div>

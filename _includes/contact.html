@@ -1,0 +1,30 @@
+{%- assign me = site.data.profile -%}
+<footer class="field contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Get in touch</h2>
+      <p class="lead">{{ me.status }}. Send a message here, or email me directly.</p>
+      <p class="contact-mail"><a href="mailto:{{ me.email }}">{{ me.email }}</a></p>
+      <p class="links">
+        <a href="{{ me.linkedin }}" target="_blank" rel="noopener">{% include icon.html name="linkedin" %} LinkedIn</a>
+        <a href="{{ me.github }}" target="_blank" rel="noopener">{% include icon.html name="github" %} GitHub</a>
+        <a href="{{ me.resume_download }}">{% include icon.html name="download" %} Résumé</a>
+      </p>
+    </div>
+    <form class="form" action="{{ me.form }}" method="post" data-contact>
+      <label for="f-name">Name</label>
+      <input id="f-name" name="name" autocomplete="name" required>
+      <label for="f-email">Email</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" required>
+      <label for="f-msg">Message</label>
+      <textarea id="f-msg" name="message" rows="5" required></textarea>
+      <input class="sr" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Send message</button>
+      <p class="form-note" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="wrap foot">
+    <span>© {{ site.time | date: '%Y' }} {{ me.name }}</span>
+    <span>{{ me.location }}</span>
+  </div>
+</footer>

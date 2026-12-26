@@ -1,0 +1,13 @@
+<section class="wrap model-wrap">
+  <h2>What’s inside</h2>
+  <div class="demo model" data-demo="model" data-model="{{ include.model.name }}">
+    <div class="demo-stage"><canvas class="demo-grip" data-stage tabindex="0" role="img" aria-label="3D model of the {{ include.title | escape }}. Turn it with the arrow keys. The parts are listed next to it."></canvas><div data-pins></div></div>
+    <div class="demo-side"><ol>
+      {%- for p in include.model.parts %}
+      <li><button type="button" data-part="{{ p.at }}" aria-pressed="false"><b>{{ p.name }}</b><span>{{ p.text }}</span></button></li>
+      {%- endfor %}
+    </ol></div>
+    <div class="demo-bar"><button class="btn" type="button" data-apart>Take it apart</button><p>Drag the model to turn it, or pick a part.</p></div>
+    <p class="demo-about">A simplified 3D model made for this page. {{ include.model.note }}</p>
+  </div>
+</section>

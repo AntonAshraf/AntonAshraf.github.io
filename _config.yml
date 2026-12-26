@@ -1,0 +1,17 @@
+# Site settings. Content lives in _projects and _data, not here.
+title: Anton Ashraf
+url: https://antonashraf.com
+baseurl: ""
+lang: en
+google_analytics: G-YKMCGL1Y6X
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+
+exclude: [README.md, LICENSE, Gemfile, Gemfile.lock, vendor, templates]

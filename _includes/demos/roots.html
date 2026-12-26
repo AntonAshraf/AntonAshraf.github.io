@@ -1,0 +1,22 @@
+<div class="demo" data-demo="roots">
+  <div class="demo-stage"><canvas data-stage role="img" aria-label="Plot of the function with the current estimate of its root"></canvas></div>
+  <div class="demo-side">
+    <label class="demo-pick">Equation
+      <select data-fn><option value="quad">−2.3x² + 3x + 12 = 0</option><option value="cubic">x³ − x − 2 = 0</option><option value="cos">cos x − x = 0</option></select>
+    </label>
+    <div class="demo-table" tabindex="0" role="region" aria-label="Iterations"><table><thead><tr data-head></tr></thead><tbody data-rows></tbody></table></div>
+    <p class="demo-status" data-status role="status"></p>
+  </div>
+  <div class="demo-bar">
+    <button class="chip" type="button" data-method="bisection" aria-pressed="true">Bisection</button>
+    <button class="chip" type="button" data-method="falsepos" aria-pressed="false">False position</button>
+    <button class="chip" type="button" data-method="secant" aria-pressed="false">Secant</button>
+    <button class="chip" type="button" data-method="newton" aria-pressed="false">Newton-Raphson</button>
+    <button class="chip" type="button" data-method="fixed" aria-pressed="false">Fixed point</button>
+    <span class="demo-gap"></span>
+    <button class="btn" type="button" data-next>Next step</button>
+    <button class="chip" type="button" data-run>Run to the end</button>
+    <button class="chip chip-quiet" type="button" data-reset>Start over</button>
+  </div>
+  <p class="demo-about">The same five methods as the desktop app, rewritten for the browser. It stops when the error is 0.005 or less.</p>
+</div>

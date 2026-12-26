@@ -1,0 +1,43 @@
+{%- comment -%} The opening film. The 3D scene is assets/js/film/film.js; the words are here. {%- endcomment -%}
+{%- assign me = site.data.profile -%}
+{%- assign names = me.name | split: " " -%}
+<section class="film" data-film aria-label="Introduction">
+  <div class="film-stage">
+    <div class="film-back" aria-hidden="true"><div class="film-sky"></div><div class="film-sun"></div></div>
+    <div class="film-title">
+      <h1>{% for n in names %}<span class="rise"><span>{{ n }}</span></span> {% endfor %}</h1>
+    </div>
+    <canvas aria-hidden="true"></canvas>
+    <div class="film-shade" aria-hidden="true"></div>
+    <div class="film-white" aria-hidden="true"></div>
+    <span class="box film-box" aria-hidden="true"><b></b></span>
+    <div class="wrap film-intro">
+      <p class="lead">{{ me.headline }}</p>
+      <div>
+        <p class="actions">
+          <a class="btn" href="{{ me.resume_download }}">{% include icon.html name="download" %} Download résumé</a>
+          <a class="btn btn-line" href="#projects">Try the projects</a>
+        </p>
+        <p class="hero-status">{{ me.role }} in {{ me.location }}. {{ me.status }}.</p>
+      </div>
+    </div>
+    <div class="wrap film-acts">
+      <article class="act">
+        <h2>RobEn UAV system</h2>
+        <p>Software architecture and image recognition for a competition aircraft.</p>
+        <a class="btn" href="{{ '/projects/roben-uav/' | relative_url }}">Fly the demo</a>
+      </article>
+      <article class="act">
+        <h2>ROV camera streaming</h2>
+        <p>Live video from three cameras on an underwater robot to its pilot at the surface.</p>
+        <a class="btn" href="{{ '/projects/rov-camera-streaming/' | relative_url }}">Drive the demo</a>
+      </article>
+      <article class="act">
+        <h2>Ducky Cart</h2>
+        <p>An AIoT shopping cart with live camera streaming and machine learning. Graduation project, graded A+.</p>
+        <a class="btn" href="#projects">Fill the cart</a>
+      </article>
+    </div>
+    <div class="film-bar" aria-hidden="true"></div>
+  </div>
+</section>

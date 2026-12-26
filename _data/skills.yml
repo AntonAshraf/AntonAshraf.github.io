@@ -1,0 +1,20 @@
+# Skills by group. A skill that is also listed under `tech` in a project file
+# (spelled the same) links to those projects automatically.
+
+- group: Languages
+  items: [Python, C++, C, "C#", Java, Dart, JavaScript, Bash, Assembly]
+
+- group: AI and vision
+  items: [OpenCV, YOLO, SAM 2, PyTorch]
+
+- group: Cloud and DevOps
+  items: [AWS, Docker, GitHub Actions, Jenkins, Ansible, DigitalOcean, Firebase, Linux, Git, Jira]
+
+- group: Backend and data
+  items: [Django, Flask, GraphQL, Sockets, MySQL, DynamoDB, SQLite, Firestore]
+
+- group: Apps and games
+  items: [Flutter, Unity, OpenGL, HTML, CSS]
+
+- group: Hardware
+  items: [Arduino, Raspberry Pi, PIC]

@@ -1,0 +1,22 @@
+---
+title: Dell HackTrick solution
+year: 2023
+type: Vision and AI
+summary: An agent that finds its way through a maze and rescues children by solving security riddles. Placed 7th of more than 250 teams in Dell's hackathon.
+facts:
+  Result: "7th of 250+ teams"
+  Team: Digital Squad
+repo: https://github.com/OmarAhmed-A/DigitalSquad
+tech:
+  Python: Maze agent and riddle solvers
+  PyTorch: Deep Q-network trained during the first attempt
+  Jupyter: Training and evaluation notebooks
+media:
+  - src: hacktrick.webp
+    alt: Team Digital Squad receiving the Best Spirit award at Dell HackTrick
+    caption: Best Spirit Team award, 2023.
+---
+
+We began with reinforcement learning, first with an existing library and then with a deep Q-network written from scratch in PyTorch. The training did not converge, so we switched to an algorithmic solver, and that is what we submitted.
+
+Rescuing each child also meant solving a cybersecurity riddle, handled by our security group. We won Best Spirit Team as well.

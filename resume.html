@@ -1,136 +1,74 @@
-<!DOCTYPE html>
+---
+layout: default
+title: Résumé
+description: Résumé of Anton Ashraf, computer engineer in Cairo. Experience, projects, competition results, skills, certificates and education.
+permalink: /resume.html
+---
+{%- assign me = site.data.profile -%}
+<div class="wrap cv">
+  <header class="cv-head">
+    <div>
+      <h1>{{ me.name }}</h1>
+      <p class="lead">{{ me.role }}, {{ me.location }}</p>
+      <p class="cv-contact"><a href="mailto:{{ me.email }}">{{ me.email }}</a><br>
+        <a href="{{ me.linkedin }}">{{ me.linkedin | remove: 'https://www.' | remove_last: '/' }}</a><br>
+        <a href="{{ me.github }}">{{ me.github | remove: 'https://' }}</a><br>
+        <a href="{{ site.url }}">{{ site.url | remove: 'https://' }}</a></p>
+    </div>
+    <p class="actions no-print">
+      <a class="btn" href="{{ me.resume_download }}">{% include icon.html name="download" %} Download PDF</a>
+      <a class="btn btn-line" href="{{ me.resume_view }}" target="_blank" rel="noopener">View PDF</a>
+    </p>
+  </header>
 
-<head>
-	<meta charset="utf-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<title>Resume - Anton Ashraf</title>
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="Professional resume of Anton Ashraf, a software developer and web-app developer with a particular preference to elegant software solutions in Cairo, Egypt.">
-	<meta name="keywords" content="Anton Ashraf, resume, cv, experience, education, skills" />
-	<meta name="author" content="Anton Ashraf" />
+  <section><h2>Profile</h2><p>{{ me.headline }} {{ me.status }}.</p></section>
 
-	<!-- Place favicon.ico and apple-touch-icon.png in the root directory -->
-	<link rel="shortcut icon" type="image/x-icon" href="images/favicon.ico">
-	
-	<link href='https://fonts.googleapis.com/css?family=Work+Sans:400,300,600,700' rel='stylesheet' type='text/css'>
-	<link href='https://fonts.googleapis.com/css?family=Playfair+Display:400,400italic,700italic,700' rel='stylesheet' type='text/css'>
-	
-	<!-- Font Awesome for icons -->
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-	
-	<!-- CSS -->
-	<link rel="stylesheet" href="css/animate.css">
-	<link rel="stylesheet" href="css/flexslider.css">
-	<link rel="stylesheet" href="css/icomoon.css">
-	<link rel="stylesheet" href="css/bootstrap.css">
-	<link rel="stylesheet" href="assets/css/styles.css">
-	<link rel="stylesheet" id="theme-switch" href="css/style.css">
-	<link rel="stylesheet" href="assets/css/smart-header.css">
-	<link rel="stylesheet" href="assets/css/contact-modal.css">
-    
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YKMCGL1Y6X"></script>
-    <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
+  {%- assign groups = "work:Experience,leadership:Leadership and teaching" | split: "," -%}
+  {%- for g in groups -%}{%- assign k = g | split: ":" %}
+  <section>
+    <h2>{{ k[1] }}</h2>
+    {%- assign list = site.data.experience | where: "section", k[0] -%}
+    {%- for x in list %}
+    <article class="cv-item">
+      <header><h3>{{ x.role }}, {{ x.org }}</h3><span>{{ x.dates }}</span></header>
+      <ul>{% for b in x.points %}<li>{{ b }}</li>{% endfor %}</ul>
+    </article>
+    {%- endfor %}
+  </section>
+  {%- endfor %}
 
-    gtag('config', 'G-YKMCGL1Y6X');
-    </script>
+  <section>
+    <h2>Selected projects</h2>
+    {%- assign featured = site.projects | where_exp: "p", "p.featured" | sort: "featured" -%}
+    {%- for p in featured %}
+    <article class="cv-item">
+      <header><h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3><span>{{ p.year }}</span></header>
+      <p>{{ p.summary }}</p>
+      <p class="stack">{% include tech-names.html tech=p.tech %}</p>
+    </article>
+    {%- endfor %}
+  </section>
 
-	<!-- jQuery -->
-	<script src="js/jquery.min.js"></script>
-	<!-- jQuery Cookie -->
-	<script src="js/jquery.cookie.js"></script>
-	<script>
-	// Set dark mode as default
-	$('html, body').css('background', '#222222');
+  <section>
+    <h2>Competition results</h2>
+    <dl class="cv-skills">{% for a in site.data.awards %}<div><dt>{{ a.rank }}</dt><dd>{{ a.title }}, {{ a.year }}</dd></div>{% endfor %}</dl>
+  </section>
 
-	if ($.cookie('styleCookie') === 'style-light.css') {
-		$('html, body').css('background', '#eeeeee');
-		$('body').attr('data-style', 'style-light');
-	} else if ($.cookie('styleCookie') === 'style.css') {
-		$('html, body').css('background', '#222222');
-		$('body').attr('data-style', 'style');
-	}
-	</script>
-	
-	<!-- Other JS -->
-	<script src="js/jquery.easing.1.3.js"></script>
-	<script src="js/bootstrap.min.js"></script>
-	<script src="js/jquery.waypoints.min.js"></script>
-	<script src="js/jquery.flexslider-min.js"></script>
-	<script src="js/viewport-units-buggyfill.js"></script>
-	<script src="js/theme-handler.js"></script>
-	<script src="js/main.js"></script>
-	<script src="js/modernizr-2.6.2.min.js"></script>
-	
-	<!-- Contact Modal -->
-	<script src="js/contact-modal.js"></script>
-	
-	<!--[if lt IE 9]>
-	<script src="js/respond.min.js"></script>
-	<![endif]-->
-</head>
-<body>
-	<!-- Loader -->
-	<div class="fh5co-loader"></div>
-	
-	<div id="fh5co-page">
-		<nav id="fh5co-nav" role="navigation">
-			<ul>
-				<li class="animate-box"><a href="index.html" class="transition">Home</a></li>
-				<li class="animate-box"><a href="about.html" class="transition">Bio</a></li>
-				<li class="animate-box"><a href="skills.html" class="transition">Skills</a></li>
-				<li class="animate-box"><a href="certifications.html" class="transition">Certifications</a></li>
-				<li class="animate-box fh5co-active"><a href="resume.html" class="transition">Resume</a></li>
-			</ul>
-		</nav>
-		
-		<section class="resume-page">
-			<div class="container">
-				<h1 class="section-title">My Resume</h1>
-				
-				<div class="resume-actions">
-                    <a href="https://drive.google.com/uc?export=download&id=1Beo5yMRGnmiYKYEzpsQmHfARXpMTOx8v" class="btn download-btn">Download PDF</a>
-				</div>
-				
-				<!-- PDF Viewer -->
-                <iframe src="https://drive.google.com/file/d/1Beo5yMRGnmiYKYEzpsQmHfARXpMTOx8v/preview" class="resume-pdf-container" style="width: 100%; height: 100vh;"></iframe>
-				
-				<div id="what-makes-me-a-good-fit"></div>
-			</div>
-		</section>
+  <section>
+    <h2>Skills</h2>
+    <dl class="cv-skills">{% for g in site.data.skills %}<div><dt>{{ g.group }}</dt><dd>{{ g.items | join: ", " }}</dd></div>{% endfor %}</dl>
+  </section>
 
-		<footer id="fh5co-footer" class="js-fh5co-waypoint">
-			<div class="container">
-				<div class="row">
-					<div class="col-md-12 text-center">
-						<p><small>&copy; 2025 Anton Ashraf. All Rights Reserved.</small> </p>
-                        <ul class="fh5co-social">
-                            <li>
-                                <a href="mailto:anton0ashraf@gmail.com" target="_blank"><i class="icon-mail2"></i></a>
-                            </li>
-                            <li>
-                                <a href="https://www.linkedin.com/in/Anton-Ashraf/" target="_blank"><i class="icon-linkedin"></i></a>
-                            </li>
-                            <li>
-                                <a href="https://www.facebook.com/anton.ashraf.12" target="_blank"><i class="icon-facebook"></i></a>
-                            </li>
-                            <li>
-                                <a href="https://www.instagram.com/AntonAshraf" target="_blank"><i class="icon-instagram"></i></a>
-                            </li>
-                            <li>
-                                <a href="https://www.github.com/AntonAshraf" target="_blank"><i class="icon-github"></i></a>
-                            </li>
-                        </ul>
-					</div>
-				</div>
-			</div>
-		</footer>
-	</div>
-	
-	<!-- Smart header script -->
-	<script src="js/smart-header.js"></script>
-</body>
-</html>
+  <section>
+    <h2>Education</h2>
+    {%- for s in me.education %}
+    <article class="cv-item"><header><h3>{{ s.degree }}</h3><span>{{ s.dates }}</span></header><p>{{ s.school }}, {{ s.place }}</p></article>
+    {%- endfor %}
+  </section>
+
+  <section>
+    <h2>Certificates</h2>
+    {%- assign top = site.data.certificates | where: "featured", true %}
+    <p>{% for c in top %}{{ c.title }} ({{ c.issuer }}){% unless forloop.last %}, {% endunless %}{% endfor %}. <a class="no-print" href="{{ '/certifications.html' | relative_url }}">See all {{ site.data.certificates.size }}</a></p>
+  </section>
+</div>

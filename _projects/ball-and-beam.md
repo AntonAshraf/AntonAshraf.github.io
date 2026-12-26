@@ -1,0 +1,31 @@
+---
+title: Ball and beam control
+year: 2023
+type: Robotics and hardware
+summary: A PID controller that keeps a ball balanced on a tilting beam. An ultrasonic sensor finds the ball and a servo tilts the beam to correct it.
+featured: 6
+demo: beam
+image: demo-beam.webp
+alt: Simulated ball balancing on a beam above a position chart
+repo: https://github.com/AntonAshraf/Ball-Beam-PID-Control
+tech:
+  Arduino: Uno that runs the control loop
+  C++: Control code, using the Arduino PID library
+  PID control: Turns the position error into a servo angle
+  Ultrasonic sensor: Measures where the ball is
+  Servo motor: Tilts the beam
+media:
+  - src: ball-beam.mp4
+    poster: ball-beam-poster.webp
+    caption: The real rig recovering from a push.
+  - src: ball-beam-wiring.webp
+    alt: "Wiring diagram: Arduino Uno, ultrasonic sensor, servo and breadboard"
+    caption: Wiring for the Arduino, sensor and servo.
+---
+
+1. **Measure.** The sensor times an echo to find the ball's distance, in centimeters.
+2. **Compare.** The target is 15 cm from the sensor. The difference is the error.
+3. **Correct.** The PID controller turns that error into a servo angle around 102°, where the beam is level.
+4. **Repeat.** About seven times a second.
+
+The demo starts with the gains from the real Arduino sketch: P 2.05, I 0, D 0.85.

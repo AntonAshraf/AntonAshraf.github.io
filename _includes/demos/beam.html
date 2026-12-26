@@ -1,0 +1,17 @@
+<div class="demo" data-demo="beam">
+  <div class="demo-stage"><canvas class="demo-grip" data-stage role="img" aria-label="A ball on a tilting beam, with a chart of its position over the last ten seconds"></canvas></div>
+  <div class="demo-side">
+    <label>P, react to the error <output data-pout></output><input type="range" min="0" max="6" step="0.05" value="2.05" data-p></label>
+    <label>I, remove what is left <output data-iout></output><input type="range" min="0" max="2" step="0.05" value="0" data-i></label>
+    <label>D, slow it down <output data-dout></output><input type="range" min="0" max="2.5" step="0.05" value="0.85" data-d></label>
+    <label>Target <output data-goalout></output><input type="range" min="4" max="26" value="15" data-goal></label>
+    <p class="demo-status" data-status role="status"></p>
+  </div>
+  <div class="demo-bar">
+    <button class="btn" type="button" data-push>Push the ball</button>
+    <button class="chip" type="button" data-preset>Project settings</button>
+    <button class="chip" type="button" data-ponly>P only</button>
+    <p>Drag the ball anywhere on the beam and let go.</p>
+  </div>
+  <p class="demo-about">The controller settings are the ones in the project's Arduino code. The ball and beam are a physics simulation.</p>
+</div>

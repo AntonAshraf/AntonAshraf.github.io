@@ -1,0 +1,23 @@
+<div class="demo" data-demo="barcode" data-base="{{ '/assets/img/' | relative_url }}">
+  <div class="demo-stage"><canvas data-stage role="img" aria-label="A product photo with its barcode being detected, cut out, cleaned up and decoded"></canvas></div>
+  <div class="demo-side">
+    <h4>Steps</h4>
+    <div class="demo-steps">
+      <button class="chip" type="button" data-step-n aria-pressed="true">1. Detect</button>
+      <button class="chip" type="button" data-step-n aria-pressed="false">2. Cut out</button>
+      <button class="chip" type="button" data-step-n aria-pressed="false">3. Clean up</button>
+      <button class="chip" type="button" data-step-n aria-pressed="false">4. Decode</button>
+    </div>
+    <label data-levelbox hidden>Threshold <output data-levelout>90</output><input type="range" min="10" max="230" value="90" data-level></label>
+    <label data-scanbox hidden>Scan line <output data-scanout>50%</output><input type="range" min="2" max="98" value="50" data-scan></label>
+    <p class="big-code" data-code aria-live="polite"></p>
+    <p class="demo-status" data-status role="status"></p>
+  </div>
+  <div class="demo-bar">
+    <button class="chip" type="button" data-photo="product" aria-pressed="true">Snack pack</button>
+    <button class="chip" type="button" data-photo="box" aria-pressed="false">Tilted case</button>
+    <button class="chip" type="button" data-photo="ko7l" aria-pressed="false">Spray bottle</button>
+    <button class="btn" type="button" data-camera>Use your camera</button>
+  </div>
+  <p class="demo-about">The threshold and decoding run live in your browser on the project's own test photos. The box and outline were prepared in advance. Camera images stay on your device.</p>
+</div>

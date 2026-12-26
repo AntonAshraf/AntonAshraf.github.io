@@ -1,0 +1,288 @@
+# Certificates, newest first within each category.
+#
+# To add one: put the image in assets/img/certs, then copy this block:
+#
+# - title: Certificate name
+#   issuer: Who issued it
+#   date: 2026-01              # year-month
+#   category: Cloud and DevOps # a new value makes a new filter button
+#   image: file-name.webp
+#   link: https://...          # optional, where it can be verified
+#   note: Final score 92%      # optional
+#   featured: true             # optional, show it on the home page
+
+
+# ---- Cloud and DevOps ----
+
+- title: AWS Certified Cloud Practitioner
+  issuer: Amazon Web Services
+  date: 2024-11
+  category: Cloud and DevOps
+  image: aws-cloud-practitioner.webp
+  link: https://drive.google.com/file/d/1bnvaQhzVexTcIrYZHlsfgLgJ9tqANndw/view
+  note: Valid until November 2027
+  featured: true
+
+- title: HCIA Cloud Computing V5.5 course
+  issuer: Huawei
+  date: 2024-08
+  category: Cloud and DevOps
+  image: huawei-hcia-cloud.webp
+  link: https://drive.google.com/file/d/19O5RZzq2TtXV-zxA_lwjDYMlb8XX0XoK/view
+
+- title: Cloud Computing
+  issuer: NTI and Huawei
+  date: 2024-08
+  category: Cloud and DevOps
+  image: nti-cloud-computing.webp
+  link: https://drive.google.com/file/d/19vCk6hQaAWF0BrMmm6ZW7Lwi1hgxYkFb/view
+  note: "70 hours, final score 92%"
+  featured: true
+
+- title: Getting Started with Git and GitHub
+  issuer: IBM
+  date: 2023-01
+  category: Cloud and DevOps
+  image: ibm-git-github.webp
+  link: https://drive.google.com/file/d/1Z6xBQ_at8XpLaGNWJNdRi9IoCKsmN0rj/view
+
+- title: Linux Commands and Shell Scripting
+  issuer: IBM
+  date: 2022-11
+  category: Cloud and DevOps
+  image: ibm-linux-shell.webp
+  link: https://www.coursera.org/verify/DV8HM3EE6ZXC
+
+- title: "DevOps, Cloud, and Agile Foundations"
+  issuer: IBM
+  date: 2022-08
+  category: Cloud and DevOps
+  image: ibm-devops-foundations.webp
+  link: https://drive.google.com/file/d/1iObYJGBVPfsVcd9MoptHUl2b2p-jU_lx/view
+  note: Three-course specialization
+  featured: true
+
+# ---- AI and data ----
+
+- title: Mixed Reality
+  issuer: NAID
+  date: 2024-09
+  category: AI and data
+  image: naid-mixed-reality.webp
+  link: https://drive.google.com/file/d/1vVPZT8O3GM1lWXKeZYiQkBtHT4eu03U7/view
+  note: "64 hours"
+
+- title: "Python for Data Science, AI & Development"
+  issuer: IBM
+  date: 2023-01
+  category: AI and data
+  image: ibm-python-data-science.webp
+  link: https://drive.google.com/file/d/1ByGK7oYcCutMRVjEuaQQM6ibJBhUgorC/view
+
+- title: Fundamentals of Deep Learning
+  issuer: NVIDIA
+  date: 2022-11
+  category: AI and data
+  image: nvidia-deep-learning.webp
+  link: https://drive.google.com/file/d/16omWrgq62n5pn8zIWzAUH7QHFB8TJA6f/view
+  note: Certificate of competency
+  featured: true
+
+# ---- Security and networks ----
+
+- title: Cyber Security
+  issuer: ITI
+  date: 2022-10
+  category: Security and networks
+  image: iti-cyber-security.webp
+  link: https://drive.google.com/file/d/1q5Q1KE7HdV6Vm7OaqoIiiJALbbuHuLkq/view
+  note: "120 hours"
+
+- title: Information Security Awareness
+  issuer: Fortinet
+  date: 2022-09
+  category: Security and networks
+  image: fortinet-security-awareness.webp
+  link: https://drive.google.com/file/d/1UXW1fxe8Oqqyp9wr9ZEuWA5_sv5cP03J/view
+
+- title: Introduction to Network Security
+  issuer: Mahara-Tech
+  date: 2022-09
+  category: Security and networks
+  image: maharatech-network-security.webp
+  link: https://drive.google.com/file/d/1q5zLXdg3RHdrE8WUb-Dg16pLCISlWX99/view
+
+- title: Computer Network Fundamentals
+  issuer: Mahara-Tech
+  date: 2022-09
+  category: Security and networks
+  image: maharatech-networks.webp
+  link: https://drive.google.com/file/d/1_TplUbXmQ-wHAhvWPOhfgrl8-KgBLM6K/view
+
+# ---- Software ----
+
+- title: Internship program
+  issuer: Qayedny
+  date: 2023-12
+  category: Software
+  image: qayedny-internship.webp
+  link: https://drive.google.com/file/d/1o3sBOPrN9_g-o87N8RKawBmE-vP0g4aP/view
+
+- title: Open Source Development
+  issuer: ITI
+  date: 2022-09
+  category: Software
+  image: iti-open-source.webp
+  link: https://drive.google.com/file/d/158_hTbsmf9V1he01RoXWZZ8meJzvmBkD/view
+  note: "120 hours"
+
+- title: Web Development Challenger Track
+  issuer: Udacity
+  date: 2022-06
+  category: Software
+  image: udacity-web.webp
+  link: https://drive.google.com/file/d/15yrGY3EHyxoWm_cnfCj5KQq6IiVY3u_f/view
+
+- title: Software Testing Concepts and Techniques
+  issuer: Mahara-Tech
+  date: 2021-09
+  category: Software
+  image: maharatech-software-testing.webp
+  link: https://drive.google.com/file/d/1W8oM-g1TLBSNjWe4hus9oJG4xJMsBoWE/view
+
+- title: Full Stack Development Track
+  issuer: "Udacity, One Million Arab Coders"
+  date: 2019-05
+  category: Software
+  image: udacity-full-stack.webp
+  link: https://drive.google.com/file/d/1caXjnGPnGipftsrwxNehpS4SJxcCyh2Y/view
+
+# ---- Competitions ----
+
+- title: MATE ROV Egypt 2025
+  issuer: MATE
+  date: 2025-04
+  category: Competitions
+  image: mate-rov-2025.webp
+  link: https://drive.google.com/file/d/1IWMI-doAxRz0OauVx-j-7clC492dN47k/view
+  note: "Explorer class, team RobEn"
+
+- title: UAV Competition 2024
+  issuer: Military Technical College
+  date: 2024-08
+  category: Competitions
+  image: uav-2024.webp
+  link: https://drive.google.com/file/d/1i5xwxwVOlXlFzv3QN07KrHSGD_sT2QKz/view
+  note: Team RobEn UAV
+
+- title: MATE ROV Egypt 2024
+  issuer: MATE
+  date: 2024-05
+  category: Competitions
+  image: mate-rov-2024.webp
+  link: https://drive.google.com/file/d/1aXbDCG6tOhVPgNJe4_RTxnYn9GS3ii5E/view
+
+- title: Venture Capital Case Competition
+  issuer: Shorooq Partners and AUC
+  date: 2024-03
+  category: Competitions
+  image: shorooq-vc-case.webp
+  link: https://drive.google.com/file/d/10z54DpjQNDLT7bEUfzgLbN1R1Lbs3XQr/view
+
+- title: IEEEXtreme 17.0
+  issuer: IEEE
+  date: 2023-10
+  category: Competitions
+  image: ieeextreme-2023.webp
+  link: https://drive.google.com/file/d/1RSU-zlRQ1MU4PdmGGpcKzPjPxpoqdH-c/view
+
+- title: IEEEXtreme 17.0 on-site
+  issuer: IEEE Egypt Section
+  date: 2023-10
+  category: Competitions
+  image: ieeextreme-2023-onsite.webp
+  link: https://drive.google.com/file/d/1BmuXe2SQzHtgiJG4D7i21CEAfGhiugF-/view
+
+- title: MATE ROV Egypt 2023
+  issuer: MATE
+  date: 2023-05
+  category: Competitions
+  image: mate-rov-2023.webp
+
+- title: IEEEXtreme 16.0
+  issuer: IEEE
+  date: 2022-10
+  category: Competitions
+  image: ieeextreme-2022.webp
+  link: https://drive.google.com/file/d/1W0m0MRXabNPRLMePUgiwsPi54HbLjEx-/view
+
+- title: UMSIC 2022
+  issuer: Military Technical College
+  date: 2022-09
+  category: Competitions
+  image: uav-2022.webp
+  link: https://drive.google.com/file/d/1oJYKctaMFvu7__UErXU8JJj9SwH65eXY/view
+  note: Team Anubis UAV
+
+- title: MATE ROV Egypt 2022
+  issuer: MATE
+  date: 2022-05
+  category: Competitions
+  image: mate-rov-2022.webp
+  link: https://drive.google.com/file/d/1YK-EGcLaSWlB9_WvZvOv3plK7dbpoaMT/view
+
+- title: "13th place, ICPC AAST contest"
+  issuer: ICPC
+  date: 2021-08
+  category: Competitions
+  image: icpc-aast-2021.webp
+  link: https://drive.google.com/file/d/1qn6pXcVqCCl2pehizxHR9ecF5Qy9IsfO/view
+
+# ---- Teaching and community ----
+
+- title: Best Member
+  issuer: IEEE AAST Computer Society
+  date: 2024-09
+  category: Teaching and community
+  image: ieee-best-member.webp
+  link: https://drive.google.com/file/d/1xwzhgmHnXyKe9GSKS4i5MFaDFd3g5gyE/view
+  note: "2023–2024 season"
+
+- title: ACPC Trainer
+  issuer: ACPC AASTMT Club
+  date: 2023-06
+  category: Teaching and community
+  image: acpc-trainer.webp
+  link: https://drive.google.com/file/d/11NZq7CXUdIZQ8sfwuAKziK2hV14mq9i_/view
+  note: "2022–2023 season"
+
+- title: Computer Society member
+  issuer: IEEE
+  date: 2023-06
+  category: Teaching and community
+  image: ieee-computer-society.webp
+  link: https://drive.google.com/file/d/1dnwRbak4ZgDVOohz4YPF2PjG62W5s7AA/view
+
+# ---- Other ----
+
+- title: Remote Sensing and GIS in Engineering
+  issuer: NARSS
+  date: 2023-05
+  category: Other
+  image: narss-remote-sensing.webp
+  link: https://drive.google.com/file/d/1MVX1AMRq28gU8WqnuKCA69kYd2ZhHxB0/view
+  note: CanSat workshop
+
+- title: "What is the Metaverse?"
+  issuer: Meta
+  date: 2023-02
+  category: Other
+  image: meta-metaverse.webp
+  link: https://drive.google.com/file/d/16_iQvJh7oJezsyYNsWgh1G0V5u3Na-mv/view
+
+- title: Solar PV On-grid Systems
+  issuer: New and Renewable Energy Authority
+  date: 2022-09
+  category: Other
+  image: nrea-solar-pv.webp
+  link: https://drive.google.com/file/d/1M_CfW5OYbGVpe8RFRwjZtrp0wbsbeYv9/view

@@ -1,0 +1,6 @@
+<div class="filters" data-filters data-noun="{{ include.noun }}">
+  <button type="button" aria-pressed="true" data-value="">All</button>
+  {%- if include.demos %}<button type="button" aria-pressed="false" data-value="demo">With a demo</button>{% endif %}
+  {%- for g in include.groups %}<button type="button" aria-pressed="false" data-value="{{ g }}">{{ g }}</button>{% endfor %}
+  <p role="status" aria-live="polite">{{ include.total }} {{ include.noun }}</p>
+</div>

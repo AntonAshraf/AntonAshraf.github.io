@@ -1,0 +1,7 @@
+{%- comment -%} image, alt, boxes ([x,y,w,h,label] in %), class, eager {%- endcomment -%}
+<span class="shot {{ include.class }}" data-see>
+  <img src="{{ '/assets/img/' | append: include.image | relative_url }}" alt="{{ include.alt | escape }}"{% unless include.eager %} loading="lazy"{% endunless %} decoding="async">
+  {%- for b in include.boxes %}
+  <span class="box{% unless b[4] %} box-quiet{% endunless %}" style="left:{{ b[0] }}%;top:{{ b[1] }}%;width:{{ b[2] }}%;height:{{ b[3] }}%" aria-hidden="true">{% if b[4] %}<b>{{ b[4] }}</b>{% endif %}</span>
+  {%- endfor %}
+</span>

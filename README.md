@@ -1,19 +1,57 @@
-# My Portfolio Website
+# antonashraf.com
 
-Hi! This is my simple portfolio site to show my work. It's inspired by Karim Kohel's clean style.
+Portfolio of Anton Ashraf. GitHub Pages builds it from this repository, so there is nothing to install: edit a file on github.com, commit to `main`, and the site updates in a minute or two.
 
-## What's Here
+## Add a project
 
-- Basic HTML/CSS
-- Easy to update
-- Hosted free on GitHub Pages
+Create one file in `_projects/`, for example `_projects/my-project.md`. The file name becomes the address: `/projects/my-project/`. A full template is in `templates/project.md`.
 
-## Use It
+```yaml
+---
+title: My project
+year: 2026
+type: Vision and AI
+summary: One or two sentences on what it does and what you built.
+repo: https://github.com/AntonAshraf/my-project
+tech:
+  Python: What Python does in this project
+  OpenCV: What OpenCV does in this project
+---
 
-1. Clone the repo
-2. Edit the files
-3. Push changes
+How it works, in Markdown.
+```
 
-View it live: [AntonAshraf.github.io](https://AntonAshraf.github.io)
+It then appears by itself in the project list, the filters, the skill counts and the sitemap.
 
-License: MIT (use it however you want)
+- `type` can be an existing group (Vision and AI, Robotics and hardware, Web and software, Mobile, Games, Systems) or a new one.
+- `featured: 7` also shows it on the home page, in that position. It then needs an `image`, placed in `assets/img/`.
+- `video`, `download` and `live` add more buttons.
+- `demo` and `model` connect a project to an interactive demo or a 3D model (see below).
+- `media` adds images or `.mp4` recordings, placed in `assets/media/`.
+
+## Change anything else
+
+| To change | Edit |
+| --- | --- |
+| Name, headline, About text, email, links, résumé PDF | `_data/profile.yml` |
+| Jobs and leadership | `_data/experience.yml` |
+| Competition results | `_data/awards.yml` |
+| Skills | `_data/skills.yml` |
+| Certificates | `_data/certificates.yml`, with the image in `assets/img/certs/` |
+| Words in the opening film | `_includes/film.html` |
+| Colors and layout | `assets/css/site.css` |
+
+Each data file starts with a short note on its fields. A skill links to its projects when its name matches a name under `tech`.
+
+## How it is made
+
+- **Pages:** Jekyll templates in `_layouts/` and `_includes/`.
+- **Opening film:** real-time 3D with three.js, in `assets/js/film/`. The aircraft, underwater robot and cart are built in code. It pauses off screen, lowers its resolution on slow devices, and becomes a still image for visitors who prefer reduced motion.
+- **Demos:** one small file each in `assets/js/demos/`, with matching markup in `_includes/demos/`. A project uses one through `demo: name`.
+- **3D models to take apart:** `model:` in a project file picks the aircraft (`uav`), robot (`rov`) or cart (`cart`) and lists its parts. See `_projects/rov-camera-streaming.md` for an example; the text of each part can be edited there.
+
+To preview on your computer: `gem install jekyll -v 3.10.0`, then `jekyll serve`.
+
+## Credits
+
+[three.js](https://threejs.org) (MIT), [Bootstrap Icons](https://icons.getbootstrap.com) (MIT) and the [Archivo](https://github.com/Omnibus-Type/Archivo) typeface (OFL).

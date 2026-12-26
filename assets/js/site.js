@@ -1,0 +1,182 @@
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Menu
+const menu = $('.menu');
+menu.onclick = () => menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true');
+$('#nav').addEventListener('click', e => { if (e.target.closest('a')) menu.setAttribute('aria-expanded', false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') menu.setAttribute('aria-expanded', false); });
+
+// Reveal: only things that start below the fold wait, so nothing is hidden on load
+$$('.card-text, .feature-text, .flight > li, .about-text, .cert, .media figure').forEach(el => {
+  if (!calm && el.getBoundingClientRect().top > innerHeight) el.dataset.wait = '';
+});
+// Section headings rise word by word
+if (!calm) $$('main h2').forEach(h => {
+  if (h.closest('.film, .cv, .viewer, .rows') || h.getBoundingClientRect().top < innerHeight) return;
+  h.innerHTML = h.textContent.trim().split(/\s+/).map((w, i) => `<span class="rise"><span style="--i:${i}">${w}</span></span>`).join(' ');
+  h.classList.add('lift');
+});
+const seen = new IntersectionObserver(list => list.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('seen'); seen.unobserve(e.target); }
+}), { rootMargin: '0px 0px -12% 0px' });
+$$('[data-see], [data-wait], .lift').forEach(el => seen.observe(el));
+
+// Opening film. Loads after the page is readable; without WebGL the painted sky stays
+const film = $('[data-film]');
+if (film) {
+  const top = $('.top'), clear = () => top.classList.toggle('clear', film.getBoundingClientRect().bottom > innerHeight * 1.02);
+  addEventListener('scroll', clear, { passive: true }); clear();
+  if (document.createElement('canvas').getContext('webgl2')) {
+    const load = () => import('./film/film.js').then(m => m.start(film)).catch(() => film.classList.add('still'));
+    document.readyState === 'complete' ? load() : addEventListener('load', load);
+  } else film.classList.add('still');
+}
+
+// About: the detector tries a few labels, then settles on the name
+const label = $('[data-labels]');
+if (label && !calm) {
+  const words = label.dataset.labels.split('|');
+  let i = 0;
+  label.textContent = words[0];
+  const t = setInterval(() => {
+    label.textContent = words[++i];
+    label.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)' });
+    if (i === words.length - 1) clearInterval(t);
+  }, 1900);
+}
+
+// Demos load when they come near the screen
+const near = new IntersectionObserver(list => list.forEach(async e => {
+  if (!e.isIntersecting) return;
+  near.unobserve(e.target);
+  const { mount } = await import(`./demos/${e.target.dataset.demo}.js`);
+  mount(e.target);
+}), { rootMargin: '400px' });
+$$('[data-demo]').forEach(el => near.observe(el));
+
+// Experience: a flight path that follows the scroll
+const flight = $('[data-flight]');
+if (flight) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'route');
+  svg.setAttribute('aria-hidden', 'true');
+  flight.append(svg);
+  let path, done, plane, len, stops = [], ys = [];
+  const build = () => {
+    const w = svg.clientWidth, x0 = w * .3, x1 = w * .52;
+    ys = $$(':scope > li', flight).map(li => li.offsetTop + 14);
+    const pts = ys.map((y, i) => [i % 2 ? x1 : x0, y]);
+    const d = pts.map(([x, y], i) => {
+      if (!i) return `M${x} ${y}`;
+      const [px, py] = pts[i - 1], h = (y - py) * .5;
+      return `C${px} ${py + h} ${x} ${y - h} ${x} ${y}`;
+    }).join('');
+    svg.innerHTML = `<path class="way" d="${d}"/><path class="done" d="${d}"/>${pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6"/>`).join('')}
+      <g class="plane"><path d="M0-17c2.200 0 3 3 3 6v5l15 5v4.500L3 3v8l5 3.500V17l-8-1.800L-8 17v-2.500L-3 11V3l-15 .500V-1L-3-6v-5c0-3 .800-6 3-6z"/></g>`;
+    [path, done] = $$('path', svg); plane = $('.plane', svg);
+    len = path.getTotalLength();
+    done.style.strokeDasharray = len;
+    stops = $$('circle', svg);
+    move();
+  };
+  const move = () => {
+    const r = flight.getBoundingClientRect(), last = ys[ys.length - 1];
+    const y = calm ? last : Math.max(0, Math.min(last, innerHeight * .58 - r.top));
+    // find the point on the path at this height
+    let a = 0, b = len;
+    for (let k = 0; k < 14; k++) { const m = (a + b) / 2; path.getPointAtLength(m).y < y ? a = m : b = m; }
+    const p = path.getPointAtLength(a), q = path.getPointAtLength(Math.min(len, a + 2));
+    const ang = a >= len - 2 ? 180 : Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI + 90;
+    done.style.strokeDashoffset = len - a;
+    plane.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${ang})`);
+    stops.forEach((c, i) => c.classList.toggle('on', ys[i] <= y + 1));
+  };
+  new ResizeObserver(build).observe(flight);
+  let queued = false;
+  addEventListener('scroll', () => {
+    if (queued || calm) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; move(); });
+  }, { passive: true });
+}
+
+// Filters on the projects and certificates pages
+const filters = $('[data-filters]');
+if (filters) {
+  const items = $$('[data-list] > *'), out = $('p', filters), noun = filters.dataset.noun;
+  const buttons = $$('button', filters);
+  const show = (test, text) => {
+    const run = () => {
+      let n = 0;
+      items.forEach(el => { const ok = test(el); el.hidden = !ok; el.style.display = ok ? '' : 'none'; if (ok) { n++; el.classList.add('seen'); } });
+      out.textContent = `${n} ${n === 1 ? noun.replace(/s$/, '') : noun}${text || ''}`;
+    };
+    document.startViewTransition && !calm ? document.startViewTransition(run) : run();
+  };
+  const pick = v => {
+    buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.value === v));
+    show(el => !v || (v === 'demo' ? 'demoReady' in el.dataset : el.dataset.group === v));
+  };
+  buttons.forEach(b => b.onclick = () => { history.replaceState(null, '', location.pathname); pick(b.dataset.value); });
+  const skill = new URLSearchParams(location.search).get('skill');
+  if (skill) {
+    buttons.forEach(b => b.setAttribute('aria-pressed', false));
+    show(el => (el.dataset.stack || '').split('|').includes(skill), ` using ${skill}`);
+  }
+}
+
+// Certificate viewer
+const viewer = $('#viewer');
+if (viewer) {
+  const [title, meta, img, verify] = [$('h2', viewer), $('p', viewer), $('img', viewer), $('a', viewer)];
+  let all = [], at = 0;
+  const open = i => {
+    at = (i + all.length) % all.length;
+    const c = all[at];
+    title.textContent = $('.cert-title', c).textContent;
+    meta.textContent = $('.cert-meta', c).innerText.replace(/\n+/g, '. ');
+    img.src = c.dataset.img;
+    img.alt = `Certificate: ${title.textContent}`;
+    verify.hidden = !c.dataset.link;
+    verify.style.display = c.dataset.link ? '' : 'none';
+    verify.href = c.dataset.link || '#';
+  };
+  document.addEventListener('click', e => {
+    const c = e.target.closest('[data-cert]');
+    if (!c || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    all = $$('[data-cert]').filter(x => !x.hidden);
+    open(all.indexOf(c));
+    viewer.showModal();
+  });
+  viewer.addEventListener('click', e => {
+    if (e.target === viewer || e.target.closest('[data-close]')) viewer.close();
+    const s = e.target.closest('[data-step]');
+    if (s) open(at + +s.dataset.step);
+  });
+  viewer.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') open(at + 1);
+    if (e.key === 'ArrowLeft') open(at - 1);
+  });
+}
+
+// Contact form
+const form = $('[data-contact]');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const note = $('.form-note', form), send = $('button', form);
+  send.disabled = true;
+  note.textContent = 'Sending…';
+  try {
+    const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+    if (!r.ok) throw r;
+    form.reset();
+    note.textContent = 'Your message was sent. Thank you.';
+  } catch {
+    note.textContent = 'Your message was not sent. Please try again, or use the email address on this page.';
+  }
+  send.disabled = false;
+});

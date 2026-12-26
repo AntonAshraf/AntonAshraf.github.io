@@ -1,0 +1,50 @@
+# Newest or most relevant first.
+#
+# To add one, copy this block to the top of the list:
+#
+# - role: DevOps Engineer
+#   org: Company name
+#   kind: Full-time            # Full-time, Internship, Student club, ...
+#   section: work              # work or leadership (used on the résumé page)
+#   dates: Jan 2026 – present
+#   points:
+#     - What you did and what changed because of it.
+
+- role: DevOps Intern
+  org: Qayedny
+  kind: Internship
+  section: work
+  dates: Nov 2023 – Dec 2023
+  points:
+    - Helped build and run AWS infrastructure on DynamoDB, S3 and Cognito for a secure, scalable backend.
+    - Worked with the development team on GraphQL integration and infrastructure changes that cut API response times by 40%.
+    - Supported deployments and daily operations in an Agile team.
+
+- role: Head of Software and AI
+  org: RobEn Club, AASTMT
+  kind: Student robotics club
+  section: leadership
+  dates: 2021 – present
+  points:
+    - Designed the full software architecture for the RobEn UAV at the Military Technical College's 2024 competition, and led the team that built it.
+    - Deliver the image recognition behind the club's UAV, ROV and AI competition missions, in Python and OpenCV.
+    - Interviewed 83 candidates for the team and mentored 45 students in computer science fundamentals.
+
+- role: Head of Embedded and Electronics
+  org: IEEE AAST Student Branch
+  kind: Student branch
+  section: leadership
+  dates: 2022 – 2023
+  points:
+    - Led 24 engineers across embedded systems, electronics and software.
+    - Prepared teams for IEEE competitions including Micromouse and Firefighting Boat.
+    - Taught three Python workshops for high school students in the TryEngineering program.
+
+- role: Coach and contestant
+  org: Egyptian Collegiate Programming Contest
+  kind: Competitive programming
+  section: leadership
+  dates: 2020 – 2023
+  points:
+    - Competed from first year and solved more than 300 Codeforces problems in C++.
+    - Taught C++ problem solving to more than 50 students, and mentored more than 15 through contest preparation.

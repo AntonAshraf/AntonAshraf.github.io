@@ -1,0 +1,51 @@
+---
+layout: default
+---
+{%- assign featured = site.projects | where_exp: "p", "p.demo" | sort: "year" | reverse -%}
+{%- assign next = featured[0] -%}
+{%- for f in featured -%}{%- if f.url == page.url -%}{%- assign i = forloop.index | modulo: featured.size -%}{%- assign next = featured[i] -%}{%- endif -%}{%- endfor -%}
+<section class="field title-band"><div class="wrap project-head">
+  <div>
+    <p class="crumb"><a href="{{ '/projects/' | relative_url }}">Projects</a></p>
+    <h1>{{ page.title }}</h1>
+    <p class="lead">{{ page.summary }}</p>
+    <p class="links">{% include project-links.html project=page %}</p>
+  </div>
+  <dl class="spec">
+    <div><dt>Year</dt><dd>{{ page.year }}</dd></div>
+    <div><dt>Area</dt><dd>{{ page.type }}</dd></div>
+    {%- for f in page.facts %}<div><dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd></div>{% endfor %}
+  </dl>
+</div></section>
+{%- if page.demo %}
+<section class="wrap demo-wrap" aria-label="Interactive demo" style="view-transition-name:{{ page.demo }}-demo">{% include demos/{{ page.demo }}.html %}</section>
+{%- endif %}
+<section class="wrap project-body">
+  <div class="prose">
+    <h2>How it works</h2>
+    {{ content }}
+  </div>
+  <div class="tech">
+    <h2>Technologies</h2>
+    <dl>{% for t in page.tech %}<div><dt>{{ t[0] }}</dt><dd>{{ t[1] }}</dd></div>{% endfor %}</dl>
+  </div>
+</section>
+{%- if page.model %}{% include model.html model=page.model title=page.title %}{% endif %}
+{%- if page.media or page.demo == nil and page.image or page.boxes and page.demo == "uav" %}
+<section class="wrap media">
+  {%- if page.boxes and page.demo == "uav" %}
+  <figure>{% include photo.html image=page.image alt=page.alt boxes=page.boxes class="shot-wide" %}{% if page.caption %}<figcaption>{{ page.caption }}</figcaption>{% endif %}</figure>
+  {%- endif %}
+  {%- for m in page.media %}
+  <figure>
+    {%- if m.src contains ".mp4" %}
+    <video controls muted loop playsinline preload="none" poster="{{ '/assets/media/' | append: m.poster | relative_url }}"><source src="{{ '/assets/media/' | append: m.src | relative_url }}" type="video/mp4"></video>
+    {%- else %}
+    <img src="{{ '/assets/media/' | append: m.src | relative_url }}" alt="{{ m.alt | escape }}" loading="lazy" decoding="async">
+    {%- endif %}
+    <figcaption>{{ m.caption }}</figcaption>
+  </figure>
+  {%- endfor %}
+</section>
+{%- endif %}
+<section class="wrap next"><a href="{{ next.url | relative_url }}"><span>Next demo</span>{{ next.title }}</a></section>
