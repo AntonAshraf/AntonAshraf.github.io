@@ -20,11 +20,10 @@ email: anton0ashraf@gmail.com
 github: https://github.com/AntonAshraf
 linkedin: https://www.linkedin.com/in/anton-ashraf/
 
-# Résumé PDF on Google Drive. Upload a new version of the same file in Drive
-# ("Manage versions") and these links keep working.
-resume_view: https://drive.google.com/file/d/1Beo5yMRGnmiYKYEzpsQmHfARXpMTOx8v/view
-resume_embed: https://drive.google.com/file/d/1Beo5yMRGnmiYKYEzpsQmHfARXpMTOx8v/preview
-resume_download: https://drive.google.com/uc?export=download&id=1Beo5yMRGnmiYKYEzpsQmHfARXpMTOx8v
+# Résumé PDF. To update it, replace both files and keep their names: the PDF, and a
+# picture of its page, which phones show because most can't open a PDF inside a page.
+resume_pdf: /assets/resume/Anton_Ashraf_Resume.pdf
+resume_image: /assets/img/resume.webp
 
 # Contact form endpoint (Formspree).
 form: https://formspree.io/f/manjoaoj

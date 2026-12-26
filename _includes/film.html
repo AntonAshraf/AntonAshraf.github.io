@@ -15,7 +15,7 @@
       <p class="lead">{{ me.headline }}</p>
       <div>
         <p class="actions">
-          <a class="btn" href="{{ me.resume_download }}">{% include icon.html name="download" %} Download résumé</a>
+          <a class="btn" href="{{ me.resume_pdf | relative_url }}" download>{% include icon.html name="download" %} Download résumé</a>
           <a class="btn btn-line" href="#projects">Try the projects</a>
         </p>
         <p class="hero-status">{{ me.role }} in {{ me.location }}. {{ me.status }}.</p>
