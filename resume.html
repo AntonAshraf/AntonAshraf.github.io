@@ -16,15 +16,19 @@ permalink: /resume.html
         <a href="{{ site.url }}">{{ site.url | remove: 'https://' }}</a></p>
     </div>
     <p class="actions no-print">
-      <a class="btn" href="{{ me.resume_download }}">{% include icon.html name="download" %} Download PDF</a>
-      <a class="btn btn-line" href="{{ me.resume_view }}" target="_blank" rel="noopener">View PDF</a>
+      <a class="btn" href="{{ me.resume_pdf | relative_url }}" download>{% include icon.html name="download" %} Download PDF</a>
+      <a class="btn btn-line" href="{{ me.resume_pdf | relative_url }}" target="_blank" rel="noopener">View PDF</a>
     </p>
   </header>
 
   <div class="filters cv-switch no-print" data-switch>
     <button type="button" aria-pressed="true" aria-controls="cv-pdf">PDF</button><button type="button" aria-pressed="false" aria-controls="cv-text">Text version</button>
   </div>
-  <div class="cv-pdf no-print" id="cv-pdf"><iframe src="{{ me.resume_embed }}" title="Résumé of {{ me.name }} (PDF)" loading="lazy" allowfullscreen></iframe></div>
+  <div class="cv-pdf no-print" id="cv-pdf">
+    <object data="{{ me.resume_pdf | relative_url }}#toolbar=0&amp;navpanes=0&amp;pagemode=none&amp;view=FitH" type="application/pdf" aria-label="Résumé of {{ me.name }} (PDF)">
+      <a href="{{ me.resume_pdf | relative_url }}"><img src="{{ me.resume_image | relative_url }}" width="1224" height="1872" alt="Résumé of {{ me.name }}. Opens the PDF."></a>
+    </object>
+  </div>
 
   <div class="cv-text" id="cv-text">
   <section><h2>Profile</h2><p>{{ me.headline }} {{ me.status }}.</p></section>
