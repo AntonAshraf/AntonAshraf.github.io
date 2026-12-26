@@ -1,0 +1,7 @@
+{%- assign me = site.data.profile -%}
+<p class="contact-mail"><a href="mailto:{{ me.email }}">{{ me.email }}</a></p>
+<p class="links">
+  <a href="{{ me.linkedin }}" target="_blank" rel="noopener">{% include icon.html name="linkedin" %} LinkedIn</a>
+  <a href="{{ me.github }}" target="_blank" rel="noopener">{% include icon.html name="github" %} GitHub</a>
+  <a href="{{ me.resume_download }}">{% include icon.html name="download" %} Résumé</a>
+</p>

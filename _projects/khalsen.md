@@ -3,6 +3,8 @@ title: Khalsen
 year: 2026
 type: Mobile
 summary: An app for splitting bills with friends, live on Google Play and the App Store in Arabic and English. It reads receipts, works out who owes whom, and settles up by InstaPay or cash.
+logo: khalsen.webp
+app: https://khalsen.com/app
 live: https://khalsen.com
 facts:
   Role: App developer and operator

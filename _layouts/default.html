@@ -39,7 +39,7 @@
       {%- for l in links -%}{%- assign p = l | split: ":" -%}
       <a href="{{ p[1] | relative_url }}"{% if page.url == p[1] %} aria-current="page"{% endif %}>{{ p[0] }}</a>
       {%- endfor -%}
-      <a class="btn btn-sm" href="{{ '/#contact' | relative_url }}">Contact</a>
+      <a class="btn btn-sm" href="#contact" data-contact-open>Contact</a>
     </nav>
   </div>
 </header>

@@ -84,7 +84,10 @@ body_class: home
       <p class="when">{{ x.dates }}<span>{{ x.kind }}</span></p>
       <div>
         <h3>{{ x.role }}</h3>
-        <p class="org">{% if x.url %}<a href="{{ x.url | relative_url }}">{{ x.org }}</a>{% else %}{{ x.org }}{% endif %}</p>
+        <div class="org{% if x.logo %} org-app{% endif %}">
+          {%- if x.logo %}<a class="app-icon" href="{{ x.app }}" target="_blank" rel="noopener"><img src="{{ '/assets/img/' | append: x.logo | relative_url }}" alt="Get the {{ x.org }} app" width="180" height="180" loading="lazy"></a>{% endif %}
+          <p>{% if x.url %}<a href="{{ x.url | relative_url }}">{{ x.org }}</a>{% else %}{{ x.org }}{% endif %}{% if x.app %}<br><a class="app-get" href="{{ x.app }}" target="_blank" rel="noopener">Get the app</a>{% endif %}</p>
+        </div>
         <ul>{% for b in x.points %}<li>{{ b }}</li>{% endfor %}</ul>
       </div>
     </li>

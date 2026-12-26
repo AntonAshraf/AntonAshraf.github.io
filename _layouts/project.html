@@ -7,7 +7,11 @@ layout: default
 <section class="field title-band"><div class="wrap project-head">
   <div>
     <p class="crumb"><a href="{{ '/projects/' | relative_url }}">Projects</a></p>
+    {%- if page.logo %}
+    <div class="app-title"><a class="app-icon" href="{{ page.app }}" target="_blank" rel="noopener"><img src="{{ '/assets/img/' | append: page.logo | relative_url }}" alt="Get the {{ page.title }} app" width="180" height="180"></a><h1>{{ page.title }}</h1></div>
+    {%- else %}
     <h1>{{ page.title }}</h1>
+    {%- endif %}
     <p class="lead">{{ page.summary }}</p>
     <p class="links">{% include project-links.html project=page %}</p>
   </div>

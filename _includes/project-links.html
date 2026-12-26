@@ -2,5 +2,6 @@
 {%- if include.demo and p.demo %}<a href="{{ p.url | relative_url }}">{% include icon.html name="play" %} Demo<span class="sr"> of {{ p.title }}</span></a>{% endif -%}
 {%- if p.repo %}<a href="{{ p.repo }}" target="_blank" rel="noopener">{% include icon.html name="github" %} Code<span class="sr"> for {{ p.title }}</span></a>{% endif -%}
 {%- if p.video %}<a href="{{ p.video }}" target="_blank" rel="noopener">{% include icon.html name="video" %} Video<span class="sr"> about {{ p.title }}</span></a>{% endif -%}
+{%- if p.app %}<a href="{{ p.app }}" target="_blank" rel="noopener">{% include icon.html name="download" %} Get the app<span class="sr">, {{ p.title }}</span></a>{% endif -%}
 {%- if p.download %}<a href="{{ p.download }}">{% include icon.html name="download" %} Download<span class="sr"> {{ p.title }}</span></a>{% endif -%}
 {%- if p.live %}<a href="{{ p.live }}" target="_blank" rel="noopener">{% include icon.html name="out" %} Live site<span class="sr"> of {{ p.title }}</span></a>{% endif -%}

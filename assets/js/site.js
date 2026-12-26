@@ -172,8 +172,16 @@ if (viewer) {
   });
 }
 
-// Contact form
-const form = $('[data-contact]');
+// Contact dialog: opens over the current page and keeps what was typed
+const contact = $('#contact-dialog'), form = $('[data-contact]');
+$$('[data-contact-open]').forEach(b => b.addEventListener('click', e => {
+  e.preventDefault();
+  contact.showModal();
+  if (matchMedia('(hover: hover)').matches) $('#f-name').focus();
+}));
+let pressed = null;
+contact.addEventListener('pointerdown', e => { pressed = e.target; });
+contact.addEventListener('click', e => { if ((e.target === contact && pressed === contact) || e.target.closest('[data-contact-close]')) contact.close(); });
 form.addEventListener('submit', async e => {
   e.preventDefault();
   const note = $('.form-note', form), send = $('button', form);
@@ -185,7 +193,7 @@ form.addEventListener('submit', async e => {
     form.reset();
     note.textContent = 'Your message was sent. Thank you.';
   } catch {
-    note.textContent = 'Your message was not sent. Please try again, or use the email address on this page.';
+    note.textContent = 'Your message was not sent. Please try again, or email me directly.';
   }
   send.disabled = false;
 });

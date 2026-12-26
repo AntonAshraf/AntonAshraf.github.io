@@ -160,6 +160,10 @@ h2 a:hover,h3 a:hover{text-decoration-color:var(--hot)}
 .flight>li:last-child{padding-bottom:0}
 .when{font-weight:650}.when span{display:block;font-weight:400;color:var(--mute)}
 .org{color:var(--mute);margin-top:4px}
+.org-app{display:flex;align-items:center;gap:14px;margin-top:10px;line-height:1.5}
+.app-icon{flex:none;display:block;width:60px;border-radius:22.5%;overflow:hidden;transition:transform .4s var(--ease)}.app-icon img{display:block;width:100%;height:auto}.app-icon:hover{transform:scale(1.07) rotate(-3deg)}
+.app-get{display:inline-block;color:var(--ink);font-weight:600}
+.app-title{display:flex;align-items:center;gap:clamp(14px,2vw,26px)}.app-title .app-icon{width:clamp(64px,7vw,96px)}
 .flight h3{font-size:clamp(1.35rem,1.2rem + .7vw,1.8rem)}
 .flight ul{margin-top:12px;display:grid;gap:8px;max-width:64ch}
 .flight ul li{position:relative;padding-left:22px}
@@ -239,8 +243,16 @@ h2 a:hover,h3 a:hover{text-decoration-color:var(--hot)}
 /* contact */
 .contact{padding-top:clamp(64px,8vw,112px)}
 .contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(32px,7vw,120px)}
-.contact .lead{margin-block:18px 26px}
+.contact .lead{margin-block:18px 26px}.contact-grid{align-items:end}
 .contact-mail{font-size:clamp(1.15rem,.9rem + 1.2vw,1.8rem);font-weight:650;font-stretch:108%;overflow-wrap:anywhere;margin-bottom:18px}
+.contact-dialog{border:0;padding:0;width:min(940px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+.contact-dialog::backdrop{background:rgb(3 18 23/.74);backdrop-filter:blur(6px)}
+.contact-dialog[open]{animation:pop .45s var(--ease)}.contact-dialog[open]::backdrop{animation:fade .35s}
+.contact-box{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px clamp(28px,5vw,64px);padding:clamp(24px,4vw,48px)}
+.contact-box .lead{margin-block:14px 24px}.contact-box .contact-mail{font-size:1.2rem}
+.contact-close{position:absolute;right:16px;top:16px}.contact-box .form{padding-top:26px}
+html:not(.js) .contact-dialog{display:block;position:static;width:auto;max-height:none}html:not(.js) .contact-close,html:not(.js) .contact [data-contact-open]{display:none}
+@keyframes fade{from{opacity:0}}
 .form{display:grid;gap:8px;position:relative}
 .form label{font-weight:600}.form label:not(:first-child){margin-top:12px}
 .form input:not(.sr),.form textarea{width:100%;min-height:50px;padding:12px 14px;background:rgb(255 255 255/.07);border:2px solid #5f8f9a;border-radius:0}
@@ -358,6 +370,7 @@ h2 a:hover,h3 a:hover{text-decoration-color:var(--hot)}
   .model .demo-stage{min-height:0;aspect-ratio:1}
   .feeds:not(.feeds-one){grid-template-columns:repeat(3,minmax(0,1fr))}
   .feeds-one{max-width:420px}
+  .contact-box{grid-template-columns:minmax(0,1fr);padding-top:64px}.contact-box .form{padding-top:0}
   .results-grid,.contact-grid,.project-head,.project-body{grid-template-columns:minmax(0,1fr)}
   .results-photos{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -393,7 +406,7 @@ h2 a:hover,h3 a:hover{text-decoration-color:var(--hot)}
 @media print{
   :root{color-scheme:light}
   @page{margin:12mm 14mm}
-  .top,.contact,.skip,.no-print{display:none!important}
+  .top,.contact,.contact-dialog,.skip,.no-print{display:none!important}
   body{font-size:9.5pt;line-height:1.36}
   .cv{padding:0;gap:11pt;max-width:none}.cv-text,.cv-text[hidden]{display:grid;gap:11pt}.cv .cv-skills>div,.cv .cv-skills{row-gap:2pt}.cv .stack{display:none}.cv h1{font-size:24pt}.cv h2{font-size:12.5pt;margin-bottom:7pt;padding-bottom:3pt}.cv h3{font-size:10.5pt}
   .cv section>*+*{margin-top:6pt}.cv-item{break-inside:avoid}

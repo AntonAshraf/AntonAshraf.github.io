@@ -13,7 +13,7 @@ description: Anton Ashraf is a computer engineer in Cairo working across AI and 
 # The "About" text. One list item is one paragraph.
 about:
   - I like problems where software meets something physical, such as an aircraft that has to recognize its target, an underwater robot streaming three cameras at once, or a shopping cart that knows what is in it.
-  - Since 2021 I have led the software and AI team at RobEn, AASTMT's robotics club. That means setting the architecture, interviewing and mentoring engineers, and delivering the image recognition our UAV and ROV missions depend on.
+  - From 2021 to 2025 I led the software and AI team at RobEn, AASTMT's robotics club. That meant setting the architecture, interviewing and mentoring engineers, and delivering the image recognition our UAV and ROV missions depended on.
   - Cloud is the other half of my work. I am an AWS Certified Cloud Practitioner, and as a DevOps intern at Qayedny I helped build and run infrastructure on DynamoDB, S3 and Cognito.
 
 email: anton0ashraf@gmail.com

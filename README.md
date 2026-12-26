@@ -25,7 +25,7 @@ It then appears by itself in the project list, the filters, the skill counts and
 
 - `type` can be an existing group (Vision and AI, Robotics and hardware, Web and software, Mobile, Games, Systems) or a new one.
 - `featured: 7` also shows it on the home page, in that position. It then needs an `image`, placed in `assets/img/`.
-- `video`, `download` and `live` add more buttons.
+- `video`, `download`, `app` and `live` add more buttons. `logo` with `app` shows an app icon that opens the app's page.
 - `demo` and `model` connect a project to an interactive demo or a 3D model (see below).
 - `media` adds images or `.mp4` recordings, placed in `assets/media/`.
 
