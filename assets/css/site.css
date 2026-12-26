@@ -314,6 +314,9 @@ h2 a:hover,h3 a:hover{text-decoration-color:var(--hot)}
 
 /* résumé */
 .cv{max-width:900px;padding-block:clamp(32px,4vw,56px) clamp(64px,8vw,110px);display:grid;gap:36px}
+.cv-text{display:grid;gap:36px}.cv-text[hidden],.cv-pdf[hidden]{display:none}
+.cv-switch{margin:0}html:not(.js) .cv-switch{display:none}
+.cv-pdf{background:var(--soft);border:1px solid var(--line)}.cv-pdf iframe{display:block;width:100%;aspect-ratio:612/960;min-height:520px;border:0}
 .cv-head{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end}
 .cv h1{font-size:clamp(2.2rem,1.6rem + 2.4vw,3.2rem);font-weight:800}
 .cv h2{font-size:1.35rem;padding-bottom:8px;border-bottom:3px solid var(--hot);margin-bottom:16px}
@@ -392,7 +395,7 @@ h2 a:hover,h3 a:hover{text-decoration-color:var(--hot)}
   @page{margin:12mm 14mm}
   .top,.contact,.skip,.no-print{display:none!important}
   body{font-size:9.5pt;line-height:1.36}
-  .cv{padding:0;gap:11pt;max-width:none}.cv .cv-skills>div,.cv .cv-skills{row-gap:2pt}.cv .stack{font-size:9pt}.cv h1{font-size:24pt}.cv h2{font-size:12.5pt;margin-bottom:7pt;padding-bottom:3pt}.cv h3{font-size:10.5pt}
+  .cv{padding:0;gap:11pt;max-width:none}.cv-text,.cv-text[hidden]{display:grid;gap:11pt}.cv .cv-skills>div,.cv .cv-skills{row-gap:2pt}.cv .stack{display:none}.cv h1{font-size:24pt}.cv h2{font-size:12.5pt;margin-bottom:7pt;padding-bottom:3pt}.cv h3{font-size:10.5pt}
   .cv section>*+*{margin-top:6pt}.cv-item{break-inside:avoid}
   .js [data-wait]{opacity:1;transform:none}
   a{text-decoration:none}

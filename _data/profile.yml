@@ -23,6 +23,7 @@ linkedin: https://www.linkedin.com/in/anton-ashraf/
 # Résumé PDF on Google Drive. Upload a new version of the same file in Drive
 # ("Manage versions") and these links keep working.
 resume_view: https://drive.google.com/file/d/1Beo5yMRGnmiYKYEzpsQmHfARXpMTOx8v/view
+resume_embed: https://drive.google.com/file/d/1Beo5yMRGnmiYKYEzpsQmHfARXpMTOx8v/preview
 resume_download: https://drive.google.com/uc?export=download&id=1Beo5yMRGnmiYKYEzpsQmHfARXpMTOx8v
 
 # Contact form endpoint (Formspree).

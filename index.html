@@ -84,7 +84,7 @@ body_class: home
       <p class="when">{{ x.dates }}<span>{{ x.kind }}</span></p>
       <div>
         <h3>{{ x.role }}</h3>
-        <p class="org">{{ x.org }}</p>
+        <p class="org">{% if x.url %}<a href="{{ x.url | relative_url }}">{{ x.org }}</a>{% else %}{{ x.org }}{% endif %}</p>
         <ul>{% for b in x.points %}<li>{{ b }}</li>{% endfor %}</ul>
       </div>
     </li>

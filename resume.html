@@ -21,6 +21,12 @@ permalink: /resume.html
     </p>
   </header>
 
+  <div class="filters cv-switch no-print" data-switch>
+    <button type="button" aria-pressed="true" aria-controls="cv-pdf">PDF</button><button type="button" aria-pressed="false" aria-controls="cv-text">Text version</button>
+  </div>
+  <div class="cv-pdf no-print" id="cv-pdf"><iframe src="{{ me.resume_embed }}" title="Résumé of {{ me.name }} (PDF)" loading="lazy" allowfullscreen></iframe></div>
+
+  <div class="cv-text" id="cv-text">
   <section><h2>Profile</h2><p>{{ me.headline }} {{ me.status }}.</p></section>
 
   {%- assign groups = "work:Experience,leadership:Leadership and teaching" | split: "," -%}
@@ -30,7 +36,7 @@ permalink: /resume.html
     {%- assign list = site.data.experience | where: "section", k[0] -%}
     {%- for x in list %}
     <article class="cv-item">
-      <header><h3>{{ x.role }}, {{ x.org }}</h3><span>{{ x.dates }}</span></header>
+      <header><h3>{{ x.role }}, {% if x.url %}<a href="{{ x.url | relative_url }}">{{ x.org }}</a>{% else %}{{ x.org }}{% endif %}</h3><span>{{ x.dates }}</span></header>
       <ul>{% for b in x.points %}<li>{{ b }}</li>{% endfor %}</ul>
     </article>
     {%- endfor %}
@@ -71,4 +77,5 @@ permalink: /resume.html
     {%- assign top = site.data.certificates | where: "featured", true %}
     <p>{% for c in top %}{{ c.title }} ({{ c.issuer }}){% unless forloop.last %}, {% endunless %}{% endfor %}. <a class="no-print" href="{{ '/certifications.html' | relative_url }}">See all {{ site.data.certificates.size }}</a></p>
   </section>
+  </div>
 </div>

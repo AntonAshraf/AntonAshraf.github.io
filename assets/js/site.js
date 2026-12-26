@@ -103,6 +103,15 @@ if (flight) {
   }, { passive: true });
 }
 
+// Résumé page: PDF or text version
+const cvSwitch = $('[data-switch]');
+if (cvSwitch) {
+  const tabs = $$('button', cvSwitch);
+  const show = b => tabs.forEach(t => { t.setAttribute('aria-pressed', t === b); document.getElementById(t.getAttribute('aria-controls')).hidden = t !== b; });
+  tabs.forEach(t => { t.onclick = () => show(t); });
+  show(tabs[0]);
+}
+
 // Filters on the projects and certificates pages
 const filters = $('[data-filters]');
 if (filters) {

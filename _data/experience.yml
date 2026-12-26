@@ -7,8 +7,21 @@
 #   kind: Full-time            # Full-time, Internship, Student club, ...
 #   section: work              # work or leadership (used on the résumé page)
 #   dates: Jan 2026 – present
+#   url: /projects/my-project/ # optional, links the company name
 #   points:
 #     - What you did and what changed because of it.
+
+- role: App developer and operator
+  org: Khalsen
+  kind: Live mobile app
+  section: work
+  dates: Sep 2026 – present
+  url: /projects/khalsen/
+  points:
+    - Release and run a bill-splitting app that is live on Google Play and the App Store, with 7 store builds and more than 130 over-the-air updates so far.
+    - Set up an automated release check that runs type checks and more than 230 tests, and blocks publishing if anything fails.
+    - Run its serverless backend on Supabase and PostgreSQL, with 12 server functions, scheduled jobs, 125 versioned migrations, row-level security on every table and rate limits.
+    - Monitor the live app with Sentry crash reports, logs and issue alerts.
 
 - role: DevOps Intern
   org: Qayedny

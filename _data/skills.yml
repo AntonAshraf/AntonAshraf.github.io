@@ -2,19 +2,19 @@
 # (spelled the same) links to those projects automatically.
 
 - group: Languages
-  items: [Python, C++, C, "C#", Java, Dart, JavaScript, Bash, Assembly]
+  items: [Python, C++, C, "C#", Java, Dart, TypeScript, JavaScript, SQL, Bash, Assembly]
 
 - group: AI and vision
   items: [OpenCV, YOLO, SAM 2, PyTorch]
 
 - group: Cloud and DevOps
-  items: [AWS, Docker, GitHub Actions, Jenkins, Ansible, DigitalOcean, Firebase, Linux, Git, Jira]
+  items: [AWS, Docker, GitHub Actions, Jenkins, Ansible, DigitalOcean, Supabase, Firebase, Vercel, Sentry, PostHog, Linux, Git, Jira]
 
 - group: Backend and data
-  items: [Django, Flask, GraphQL, Sockets, MySQL, DynamoDB, SQLite, Firestore]
+  items: [Django, Flask, GraphQL, Sockets, PostgreSQL, MySQL, DynamoDB, SQLite, Firestore]
 
 - group: Apps and games
-  items: [Flutter, Unity, OpenGL, HTML, CSS]
+  items: [React Native, Flutter, Unity, OpenGL, HTML, CSS]
 
 - group: Hardware
   items: [Arduino, Raspberry Pi, PIC]
