@@ -13,7 +13,7 @@ body_class: home
     <li><a href="{{ g.link | relative_url }}">{% include tech-icon.html name=key %}<strong>{{ g.value }}</strong><span>{{ g.text }}</span></a></li>
     {%- endfor %}
   </ul>
-  <p class="actions"><a class="btn btn-lg" href="{{ me.resume_download }}">{% include icon.html name="download" %} Download résumé</a><a class="btn btn-line btn-lg" href="{{ me.github }}" target="_blank" rel="noopener">{% include icon.html name="github" %} GitHub</a><a class="btn btn-line btn-lg" href="{{ me.linkedin }}" target="_blank" rel="noopener">{% include icon.html name="linkedin" %} LinkedIn</a><button class="btn btn-line btn-lg" type="button" data-contact-open>{% include icon.html name="mail" %} Contact</button></p>
+  <p class="actions"><a class="btn btn-lg" href="{{ me.resume_pdf | relative_url }}" download>{% include icon.html name="download" %} Download résumé</a><a class="btn btn-line btn-lg" href="{{ me.github }}" target="_blank" rel="noopener">{% include icon.html name="github" %} GitHub</a><a class="btn btn-line btn-lg" href="{{ me.linkedin }}" target="_blank" rel="noopener">{% include icon.html name="linkedin" %} LinkedIn</a><button class="btn btn-line btn-lg" type="button" data-contact-open>{% include icon.html name="mail" %} Contact</button></p>
 </div></section>
 
 <section class="wrap section" id="projects">
