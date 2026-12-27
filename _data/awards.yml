@@ -139,8 +139,8 @@
   type: Robotics
   detail: From training the flag recognition model to designing the full software and leading the team.
   project: roben-uav
-  image: uav-team-2022.webp
-  alt: The RobEn team in the desert with their aircraft and an award certificate, 2022
+  image: uav-2022.webp
+  alt: A RobEn team member next to the team's aircraft in the desert, 2022
   editions:
     - name: 2024
       result: Took part, as software architect and team lead

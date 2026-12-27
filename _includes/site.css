@@ -495,7 +495,7 @@ html:not(.js) .contact-dialog{display:block;position:static;width:auto;max-heigh
 @media (min-width:921px){
   .comps .pcard-text{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:10px clamp(20px,3vw,44px);padding:20px 24px}.years{border-top:0;margin-top:-9px}.comps .comp-side>.more-links:first-child{margin-top:-10px}
 }
-@media (min-width:1101px){.years>li>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 18px;align-items:start}.comps .years .more-links{flex-wrap:nowrap;margin-top:-4px}}
+@media (min-width:1101px){.years>li>div{display:flex;flex-wrap:wrap;gap:0 18px}.years>li>div>p{flex:1 1 8.5rem}.comps .years .more-links{margin-block:-4px}}
 @media (min-width:921px){html:has(.pbar){scroll-padding-top:136px}}
 @media (min-width:921px) and (max-width:1000px){.has-pbar .demo-stage{top:123px}}
 /* phones and tablets: the menu is a bar that is always on screen */
