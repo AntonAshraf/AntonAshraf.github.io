@@ -116,10 +116,19 @@ html:not(.js) .pbar{display:none}
 .film-store .act{color:var(--ink)}.film-store .act .btn:not(:hover),.film-store .top.clear .btn:not(:hover){background:var(--hot);border-color:var(--hot);color:var(--on-hot)}.film-store .act .btn:hover,.film-store .top.clear .btn:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .act:nth-child(3)::before{content:"";position:absolute;z-index:-1;inset:-30vh -12vw -30vh -12vw;background:radial-gradient(closest-side,var(--bg) 52%,transparent)}
 .film-store .home .top.clear{color:var(--ink);background:color-mix(in srgb,var(--bg) 88%,transparent)}
+/* says how to go on: at the bottom of every scene, with words on the first one */
+.film-cue{display:none;position:absolute;left:50%;bottom:14px;translate:-50% 0;z-index:2;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:48px;min-height:48px;padding:0 10px;color:#fff8ee;font-weight:650;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;text-shadow:0 1px 12px rgb(6 40 50/.7);transition:color .3s}
+.film-cue path{animation:cue 1.6s ease-in-out infinite}.film-cue path+path{animation-delay:.18s}
+.cue-touch{display:none}@media (hover:none) and (pointer:coarse){.cue-touch{display:inline}.cue-mouse{display:none}}
+.film-stage.away .film-cue span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.film-store .film-cue{color:var(--ink);text-shadow:none}
+@keyframes cue{0%,100%{opacity:.55;transform:translateY(-2px)}45%{opacity:1;transform:translateY(3px)}}
+.film-stops{display:none}
 .film-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--hot);transform:scaleX(0);transform-origin:0 0}
 @media (prefers-reduced-motion:no-preference){
   .js .film:not(.still){height:480vh}
   .js .film:not(.still) .film-stage{position:sticky;top:0}
+  .js .film:not(.still) .film-cue{display:flex}.js .film:not(.still) .film-intro{padding-bottom:88px}
   .js .film .rise>span{animation:rise 1.1s var(--ease) both}
   .js .film .rise:nth-child(2)>span{animation-delay:.12s}
 }
@@ -420,7 +429,7 @@ html:not(.js) .contact-dialog{display:block;position:static;width:auto;max-heigh
 .model.flat{grid-template-columns:1fr}.model.flat .demo-stage,.model.flat .demo-bar,html:not(.js) .model .demo-stage,html:not(.js) .model .demo-bar{display:none}
 .demo-grip{cursor:grab}.demo-grip:active{cursor:grabbing}
 
-/* résumé */
+/* resume */
 .cv{max-width:900px;padding-block:clamp(32px,4vw,56px) clamp(64px,8vw,110px);display:grid;gap:36px}
 .cv-text{display:grid;gap:36px}.cv-text[hidden],.cv-pdf[hidden]{display:none}
 .cv-switch{margin:0}html:not(.js) .cv-switch{display:none}
@@ -504,7 +513,7 @@ html:not(.js) .contact-dialog{display:block;position:static;width:auto;max-heigh
   .pbar .more-links{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;margin:0}
   .pbar .more-links a,.pbar .more-links .main{flex:1;flex-direction:column;justify-content:center;gap:2px;min-width:0;min-height:46px;padding:0;font-size:clamp(.66rem,3.1vw,.8rem);font-stretch:82%;line-height:1.2}.pbar .more-links .main{background:var(--soft);color:var(--ink)}
   .pbar .more-links .ti{width:19px;height:19px}.pbar .wide,.pbar small{display:none}
-  .film-bar{bottom:var(--bar)}.film-intro{padding-bottom:calc(clamp(22px,4vh,44px) + var(--bar))}
+  .film-bar{bottom:var(--bar)}.film-intro{padding-bottom:calc(clamp(22px,4vh,44px) + var(--bar))}.film-cue{bottom:calc(var(--bar) + 10px)}
 }
 @media (max-width:920px) and (max-height:520px){
   :root{--bar:calc(44px + env(safe-area-inset-bottom))}
@@ -527,13 +536,28 @@ html:not(.js) .contact-dialog{display:block;position:static;width:auto;max-heigh
   .filter-row{display:flex;gap:8px;overflow-x:auto;margin-inline:calc(-1*max(20px,4.5vw));padding:4px max(20px,4.5vw);flex:1 1 calc(100% + 2*max(20px,4.5vw));scrollbar-width:none}
   .filters button{flex:none}.filters p{margin:0}.find{max-width:none}
 }
-@media (max-height:520px){.demo-stage{position:relative;top:0}}
+@media (max-height:520px){.demo-stage{position:relative;top:0}.js .film:not(.still) .film-cue{display:none}.js .film:not(.still) .film-intro{padding-bottom:calc(20px + var(--bar))}}
+/* phones: one swipe is one scene of the film */
+@media (max-width:920px) and (min-height:521px) and (prefers-reduced-motion:no-preference){
+  .js .film:not(.still){height:300vh;height:300svh}.js .film:not(.still) .film-intro{padding-bottom:calc(82px + var(--bar))}
+  .film-stage.away .film-cue{left:auto;right:max(12px,3vw);translate:none;bottom:calc(clamp(20px,4vh,48px) + var(--bar) - 4px)}
+  html:has(.film){scroll-snap-type:y proximity}
+  .js .film:not(.still) .film-stops{display:block;position:absolute;inset:0;z-index:-1;pointer-events:none}.film-stops i{display:block;height:66.667vh;height:66.667svh;scroll-snap-align:start;scroll-margin-top:-84px}
+}
+/* phones: compact buttons, as wide as their words */
+@media (max-width:760px){
+  .btn{min-height:42px;padding:.35em .95em;font-size:.94rem;border-width:1.5px}.btn-lg{min-height:44px;font-size:.96rem}.btn-lg .icon,.btn-lg .ti{width:1.15em;height:1.15em}
+  .btn-sm{min-height:38px;padding:.25em .9em;font-size:.92rem}
+  .actions{gap:8px}.film-intro .btn{padding-inline:.8em}.film-intro .lead{max-width:none}
+  .filters button{min-height:40px;padding:0 13px;font-size:.94rem;border-width:1.5px}.find{min-height:44px;border-width:1.5px}
+  .chips li{font-size:.85rem;padding:.24em .6em}.try,.pcard-tag{font-size:.88rem;padding:.45em .75em}
+  .demo .chip,.demo-bar .btn{min-height:42px;font-size:.95rem}
+}
 @media (max-width:520px){
   .board>li{grid-template-columns:5.2rem minmax(0,1fr);gap:4px 14px}
   .results-photos{gap:20px 14px}
   .cv-skills>div{grid-template-columns:minmax(0,1fr);padding-block:8px}
-  .actions .btn{flex:1 1 100%}.film-intro .actions .btn{flex:1 1 40%;padding-inline:.6em}
-  .pcards{grid-template-columns:minmax(0,1fr)}.pcard-media img{aspect-ratio:16/9}.pcard-go .btn{padding-inline:.7em}.pcard-text{gap:9px;padding:16px 16px 18px}
+  .pcards{grid-template-columns:minmax(0,1fr)}.pcard-media img{aspect-ratio:16/9}.pcard-go .btn{flex:0 0 auto}.pcard-text{gap:9px;padding:16px 16px 18px}
   .glance li a{grid-template-columns:minmax(0,1fr);align-content:start;gap:4px}.glance .ti{grid-row:auto;width:28px;height:28px}.glance strong,.highs strong{font-size:1.18rem}
   .highs li{grid-template-columns:minmax(0,1fr);align-content:start;gap:4px}.highs .ti{grid-row:auto;width:26px;height:26px}
 }

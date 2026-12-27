@@ -5,7 +5,7 @@
 # - role: DevOps Engineer
 #   org: Company name
 #   kind: Full-time            # Full-time, Internship, Student club, ...
-#   section: work              # work or leadership (used on the résumé page)
+#   section: work              # work or leadership (used on the resume page)
 #   dates: Jan 2026 – present
 #   url: /projects/my-project/ # optional, links the company name
 #   logo: my-app.webp          # optional, in assets/img, together with

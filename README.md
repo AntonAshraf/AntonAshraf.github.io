@@ -40,9 +40,9 @@ It then appears by itself in the project list, the filters, the skill counts and
 
 | To change | Edit |
 | --- | --- |
-| Name, headline, About text, email, links, résumé PDF | `_data/profile.yml` |
+| Name, headline, About text, email, links, resume PDF | `_data/profile.yml` |
 | Jobs and leadership | `_data/experience.yml` |
-| Competitions (their page, the home page and the résumé's text version) | `_data/awards.yml`. One entered more than once is one entry, with a line per year under `editions` |
+| Competitions (their page, the home page and the resume's text version) | `_data/awards.yml`. One entered more than once is one entry, with a line per year under `editions` |
 | Skills | `_data/skills.yml` |
 | The "At a glance" strip | `glance` in `_data/profile.yml` |
 | Contributors, commits and languages on project pages | `_data/repos.yml` |

@@ -1,7 +1,7 @@
 ---
 layout: default
-title: Résumé
-description: Résumé of Anton Ashraf, computer engineer in Cairo. Experience, projects, competition results, skills, certificates and education.
+title: Resume
+description: Resume of Anton Ashraf, computer engineer in Cairo. Experience, projects, competition results, skills, certificates and education.
 permalink: /resume.html
 ---
 {%- assign me = site.data.profile -%}
@@ -25,8 +25,8 @@ permalink: /resume.html
     <button type="button" aria-pressed="true" aria-controls="cv-pdf">PDF</button><button type="button" aria-pressed="false" aria-controls="cv-text">Text version</button>
   </div>
   <div class="cv-pdf no-print" id="cv-pdf">
-    <object data="{{ me.resume_pdf | relative_url }}#toolbar=0&amp;navpanes=0&amp;pagemode=none&amp;view=FitH" type="application/pdf" aria-label="Résumé of {{ me.name }} (PDF)">
-      <a href="{{ me.resume_pdf | relative_url }}"><img src="{{ me.resume_image | relative_url }}" width="1000" height="1529" alt="Résumé of {{ me.name }}. Opens the PDF."></a>
+    <object data="{{ me.resume_pdf | relative_url }}#toolbar=0&amp;navpanes=0&amp;pagemode=none&amp;view=FitH" type="application/pdf" aria-label="Resume of {{ me.name }} (PDF)">
+      <a href="{{ me.resume_pdf | relative_url }}"><img src="{{ me.resume_image | relative_url }}" width="1000" height="1529" alt="Resume of {{ me.name }}. Opens the PDF."></a>
     </object>
   </div>
 

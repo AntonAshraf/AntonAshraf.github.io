@@ -1,5 +1,5 @@
 # Competitions, best result first. They fill the Competitions page. The ones without `home: false`
-# also show on the home page and in the résumé's text version.
+# also show on the home page and in the resume's text version.
 # A competition entered more than once is one entry, with a line per year under `editions`.
 #
 # - rank: 1st                    # the best result, or "Took part"

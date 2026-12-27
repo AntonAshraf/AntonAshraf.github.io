@@ -273,7 +273,9 @@ export function start(root) {
   trolley.userData.items[3].m.userData.box = new T.Box3(V(-.4, -.1, -.5), V(.4, .7, .5));
 
   let raf = 0, last = 0, visible = false;
-  const goal = () => { const b = root.getBoundingClientRect(); return clamp(-b.top / (b.height - innerHeight)); };
+  // each third of the way down is one scene: start, aircraft, robot, cart
+  const SCENE = [0, .245, .61, 1];
+  const goal = () => { const b = root.getBoundingClientRect(), f = clamp(-b.top / (b.height - innerHeight)) * 3, i = Math.min(2, Math.floor(f)); return mix(SCENE[i], SCENE[i + 1], f - i); };
   function tick(now) {
     raf = requestAnimationFrame(tick);
     const gap = (now - last) / 1000; last = now; const dt = Math.min(gap, .05);

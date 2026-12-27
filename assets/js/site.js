@@ -58,6 +58,14 @@ if (film) {
   } else film.classList.add('still');
 }
 
+// The arrow in the film goes one scene further, then on to the page
+const next = $('[data-film-next]');
+if (next) next.onclick = e => {
+  e.preventDefault();
+  const from = film.offsetTop, way = film.offsetHeight - innerHeight, stop = Math.floor((scrollY - from) / way * 3 + .15) + 1;
+  scrollTo({ top: stop > 3 ? from + film.offsetHeight - $('.top').offsetHeight : from + way * stop / 3, behavior: calm ? 'auto' : 'smooth' });
+};
+
 // About: the detector tries a few labels, then settles on the name
 const label = $('[data-labels]');
 if (label && !calm) {
@@ -131,7 +139,7 @@ if (flight) {
 const clips = new IntersectionObserver(list => list.forEach(({ isIntersecting, target: v }) => { if (isIntersecting && !calm) v.play().catch(() => {}); else v.pause(); }), { threshold: .5 });
 $$('video[data-clip]').forEach(v => clips.observe(v));
 
-// Résumé page: PDF or text version
+// Resume page: PDF or text version
 const cvSwitch = $('[data-switch]');
 if (cvSwitch) {
   const tabs = $$('button', cvSwitch);

@@ -5,10 +5,10 @@ location: Cairo, Egypt
 status: Open to software, DevOps and cloud roles
 
 # The sentence under the name in the hero.
-headline: I build AI that sees, for aircraft, underwater robots and smart carts, and the cloud infrastructure that keeps software running.
+headline: I build AI, apps and cloud systems.
 
 # Shown in search results and link previews.
-description: Anton Ashraf is a computer engineer in Cairo working across AI and computer vision, connected hardware, backend and DevOps. Projects, experience, certificates and résumé.
+description: Anton Ashraf is a computer engineer in Cairo working across AI and computer vision, connected hardware, backend and DevOps. Projects, experience, certificates and resume.
 
 # The "About" text. One list item is one paragraph.
 about:
@@ -27,7 +27,7 @@ email: anton0ashraf@gmail.com
 github: https://github.com/AntonAshraf
 linkedin: https://www.linkedin.com/in/anton-ashraf/
 
-# Résumé PDF. To update it, replace both files and keep their names: the PDF, and a
+# Resume PDF. To update it, replace both files and keep their names: the PDF, and a
 # picture of its page, which phones show because most can't open a PDF inside a page.
 resume_pdf: /assets/resume/Anton_Ashraf_Resume.pdf
 resume_image: /assets/img/resume.webp

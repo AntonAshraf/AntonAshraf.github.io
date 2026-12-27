@@ -42,7 +42,7 @@ addEventListener('load',()=>setTimeout(go,2000));for(const e of['pointerdown','k
   <div class="wrap top-row">
     <a class="brand" href="{{ '/' | relative_url }}">{{ me.name }}</a>
     <nav id="nav" aria-label="Main">
-      {%- assign links = "Projects:/projects/:layers,Competitions:/competitions/:trophy,Experience:/#experience:briefcase,Skills:/#skills:code,Certificates:/certifications.html:award,Résumé:/resume.html:doc" | split: "," -%}
+      {%- assign links = "Projects:/projects/:layers,Competitions:/competitions/:trophy,Experience:/#experience:briefcase,Skills:/#skills:code,Certificates:/certifications.html:award,Resume:/resume.html:doc" | split: "," -%}
       {%- for l in links -%}{%- assign p = l | split: ":" -%}{%- assign key = "~" | append: p[2] -%}
       <a href="{{ p[1] | relative_url }}"{% if page.url == p[1] or p[0] == "Projects" and page.url contains "/projects/" %} aria-current="page"{% endif %}>{% include tech-icon.html name=key %}{{ p[0] }}</a>
       {%- endfor -%}
