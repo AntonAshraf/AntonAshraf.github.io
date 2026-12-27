@@ -1,0 +1,2 @@
+{%- comment -%} The small version of a certificate picture, or the full one if there is none {%- endcomment -%}
+{%- assign small = '/assets/img/certs/small/' | append: include.image -%}{%- assign hit = site.static_files | where: "path", small -%}{%- if hit.size > 0 -%}{{ small | relative_url }}{%- else -%}{{ '/assets/img/certs/' | append: include.image | relative_url }}{%- endif -%}

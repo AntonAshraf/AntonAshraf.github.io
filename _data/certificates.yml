@@ -8,6 +8,7 @@
 #   category: Cloud and DevOps # a new value makes a new filter button
 #   image: file-name.webp
 #   link: https://...          # optional, where it can be verified
+#   post: https://...          # optional, the LinkedIn post about it
 #   note: Final score 92%      # optional
 #   featured: true             # optional, show it on the home page
 
@@ -28,6 +29,7 @@
   date: 2024-08
   category: Cloud and DevOps
   image: huawei-hcia-cloud.webp
+  post: https://www.linkedin.com/posts/anton-ashraf_cloudcomputing-devops-hcia-activity-7235247411999191041-3MIa
   link: https://drive.google.com/file/d/19O5RZzq2TtXV-zxA_lwjDYMlb8XX0XoK/view
 
 - title: Cloud Computing
@@ -35,6 +37,7 @@
   date: 2024-08
   category: Cloud and DevOps
   image: nti-cloud-computing.webp
+  post: https://www.linkedin.com/posts/anton-ashraf_cloudcomputing-devops-hcia-activity-7235247411999191041-3MIa
   link: https://drive.google.com/file/d/19vCk6hQaAWF0BrMmm6ZW7Lwi1hgxYkFb/view
   note: "70 hours, final score 92%"
   featured: true
@@ -69,6 +72,7 @@
   date: 2024-09
   category: AI and data
   image: naid-mixed-reality.webp
+  post: https://www.linkedin.com/posts/anton-ashraf_virtualreality-autismtherapy-naid-activity-7243646900829143040-6S1f
   link: https://drive.google.com/file/d/1vVPZT8O3GM1lWXKeZYiQkBtHT4eu03U7/view
   note: "64 hours"
 
@@ -126,6 +130,7 @@
   date: 2023-12
   category: Software
   image: qayedny-internship.webp
+  post: https://www.linkedin.com/posts/anton-ashraf_flutterdeveloper-internshipcomplete-teamwork-activity-7154080466529103872-7SPg
   link: https://drive.google.com/file/d/1o3sBOPrN9_g-o87N8RKawBmE-vP0g4aP/view
 
 - title: Open Source Development
@@ -164,6 +169,7 @@
   date: 2025-04
   category: Competitions
   image: mate-rov-2025.webp
+  post: https://www.linkedin.com/posts/anton-ashraf_rov-auv-marinerobotics-activity-7324411283351465984-Izuq
   link: https://drive.google.com/file/d/1IWMI-doAxRz0OauVx-j-7clC492dN47k/view
   note: "Explorer class, team RobEn"
 
@@ -180,6 +186,7 @@
   date: 2024-05
   category: Competitions
   image: mate-rov-2024.webp
+  post: https://www.linkedin.com/posts/anton-ashraf_mate2024-rovcomeptition-software-activity-7201890227467071489-yCEH
   link: https://drive.google.com/file/d/1aXbDCG6tOhVPgNJe4_RTxnYn9GS3ii5E/view
 
 - title: Venture Capital Case Competition
@@ -194,6 +201,7 @@
   date: 2023-10
   category: Competitions
   image: ieeextreme-2023.webp
+  post: https://www.linkedin.com/posts/anton-ashraf_ieeextreme17-codingchallenge-teamwork-activity-7142247695670312960-Bzfv
   link: https://drive.google.com/file/d/1RSU-zlRQ1MU4PdmGGpcKzPjPxpoqdH-c/view
 
 - title: IEEEXtreme 17.0 on-site
@@ -208,12 +216,14 @@
   date: 2023-05
   category: Competitions
   image: mate-rov-2023.webp
+  post: https://www.linkedin.com/posts/anton-ashraf_materov2023-watergames-learning-activity-7066654445589192705-M5Tn
 
 - title: IEEEXtreme 16.0
   issuer: IEEE
   date: 2022-10
   category: Competitions
   image: ieeextreme-2022.webp
+  post: https://www.linkedin.com/posts/anton-ashraf_just-a-new-good-experience-with-ieeextreme-activity-7017156471964491776-SV4N
   link: https://drive.google.com/file/d/1W0m0MRXabNPRLMePUgiwsPi54HbLjEx-/view
 
 - title: UMSIC 2022
@@ -221,6 +231,7 @@
   date: 2022-09
   category: Competitions
   image: uav-2022.webp
+  post: https://www.linkedin.com/posts/anton-ashraf_uav-ai-competition-activity-6973743609539891200-7m_G
   link: https://drive.google.com/file/d/1oJYKctaMFvu7__UErXU8JJj9SwH65eXY/view
   note: Team Anubis UAV
 
@@ -229,6 +240,7 @@
   date: 2022-05
   category: Competitions
   image: mate-rov-2022.webp
+  post: https://www.linkedin.com/posts/anton-ashraf_experience-rov-competition-activity-6939340452521205760-QMq9
   link: https://drive.google.com/file/d/1YK-EGcLaSWlB9_WvZvOv3plK7dbpoaMT/view
 
 - title: "13th place, ICPC AAST contest"
@@ -253,6 +265,7 @@
   date: 2023-06
   category: Teaching and community
   image: acpc-trainer.webp
+  post: https://www.linkedin.com/posts/anton-ashraf_programming-content-coaching-activity-7071445392210468865-H5yc
   link: https://drive.google.com/file/d/11NZq7CXUdIZQ8sfwuAKziK2hV14mq9i_/view
   note: "2022–2023 season"
 
@@ -270,6 +283,7 @@
   date: 2023-05
   category: Other
   image: narss-remote-sensing.webp
+  post: https://www.linkedin.com/posts/anton-ashraf_remotesensing-gis-engineeringfields-activity-7070065255875325952-Uvod
   link: https://drive.google.com/file/d/1MVX1AMRq28gU8WqnuKCA69kYd2ZhHxB0/view
   note: CanSat workshop
 

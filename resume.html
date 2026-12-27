@@ -26,7 +26,7 @@ permalink: /resume.html
   </div>
   <div class="cv-pdf no-print" id="cv-pdf">
     <object data="{{ me.resume_pdf | relative_url }}#toolbar=0&amp;navpanes=0&amp;pagemode=none&amp;view=FitH" type="application/pdf" aria-label="Résumé of {{ me.name }} (PDF)">
-      <a href="{{ me.resume_pdf | relative_url }}"><img src="{{ me.resume_image | relative_url }}" width="1224" height="1872" alt="Résumé of {{ me.name }}. Opens the PDF."></a>
+      <a href="{{ me.resume_pdf | relative_url }}"><img src="{{ me.resume_image | relative_url }}" width="1000" height="1529" alt="Résumé of {{ me.name }}. Opens the PDF."></a>
     </object>
   </div>
 
@@ -52,7 +52,7 @@ permalink: /resume.html
     {%- assign featured = site.projects | where_exp: "p", "p.featured" | sort: "featured" -%}
     {%- for p in featured limit: 6 %}
     <article class="cv-item">
-      <header><h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3><span>{{ p.year }}</span></header>
+      <header><h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3><span>{{ p.years | default: p.year }}</span></header>
       <p>{{ p.summary }}</p>
       <p class="stack">{% include tech-names.html tech=p.tech %}</p>
     </article>
@@ -61,7 +61,7 @@ permalink: /resume.html
 
   <section>
     <h2>Competition results</h2>
-    <dl class="cv-skills">{% for a in site.data.awards %}{% if a.home == false %}{% continue %}{% endif %}<div><dt>{{ a.rank }}</dt><dd>{{ a.title }}, {{ a.year }}</dd></div>{% endfor %}</dl>
+    <dl class="cv-skills">{% for a in site.data.awards %}{% if a.home == false %}{% continue %}{% endif %}<div><dt>{{ a.rank }}</dt><dd>{{ a.title }}, {{ a.when }}</dd></div>{% endfor %}</dl>
   </section>
 
   <section>

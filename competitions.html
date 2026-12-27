@@ -1,38 +1,50 @@
 ---
 layout: default
 title: Competitions
-description: Competition results by Anton Ashraf in robotics, AI, programming and startups, each with its result, LinkedIn post, certificate, project and code.
+description: Competition results by Anton Ashraf in robotics, AI, programming and startups, with the LinkedIn post, certificate, project and code of each.
 permalink: /competitions/
 ---
-{%- assign list = site.data.awards -%}{%- assign prizes = list | where: "prize", true -%}{%- assign first = list | where: "rank", "1st" -%}
+{%- assign list = site.data.awards -%}
 <section class="field title-band"><div class="wrap">
   <h1>Competitions</h1>
-  <p class="lead">{{ list.size }} competitions, {{ prizes.size }} places and awards, {{ first.size }} of them first. Each one links to its post, certificate, project and code where they exist.</p>
+  <p class="lead">Results from 2021 to 2025, best first. Competitions entered more than once are on one card, year by year.</p>
 </div></section>
 <section class="wrap section-tight">
   {%- assign groups = list | map: "type" | uniq -%}
   {% include filters.html groups=groups total=list.size noun="competitions" win="Places and awards" %}
   <ul class="pcards comps" data-list>
     {%- for a in list %}
-    {%- assign c = nil -%}{%- if a.certificate %}{% assign c = site.data.certificates | where: "title", a.certificate | first %}{% endif %}
-    <li class="pcard" data-group="{{ a.type }}"{% if a.prize %} data-win{% endif %}>
+    {%- assign c = nil -%}{%- if a.certificate %}{% assign c = site.data.certificates | where: "title", a.certificate | first %}{% endif -%}
+    {%- assign name = a.title | append: ', ' | append: a.when %}
+    <li class="pcard" id="{{ a.title | slugify }}" data-group="{{ a.type }}"{% if a.prize %} data-win{% endif %}>
       {%- if a.image %}
-      <span class="pcard-media"><img src="{{ '/assets/media/' | append: a.image | relative_url }}" alt="{{ a.alt | escape }}" width="1200" height="800"{% if forloop.index > 3 %} loading="lazy"{% endif %} decoding="async"></span>
+      <span class="pcard-media"><img src="{{ '/assets/media/' | append: a.image | relative_url }}" alt="{{ a.alt | escape }}" width="900" height="600"{% if forloop.index > 3 %} loading="lazy"{% endif %}{% if forloop.first %} fetchpriority="high"{% endif %} decoding="async"></span>
       {%- elsif c %}
-      <span class="pcard-media comp-cert"><img src="{{ '/assets/img/certs/' | append: c.image | relative_url }}" alt="Certificate: {{ c.title | escape }}" loading="lazy" decoding="async"></span>
+      <span class="pcard-media comp-cert"><img src="{% include thumb.html image=c.image %}" alt="Certificate: {{ c.title | escape }}" loading="lazy" decoding="async"></span>
       {%- else %}
       <span class="pcard-media pcard-blank">{% include tech-icon.html name="~trophy" %}</span>
       {%- endif %}
       <div class="pcard-text">
+        <div class="comp-main">
         <p class="rank{% unless a.prize %} rank-quiet{% endunless %}">{{ a.rank }}</p>
         <h2>{% include award-title.html a=a %}</h2>
-        <p class="pcard-meta">{{ a.year }}<span>{{ a.type }}</span></p>
+        <p class="pcard-meta">{{ a.when }}<span>{{ a.type }}</span></p>
         <p>{{ a.detail }}</p>
-        {% include award-links.html a=a %}
+        </div>
+        <div class="comp-side">
+        {%- if a.editions %}
+        <ol class="years">
+          {%- for e in a.editions %}{% assign en = a.title | append: ', ' | append: e.name %}
+          <li><strong>{{ e.name }}</strong><div><p>{{ e.result }}</p>{% include award-links.html a=e name=en %}</div></li>
+          {%- endfor %}
+        </ol>
+        {%- endif %}
+        {% include award-links.html a=a name=name %}
+        </div>
       </div>
     </li>
     {%- endfor %}
   </ul>
-  <p class="more"><a class="btn btn-line" href="{{ '/certifications.html' | relative_url }}">{% include tech-icon.html name="~award" %} All {{ site.data.certificates.size }} certificates</a></p>
+  <p class="more"><a class="btn btn-line" href="{{ '/certifications.html' | relative_url }}">{% include tech-icon.html name="~award" %} All certificates</a></p>
 </section>
 {% include cert-dialog.html %}

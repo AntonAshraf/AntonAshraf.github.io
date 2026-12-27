@@ -10,6 +10,8 @@
 #   url: /projects/my-project/ # optional, links the company name
 #   logo: my-app.webp          # optional, in assets/img, together with
 #   app: https://example.com   # the page the logo opens
+#   post: https://...          # optional, the LinkedIn post
+#   certificate: Certificate name    # optional, a title from _data/certificates.yml
 #   points:
 #     - What you did and what changed because of it.
 
@@ -32,10 +34,12 @@
   kind: Internship
   section: work
   dates: Nov 2023 – Dec 2023
+  post: https://www.linkedin.com/posts/anton-ashraf_flutterdeveloper-internshipcomplete-teamwork-activity-7154080466529103872-7SPg
+  certificate: Internship program
   points:
     - Helped build and run AWS infrastructure on DynamoDB, S3 and Cognito for a secure, scalable backend.
     - Worked with the development team on GraphQL integration and infrastructure changes to improve backend performance.
-    - Supported deployments and daily operations in an Agile team.
+    - Also worked on the app itself in Flutter, and supported deployments in an Agile team.
 
 - role: Head of Software and AI
   org: RobEn Club, AASTMT
@@ -61,7 +65,9 @@
   org: Egyptian Collegiate Programming Contest
   kind: Competitive programming
   section: leadership
-  dates: 2020 – 2023
+  dates: 2020 – 2024
+  post: https://www.linkedin.com/posts/anton-ashraf_programming-content-coaching-activity-7071445392210468865-H5yc
+  certificate: ACPC Trainer
   points:
-    - Competed from first year and solved more than 300 Codeforces problems in C++.
+    - Competed from first year, reached the national contest in 2022 and 2024, and solved more than 300 Codeforces problems in C++.
     - Taught C++ problem solving to more than 50 students, and mentored more than 15 through contest preparation.

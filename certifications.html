@@ -11,8 +11,9 @@ permalink: /certifications.html
 <section class="wrap section-tight">
   {%- assign groups = site.data.certificates | map: "category" | uniq -%}
   {% include filters.html groups=groups total=site.data.certificates.size noun="certificates" %}
-  <div class="certs" data-list>
-    {%- for c in site.data.certificates %}{% include certificate.html c=c %}{% endfor %}
+  <div class="certs" data-list data-first>
+    {%- for c in site.data.certificates %}{% assign later = false %}{% if forloop.index > 12 %}{% assign later = true %}{% endif %}{% include certificate.html c=c post=true later=later %}{% endfor %}
   </div>
+  <p class="more show-all"><button class="btn btn-lg" type="button" data-show-all>Show all {{ site.data.certificates.size }} certificates</button></p>
 </section>
 {% include cert-dialog.html %}

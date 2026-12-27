@@ -283,12 +283,15 @@ export function start(root) {
     draw(dt);
   }
   const run = on => { if (on && !raf && !calm) { last = performance.now(); raf = requestAnimationFrame(tick); } else if (!on && raf) { cancelAnimationFrame(raf); raf = 0; } };
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(visible && !document.hidden); }).observe(root);
-  document.addEventListener('visibilitychange', () => run(visible && !document.hidden));
-  canvas.addEventListener('webglcontextlost', () => { run(false); root.classList.remove('live'); });
-
-  fit(); p = calm ? 0 : goal(); if (p > .02) intro = 1; draw(0);
-  root.classList.add('live');
+  const begin = () => {
+    fit(); p = calm ? 0 : goal(); if (p > .02) intro = 1; draw(0);
+    root.classList.add('live');
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(visible && !document.hidden); }).observe(root);
+    document.addEventListener('visibilitychange', () => run(visible && !document.hidden));
+    canvas.addEventListener('webglcontextlost', () => { run(false); root.classList.remove('live'); });
+  };
+  // the graphics card prepares both scenes in the background, so the page never freezes for them
+  Promise.race([Promise.all([gl.compileAsync(world, cam), gl.compileAsync(store, cam)]), new Promise(r => setTimeout(r, 3000))]).then(begin, begin);
   // for making still images of the film: film.at(progress)
   root.film = { at(v, t = 4) { run(false); p = v; time = t; intro = 1; drift = 30; spin = 1; locked = false; draw(0); draw(0); } };
 }

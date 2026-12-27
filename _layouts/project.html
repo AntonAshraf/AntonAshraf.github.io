@@ -26,7 +26,7 @@ layout: default
   <dl class="spec">
     {%- if page.role %}<div><dt>My role</dt><dd>{{ page.role }}</dd></div>{% endif %}
     {%- if page.team %}<div><dt>Team</dt><dd>{{ page.team }}</dd></div>{% endif %}
-    <div><dt>Year</dt><dd>{{ page.year }}</dd></div>
+    <div><dt>Year{% if page.years %}s{% endif %}</dt><dd>{{ page.years | default: page.year }}</dd></div>
     <div><dt>Area</dt><dd>{{ page.type }}</dd></div>
     {%- for f in page.facts %}<div><dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd></div>{% endfor %}
   </dl>

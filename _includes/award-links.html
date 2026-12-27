@@ -1,11 +1,11 @@
-{%- comment -%} The links of one competition: post, certificate, project, code and anything in `links` {%- endcomment -%}
-{%- assign a = include.a -%}{%- assign name = a.title | append: ', ' | append: a.year -%}{%- assign c = nil -%}
-{%- if a.certificate %}{% assign c = site.data.certificates | where: "title", a.certificate | first %}{% endif -%}
-<ul class="more-links" aria-label="More on {{ name | escape }}">
-  {%- if a.post %}<li><a href="{{ a.post }}" target="_blank" rel="noopener">{% include tech-icon.html name="~linkedin" %}LinkedIn post<span class="sr"> about {{ name }}</span></a></li>{% endif -%}
-  {%- if c %}{% assign shot = '/assets/img/certs/' | append: c.image | relative_url %}<li><a href="{{ c.link | default: shot }}" target="_blank" rel="noopener" data-cert data-title="{{ c.title | escape }}" data-meta="{{ c.issuer | escape }}{% if c.note %}. {{ c.note | escape }}{% endif %}" data-img="{{ shot }}"{% if c.link %} data-link="{{ c.link }}"{% endif %}>{% include tech-icon.html name="~award" %}Certificate<span class="sr">, {{ name }}</span></a></li>
-  {%- elsif a.certificate_image %}{% assign shot = '/assets/media/' | append: a.certificate_image | relative_url %}<li><a href="{{ shot }}" target="_blank" data-cert data-title="{{ name | escape }}" data-meta="{{ a.detail | escape }}" data-img="{{ shot }}">{% include tech-icon.html name="~award" %}Certificate<span class="sr">, {{ name }}</span></a></li>{% endif -%}
-  {%- if a.project %}<li><a href="{{ '/projects/' | append: a.project | append: '/' | relative_url }}">{% include tech-icon.html name="~layers" %}Project<span class="sr">, {{ name }}</span></a></li>{% endif -%}
-  {%- if a.repo %}<li><a href="{{ a.repo }}" target="_blank" rel="noopener">{% include tech-icon.html name="~github" %}Code<span class="sr"> for {{ name }}</span></a></li>{% endif -%}
-  {%- for l in a.links %}{% assign key = "~" | append: l.icon %}<li><a href="{{ l.url }}" target="_blank" rel="noopener">{% include tech-icon.html name=key %}{{ l.label }}<span class="sr">, {{ name }}</span></a></li>{% endfor -%}
-</ul>
+{%- comment -%} The links of a competition, one of its years, or a job: post, certificate, project, code and anything in `links`. `name` says what they are about {%- endcomment -%}
+{%- assign entry = include.a -%}{%- assign name = include.name -%}{%- assign c = nil -%}
+{%- if entry.certificate %}{% assign c = site.data.certificates | where: "title", entry.certificate | first %}{% endif -%}
+{%- if entry.post or entry.certificate or entry.certificate_image or entry.project or entry.repo or entry.links %}<ul class="more-links" aria-label="More on {{ name | escape }}">
+  {%- if entry.post %}<li><a href="{{ entry.post }}" target="_blank" rel="noopener">{% include tech-icon.html name="~linkedin" %}<span>LinkedIn<span class="wide"> post</span></span><span class="sr"> about {{ name }}</span></a></li>{% endif -%}
+  {%- if c %}{% assign shot = '/assets/img/certs/' | append: c.image | relative_url %}<li><a href="{{ c.link | default: shot }}" target="_blank" rel="noopener" data-cert data-title="{{ c.title | escape }}" data-meta="{{ c.issuer | escape }}{% if c.note %}. {{ c.note | escape }}{% endif %}" data-img="{{ shot }}"{% if c.link %} data-link="{{ c.link }}"{% endif %}{% if c.post %} data-post="{{ c.post }}"{% endif %}>{% include tech-icon.html name="~award" %}Certificate<span class="sr">, {{ name }}</span></a></li>
+  {%- elsif entry.certificate_image %}{% assign shot = '/assets/media/' | append: entry.certificate_image | relative_url %}<li><a href="{{ shot }}" target="_blank" data-cert data-title="{{ name | escape }}" data-meta="{{ entry.detail | escape }}" data-img="{{ shot }}">{% include tech-icon.html name="~award" %}Certificate<span class="sr">, {{ name }}</span></a></li>{% endif -%}
+  {%- if entry.project %}<li><a href="{{ '/projects/' | append: entry.project | append: '/' | relative_url }}">{% include tech-icon.html name="~layers" %}Project<span class="sr">, {{ name }}</span></a></li>{% endif -%}
+  {%- if entry.repo %}<li><a href="{{ entry.repo }}" target="_blank" rel="noopener">{% include tech-icon.html name="~github" %}Code<span class="sr"> for {{ name }}</span></a></li>{% endif -%}
+  {%- for l in entry.links %}{% assign key = "~" | append: l.icon %}<li><a href="{{ l.url }}" target="_blank" rel="noopener">{% include tech-icon.html name=key %}{{ l.label }}<span class="sr">, {{ name }}</span></a></li>{% endfor -%}
+</ul>{% endif -%}

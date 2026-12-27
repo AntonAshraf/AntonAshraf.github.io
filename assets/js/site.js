@@ -32,13 +32,28 @@ const seen = new IntersectionObserver(list => list.forEach(e => {
 }), { rootMargin: '0px 0px -12% 0px' });
 $$('[data-see], [data-wait], .lift').forEach(el => seen.observe(el));
 
+// Pages load ahead when a link is about to be used. Chrome and Edge do it from the rules in the page head
+if (!HTMLScriptElement.supports?.('speculationrules')) {
+  const got = new Set([location.pathname]);
+  for (const type of ['pointerover', 'touchstart']) addEventListener(type, e => {
+    const a = e.target.closest?.('a[href]');
+    if (!a || a.origin !== location.origin || got.has(a.pathname) || a.pathname.startsWith('/assets/')) return;
+    got.add(a.pathname); fetch(a.pathname, { priority: 'low' }).catch(() => {});
+  }, { passive: true });
+}
+
 // Opening film. Loads after the page is readable; without WebGL the painted sky stays
 const film = $('[data-film]');
 if (film) {
   const top = $('.top'), clear = () => top.classList.toggle('clear', film.getBoundingClientRect().bottom > innerHeight * 1.02);
   addEventListener('scroll', clear, { passive: true }); clear();
-  if (document.createElement('canvas').getContext('webgl2')) {
-    const load = () => import('./film/film.js').then(m => m.start(film)).catch(() => film.classList.add('still'));
+  // a slow or metered connection gets the still picture
+  const net = navigator.connection, light = net && (net.saveData || /2g/.test(net.effectiveType));
+  if (!light && document.createElement('canvas').getContext('webgl2')) {
+    const load = () => {
+      ['film', 'models', 'three.min'].forEach(f => { const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = new URL(`./film/${f}.js`, import.meta.url); document.head.append(l); });
+      import('./film/film.js').then(m => m.start(film)).catch(() => film.classList.add('still'));
+    };
     document.readyState === 'complete' ? load() : addEventListener('load', load);
   } else film.classList.add('still');
 }
@@ -128,11 +143,14 @@ if (cvSwitch) {
 // Filters on the projects and certificates pages
 const filters = $('[data-filters]');
 if (filters) {
+  const list = $('[data-list]'), all = $('[data-show-all]');
+  const showAll = () => { list.removeAttribute('data-first'); if (all) all.parentElement.hidden = true; };
+  if (all) all.onclick = () => { const next = $('.later', list); showAll(); $('a:not([tabindex])', next).focus({ preventScroll: true }); };
   const items = $$('[data-list] > *'), out = $('p', filters), noun = filters.dataset.noun;
   const buttons = $$('button', filters), find = $('[data-find-box]', filters), none = $('[data-none]');
   const show = (test, text, plain) => {
     const run = () => {
-      let n = 0;
+      let n = 0; showAll();
       items.forEach(el => { const ok = test(el); el.hidden = !ok; el.style.display = ok ? '' : 'none'; if (ok) { n++; el.classList.add('seen'); } }); if (none) none.hidden = n > 0;
       out.textContent = `${n} ${n === 1 ? noun.replace(/s$/, '') : noun}${text || ''}`;
     };
@@ -159,7 +177,7 @@ if (filters) {
 // Certificate viewer
 const viewer = $('#viewer');
 if (viewer) {
-  const [title, meta, img, verify] = [$('h2', viewer), $('p', viewer), $('img', viewer), $('a', viewer)];
+  const [title, meta, img] = [$('h2', viewer), $('p', viewer), $('img', viewer)];
   let all = [], at = 0;
   const open = i => {
     at = (i + all.length) % all.length;
@@ -168,9 +186,7 @@ if (viewer) {
     meta.textContent = c.dataset.meta || $('.cert-meta', c).innerText.replace(/\n+/g, '. ');
     img.src = c.dataset.img;
     img.alt = `Certificate: ${title.textContent}`;
-    verify.hidden = !c.dataset.link;
-    verify.style.display = c.dataset.link ? '' : 'none';
-    verify.href = c.dataset.link || '#';
+    $$('[data-view]', viewer).forEach(a => { const url = c.dataset[a.dataset.view]; a.style.display = url ? '' : 'none'; a.href = url || '#'; });
   };
   document.addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;

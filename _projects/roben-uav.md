@@ -1,14 +1,35 @@
 ---
 title: RobEn UAV system
 year: 2024
+years: 2022 – 2024
 type: Robotics and hardware
-summary: The software behind the fixed-wing aircraft RobEn entered in the Military Technical College's UAV competition. I designed the full software architecture and led the engineering team.
+summary: The software behind RobEn's competition aircraft. I trained its flag recognition in 2022, then designed the full architecture and led the team in 2024.
 why: "The aircraft searches the field and recognizes targets, so people on the ground don't have to."
+award: true
+result: Rapid Prototyping Award, 2022
+post: https://www.linkedin.com/posts/anton-ashraf_uav-ai-competition-activity-6973743609539891200-7m_G
 certificates: [UAV Competition 2024]
+links:
+  - { icon: trophy, label: Both competitions, url: "/competitions/#uav-competition-military-technical-college" }
 featured: 2
 demo: uav
 image: uav.webp
 alt: The RobEn fixed-wing UAV on desert sand before a flight, with the team in the background
+won:
+  - rank: Award
+    title: Rapid Prototyping Award
+    year: 2022
+    text: For RobEn at UMSIC 2022, the Military Technical College's international competition.
+    link: https://www.linkedin.com/posts/anton-ashraf_uav-yolov7-robencompetes-activity-6975412368025501696-vin2
+    image: uav-award-2022.webp
+    alt: The Rapid Prototyping Award certificate for RobEn from UMSIC 2022
+media:
+  - src: uav-flags-2022.webp
+    alt: Desert ground from the air, with four small targets marked by labeled boxes
+    caption: The model's output in 2022. Four flags found and named from the air.
+  - src: uav-team-2022.webp
+    alt: The RobEn team in the desert with their aircraft
+    caption: The team after the 2022 competition.
 boxes: # x, y, width, height in % of the image, then an optional label
   - [2.0, 44.7, 72.8, 40.6, "airplane 99%"]
   - [86.7, 34.0, 3.0, 10.5]
@@ -20,8 +41,7 @@ boxes: # x, y, width, height in % of the image, then an optional label
   - [37.2, 36.4, 2.7, 9.2]
 caption: Boxes are unedited output from a stock object detector, run on this photo.
 facts:
-  Event: Military Technical College, Cairo
-  Dates: July 27 to August 1, 2024
+  Event: UAV Competition, Military Technical College, Cairo
 model:
   name: uav
   note: Its shape follows the photo of the aircraft below.
@@ -38,14 +58,15 @@ code_note: The team keeps this code private.
 highlights:
   - { icon: person, value: "Architect", label: "designed the full software structure" }
   - { icon: people, value: "Team lead", label: "led the engineers who built it" }
-  - { icon: award, value: "UAV Competition", label: "Military Technical College, 2024" }
+  - { icon: trophy, value: "Prototyping award", label: "for RobEn at UMSIC 2022, with two aircraft" }
+  - { icon: eye, value: "70 m up", label: "the height flags were recognized from" }
 tech:
-  Python: Main language for the mission software
+  Python: Mission software and model training
+  YOLO: YOLOv7 model that finds and names flags on the ground
   OpenCV: Image recognition on what the aircraft sees
 ---
 
-I was responsible for the software structure as a whole and led the engineers who built it. The team competed at the Military Technical College in Cairo from July 27 to August 1, 2024.
+- **2024: the full system.** I was responsible for the software structure as a whole and led the engineers who built it.
+- **2022: flag recognition.** I trained the YOLOv7 model that finds and names flags on the ground. RobEn flew two aircraft and won the Rapid Prototyping Award.
 
 The demo shows why this kind of mission is hard. The camera sees only a small patch of ground at a time, so the route decides what can be found, and every target has to be recognized from a moving aircraft.
-
-Two years earlier I trained the [flag recognition model]({{ '/projects/uav-flag-recognition/' | relative_url }}) for the Anubis team.

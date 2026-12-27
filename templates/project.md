@@ -7,6 +7,7 @@ why: One sentence on who it helps and how.
 role: Developer
 
 # Everything below is optional. Delete what you don't need.
+years: 2024 – 2026              # only if it took more than one year
 team: Four students
 result: 1st place, Some Competition
 award: true                     # only if the result is a prize
@@ -47,4 +48,4 @@ Explain how it works in a few short steps:
 1. **First step.** What happens.
 2. **Second step.** What happens next.
 
-Card picture: save it as assets/img/cards/my-project.webp (900 x 600).
+Card picture: save it as assets/img/cards/my-project.webp (720 x 480).

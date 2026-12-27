@@ -10,6 +10,12 @@ result: 1st place, NAID Mixed Reality
 role: Team lead
 team: Five students
 post: https://www.linkedin.com/posts/anton-ashraf_virtualreality-autismtherapy-naid-activity-7243646900829143040-6S1f
+links:
+  - { icon: linkedin, label: Ministry's post, url: "https://www.linkedin.com/posts/ministry-of-communications-and-information-technology_assistivetechnology-innovation-empowerment-activity-7244629045089366016-AzHw" }
+media:
+  - src: naid-team-full.webp
+    alt: The team holding their certificates in front of the NAID building
+    caption: The team with their certificates at the academy, September 2024.
 code_note: The code is not public.
 highlights:
   - { icon: trophy, value: 1st place, label: "22 teams from 7 universities" }

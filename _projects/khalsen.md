@@ -8,7 +8,7 @@ links:
   - { icon: phone, label: App Store, url: "https://apps.apple.com/app/id6829503287" }
   - { icon: phone, label: Google Play, url: "https://play.google.com/store/apps/details?id=com.khalsen.app" }
   - { icon: card, label: Sample bill, url: "https://khalsen.com/claim.html?t=demo" }
-featured: 4
+featured: 3
 image: cards/khalsen.webp
 alt: The Khalsen website and app
 logo: khalsen.webp

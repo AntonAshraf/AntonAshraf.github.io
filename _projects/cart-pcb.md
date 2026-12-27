@@ -6,7 +6,7 @@ summary: The custom board that runs the smart cart. It plugs onto a Raspberry Pi
 why: "One plug-in board replaces loose wires, so the weight readings are steadier and a cart is quick to repair."
 links:
   - { icon: cart, label: The cart, url: "/projects/ducky-cart/" }
-featured: 3
+featured: 7
 demo: pcb
 image: ../media/cart-pcb.webp
 alt: The assembled dark blue circuit board with white connectors, green terminals and a duck in a shopping cart printed on it

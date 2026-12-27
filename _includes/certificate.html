@@ -1,7 +1,10 @@
 {%- assign c = include.c -%}
-{%- assign d = c.date | append: "-01" -%}
-<a class="cert" href="{% if c.link %}{{ c.link }}{% else %}{{ '/assets/img/certs/' | append: c.image | relative_url }}{% endif %}" target="_blank" rel="noopener" data-cert data-group="{{ c.category }}" data-img="{{ '/assets/img/certs/' | append: c.image | relative_url }}"{% if c.link %} data-link="{{ c.link }}"{% endif %}>
-  <span class="cert-img"><img src="{{ '/assets/img/certs/' | append: c.image | relative_url }}" alt="" loading="lazy" decoding="async"></span>
-  <span class="cert-title">{{ c.title }}</span>
-  <span class="cert-meta">{{ c.issuer }}, {{ d | date: "%b %Y" }}{% if c.note %}<br>{{ c.note }}{% endif %}</span>
-</a>
+{%- assign d = c.date | append: "-01" -%}{%- assign full = '/assets/img/certs/' | append: c.image | relative_url -%}
+<div class="cert{% if include.later %} later{% endif %}" data-group="{{ c.category }}">
+  <a class="cert-open" href="{{ c.link | default: full }}" target="_blank" rel="noopener" data-cert data-img="{{ full }}"{% if c.link %} data-link="{{ c.link }}"{% endif %}{% if c.post %} data-post="{{ c.post }}"{% endif %}>
+    <span class="cert-img"><img src="{% include thumb.html image=c.image %}" alt="" loading="lazy" decoding="async"></span>
+    <span class="cert-title">{{ c.title }}</span>
+    <span class="cert-meta">{{ c.issuer }}, {{ d | date: "%b %Y" }}{% if c.note %}<br>{{ c.note }}{% endif %}</span>
+  </a>
+  {%- if c.post and include.post %}<a class="cert-post" href="{{ c.post }}" target="_blank" rel="noopener">{% include tech-icon.html name="~linkedin" %}LinkedIn post<span class="sr"> about {{ c.title }}</span></a>{% endif %}
+</div>

@@ -13,7 +13,7 @@ body_class: home
     <li><a href="{{ g.link | relative_url }}">{% include tech-icon.html name=key %}<strong>{{ g.value }}</strong><span>{{ g.text }}</span></a></li>
     {%- endfor %}
   </ul>
-  <p class="actions"><a class="btn btn-lg" href="{{ me.resume_pdf | relative_url }}" download>{% include icon.html name="download" %} Download résumé</a><a class="btn btn-line btn-lg" href="{{ me.github }}" target="_blank" rel="noopener">{% include icon.html name="github" %} GitHub</a><a class="btn btn-line btn-lg" href="{{ me.linkedin }}" target="_blank" rel="noopener">{% include icon.html name="linkedin" %} LinkedIn</a><button class="btn btn-line btn-lg" type="button" data-contact-open>{% include icon.html name="mail" %} Contact</button></p>
+  <p class="actions"><a class="btn btn-lg" href="{{ me.resume_pdf | relative_url }}" download>{% include icon.html name="download" %} Download résumé</a><a class="btn btn-line btn-lg" href="{{ me.github }}" target="_blank" rel="noopener">{% include icon.html name="github" %} GitHub</a><a class="btn btn-line btn-lg" href="{{ me.linkedin }}" target="_blank" rel="noopener">{% include icon.html name="linkedin" %} LinkedIn</a></p>
 </div></section>
 
 <section class="wrap section" id="projects">
@@ -31,7 +31,7 @@ body_class: home
         <p class="feature-sum">{{ lead.summary }}</p>
       </div>
       <div>
-        {% include tech-chips.html tech=lead.tech limit=9 %}
+        {% include tech-chips.html tech=lead.tech limit=6 %}
         <p class="actions">{% include project-links.html project=lead %}<a class="btn btn-line" href="{{ lead.url | relative_url }}">How it works</a></p>
         {% include project-more.html project=lead %}
       </div>
@@ -40,7 +40,7 @@ body_class: home
   </article>
 
   <div class="cards">
-    {%- for p in featured offset: 1 %}
+    {%- for p in featured offset: 1 limit: 5 %}
     <article class="card{% if forloop.first %} card-wide{% endif %}">
       <a class="card-media" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true">
         {% include photo.html image=p.image alt="" boxes=p.boxes %}
@@ -50,7 +50,7 @@ body_class: home
         <h3><a class="whole" href="{{ p.url | relative_url }}">{{ p.title }}{% include icon.html name="out" %}</a></h3>
         {%- if p.result %}<p class="pcard-win">{% if p.award %}{% include tech-icon.html name="~trophy" %}{% else %}{% include tech-icon.html name="~check" %}{% endif %}{{ p.result }}</p>{% endif %}
         <p>{{ p.summary }}</p>
-        {% include tech-chips.html tech=p.tech limit=6 %}
+        {% include tech-chips.html tech=p.tech limit=4 %}
         {%- capture go %}{% include project-links.html project=p %}{% endcapture %}{% assign go = go | strip %}{% if go != "" %}<p class="actions">{{ go }}</p>{% endif %}
         {% include project-more.html project=p %}
         {%- if p.caption %}<p class="note">{{ p.caption }}</p>{% endif %}
@@ -66,24 +66,23 @@ body_class: home
     <div>
       <h2>Competition results</h2>
       <ol class="board">
-        {%- for a in site.data.awards %}{% if a.home == false %}{% continue %}{% endif %}
+        {%- assign top = site.data.awards | where_exp: "a", "a.home != false" %}
+        {%- for a in top limit: 6 %}
         <li data-see>
           <span class="rank">{{ a.rank }}</span>
           <div>
-            <h3>{% include award-title.html a=a %} <span class="year">{{ a.year }}</span></h3>
+            <h3>{% include award-title.html a=a %} <span class="year">{{ a.when }}</span></h3>
             <p>{{ a.detail }}</p>
-            {% include award-links.html a=a %}
           </div>
         </li>
         {%- endfor %}
       </ol>
-      <p class="more"><a class="btn btn-line" href="{{ '/competitions/' | relative_url }}">All {{ site.data.awards.size }} competitions</a></p>
+      <p class="more"><a class="btn btn-line" href="{{ '/competitions/' | relative_url }}">All competitions, posts and certificates</a></p>
     </div>
     <div class="results-photos">
       <figure><a href="{{ '/competitions/' | relative_url }}">{% include photo.html image="../media/arab-winner.webp" alt="Ducky Cart named first place winner of the 2025 Arab IoT and AI Challenge, on stage in Dubai" %}</a><figcaption>Arab IoT &amp; AI Challenge, first place, 2025</figcaption></figure>
-      <figure><a href="{{ '/competitions/' | relative_url }}">{% include photo.html image="../media/egypt-winner.webp" alt="The team on stage at the Egypt IoT and AI Challenge finals with the first place check" %}</a><figcaption>Egypt IoT &amp; AI Challenge, first place, 2025</figcaption></figure>
       <figure><a href="https://youtu.be/5Nz7k-L29yA?t=744" target="_blank" rel="noopener">{% include photo.html image="../media/tv-interview.webp" alt="The Ducky Cart interview on Al-Hayat TV. Opens the video" %}</a><figcaption>Interview on Al-Hayat TV, 2025</figcaption></figure>
-      <figure><a href="{{ '/competitions/' | relative_url }}">{% include photo.html image="../media/hack24.webp" alt="The Hack24 finalists on stage with the second place check" %}</a><figcaption>Hack24, second place, 2024</figcaption></figure>
+      <figure><a href="{{ '/projects/vr-autism-therapy/' | relative_url }}">{% include photo.html image="../media/naid-team.webp" alt="The VR team with their certificates in front of the NAID academy" %}</a><figcaption>NAID Mixed Reality, first place, 2024</figcaption></figure>
     </div>
   </div>
 </section>
@@ -112,6 +111,7 @@ body_class: home
           <p>{% if x.url %}<a href="{{ x.url | relative_url }}">{{ x.org }}</a>{% else %}{{ x.org }}{% endif %}{% if x.app %}<br><a class="app-get" href="{{ x.app }}" target="_blank" rel="noopener">Get the app</a>{% endif %}</p>
         </div>
         <ul>{% for b in x.points %}<li>{{ b }}</li>{% endfor %}</ul>
+        {% include award-links.html a=x name=x.org %}
       </div>
     </li>
     {%- endfor %}

@@ -78,6 +78,7 @@
 "LM35 sensor": i-thermometer-half
 "Pygame": i-controller
 "rovlib": i-camera-video
+"Gaussian Splatting": i-box-seam
 "AprilTags": i-qr-code
 "Load cells": i-speedometer2
 "pyzbar": i-upc-scan

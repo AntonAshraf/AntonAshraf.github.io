@@ -21,11 +21,16 @@
 <meta name="theme-color" content="#0b3a46">
 <link rel="icon" href="{{ '/assets/img/icon.svg' | relative_url }}" type="image/svg+xml">
 <link rel="preload" href="{{ '/assets/fonts/archivo.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+<style>{% include site.css %}</style>
 <script>document.documentElement.classList.add('js')</script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}}]},"eagerness":"moderate"}]}</script>
 {%- if site.google_analytics and jekyll.environment == 'production' %}
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ site.google_analytics }}')</script>
+<script>
+/* Analytics waits until the page is ready, or until the visitor does something */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ site.google_analytics }}');
+{let done;const go=()=>{if(done)return;done=1;const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}';document.head.append(s)};
+addEventListener('load',()=>setTimeout(go,2000));for(const e of['pointerdown','keydown','scroll'])addEventListener(e,go,{once:true,passive:true})}
+</script>
 {%- endif %}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":{{ me.name | jsonify }},"jobTitle":{{ me.role | jsonify }},"url":{{ site.url | jsonify }},"image":{{ '/assets/img/anton.webp' | absolute_url | jsonify }},"email":{{ me.email | jsonify }},"sameAs":[{{ me.linkedin | jsonify }},{{ me.github | jsonify }}],"address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"alumniOf":[{% for s in me.education %}{"@type":"CollegeOrUniversity","name":{{ s.school | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}

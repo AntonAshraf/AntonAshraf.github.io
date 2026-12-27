@@ -10,14 +10,15 @@ permalink: /projects/
 {%- assign demos = list | where_exp: "p", "p.demo" -%}
 <section class="field title-band"><div class="wrap">
   <h1>Projects</h1>
-  <p class="lead">Strongest first. {{ demos.size }} of the {{ list.size }} have a live demo, and each page says what the project does, what I built and which technologies it uses.</p>
+  <p class="lead">Strongest first. {{ demos.size }} of them have a demo you can try here.</p>
 </div></section>
 <section class="wrap section-tight">
   {%- assign groups = list | map: "type" | uniq -%}
   {% include filters.html groups=groups total=list.size noun="projects" demos=true search=true %}
-  <ul class="pcards" data-list>
-    {%- for p in list %}{% if forloop.index < 4 %}{% include project-card.html p=p eager=true %}{% else %}{% include project-card.html p=p %}{% endif %}{% endfor %}
+  <ul class="pcards" data-list data-first>
+    {%- for p in list %}{% assign n = forloop.index %}{% include project-card.html p=p n=n %}{% endfor %}
   </ul>
+  <p class="more show-all"><button class="btn btn-lg" type="button" data-show-all>Show all {{ list.size }} projects</button></p>
   <p class="none" data-none hidden>Nothing matches. Try another word, or pick All.</p>
   <p class="more"><a class="btn btn-line" href="https://github.com/AntonAshraf/University-Projects" target="_blank" rel="noopener">{% include icon.html name="github" %} Full university archive</a></p>
 </section>
