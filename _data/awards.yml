@@ -2,7 +2,7 @@
 # also show on the home page and in the resume's text version.
 # A competition entered more than once is one entry, with a line per year under `editions`.
 #
-# - rank: 1st                    # the best result, or "Took part"
+# - rank: 1st                    # the best result, or "Took part" or "Mentor"
 #   prize: true                  # optional, for a place or an award
 #   title: Competition name
 #   when: 2026                   # or 2022 – 2025
@@ -24,7 +24,7 @@
   title: Arab and Egypt IoT & AI Challenge
   when: 2025
   type: Innovation
-  detail: With Ducky Cart, in the graduation projects track. Shown at GITEX in Dubai and on Al-Hayat TV.
+  detail: With Ducky Cart, in the graduation projects track. Shown at GITEX in Dubai. I presented it as a guest on Al-Hayat TV.
   project: ducky-cart
   repo: https://github.com/Smart-Cart-System
   image: arab-winner.webp
@@ -171,30 +171,36 @@
       links:
         - { icon: linkedin, label: Certificate post, url: "https://www.linkedin.com/posts/anton-ashraf_just-a-new-good-experience-with-ieeextreme-activity-7017156471964491776-SV4N" }
 
-- rank: 13th
+- rank: 7th
   title: ECPC and ICPC AAST
-  when: 2021 – 2024
+  when: 2020 – 2024
   type: Programming
-  detail: Egypt's collegiate programming contest and the Arab Academy's own round, both part of ICPC.
+  detail: Five seasons of ICPC contests and three times in the national contest. Best result, 7th in a 2022 qualification round.
   image: ecpc-2024.webp
   alt: The three team members at their desk during the ECPC 2024 contest
+  links:
+    - { icon: globe, label: ICPC profile, url: "https://icpc.global/ICPCID/9W2122MI1UEH" }
   editions:
     - name: 2024
-      result: Qualified for the national contest
+      result: National contest
       post: https://www.linkedin.com/posts/anton-ashraf_competitiveprogramming-ecpc2024-aast-activity-7225753151071522817-gJ-8
+    - name: 2023
+      result: Qualification round
     - name: 2022
-      result: Took part in the national contest
+      result: 7th in qualification, then the national contest
       post: https://www.linkedin.com/posts/anton-ashraf_ecpc2022-competitiveprogramming-activity-6969653665506709504-X6yE
     - name: 2021
-      result: 13th in the ICPC AAST contest
+      result: 13th in the ICPC AAST contest, and the national contest
       certificate: "13th place, ICPC AAST contest"
+    - name: 2020
+      result: AAST contest
 
-- rank: Took part
+- rank: Mentor
   home: false
   title: Firefighting Boat Competition
   when: 2022
   type: Robotics
-  detail: Egypt's first firefighting boat robotics competition, hosted by IEEE E-JUST. I helped prepare the IEEE AAST Cairo team as head of embedded and electronics.
+  detail: Egypt's first firefighting boat robotics competition, hosted by IEEE E-JUST. I mentored the IEEE AAST Cairo team as head of embedded and electronics.
   post: https://www.linkedin.com/posts/anton-ashraf_im-delighted-to-share-with-you-that-i-participated-activity-7013807647346835458-NpRN
   image: fireboat-2022.webp
   alt: The IEEE AAST Cairo team at the Firefighting Boat Competition

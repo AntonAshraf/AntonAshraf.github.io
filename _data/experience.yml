@@ -58,7 +58,7 @@
   dates: 2022 – 2023
   points:
     - Led 24 engineers across embedded systems, electronics and software.
-    - Prepared teams for IEEE competitions including Micromouse and Firefighting Boat.
+    - Mentored teams for IEEE competitions including Micromouse and Firefighting Boat.
     - Taught three Python workshops for high school students in the TryEngineering program.
 
 - role: Coach and contestant
@@ -68,6 +68,8 @@
   dates: 2020 – 2024
   post: https://www.linkedin.com/posts/anton-ashraf_programming-content-coaching-activity-7071445392210468865-H5yc
   certificate: ACPC Trainer
+  links:
+    - { icon: globe, label: ICPC profile, url: "https://icpc.global/ICPCID/9W2122MI1UEH" }
   points:
-    - Competed from first year, reached the national contest in 2022 and 2024, and solved more than 300 Codeforces problems in C++.
+    - Competed in five seasons, reached the national contest three times, and solved more than 300 Codeforces problems in C++.
     - Taught C++ problem solving to more than 50 students, and mentored more than 15 through contest preparation.
