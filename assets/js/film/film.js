@@ -64,7 +64,7 @@ export function start(root) {
   const stageEl = root.querySelector('.film-stage'), canvas = root.querySelector('canvas');
   const sky = root.querySelector('.film-sky'), sun = root.querySelector('.film-sun'), white = root.querySelector('.film-white'), shade = root.querySelector('.film-shade');
   const title = root.querySelector('.film-title'), acts = [...root.querySelectorAll('.act')];
-  const box = root.querySelector('.film-box'), tag = box.querySelector('b'), bar = root.querySelector('.film-bar');
+  const box = root.querySelector('.film-box'), tag = box.querySelector('b');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const dark = matchMedia('(prefers-color-scheme: dark)').matches;
 
@@ -268,7 +268,6 @@ export function start(root) {
     document.documentElement.classList.toggle('film-store', p > .725); shade.style.opacity = 1 - ramp(.33, .42, p); stageEl.classList.toggle('away', p > .075);
     const seen = p < .325 && intro > .55 ? [plane, 'fixed-wing UAV'] : p > .525 && p < .7 ? [bot, 'underwater robot'] : p > .85 ? [trolley.userData.items[3].m, 'rubber duck'] : p > .785 ? [trolley, 'smart cart'] : null;
     frame(...(seen || [null, '']), !!seen, dt);
-    if (bar) bar.style.transform = `scaleX(${p})`;
   }
   trolley.userData.items[3].m.userData.box = new T.Box3(V(-.4, -.1, -.5), V(.4, .7, .5));
 

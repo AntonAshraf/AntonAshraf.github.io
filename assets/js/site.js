@@ -9,6 +9,15 @@ if (parts.length) {
   addEventListener('scroll', mark, { passive: true }); mark();
 }
 
+// The line at the top fills up on the way down the page
+const line = $('[data-progress] i');
+if (line) {
+  let due = 0;
+  const fill = () => { due = 0; const way = document.documentElement.scrollHeight - innerHeight; line.style.transform = `scaleX(${way > 0 ? Math.min(1, Math.max(0, scrollY / way)) : 0})`; };
+  const soon = () => { due ||= requestAnimationFrame(fill); };
+  addEventListener('scroll', soon, { passive: true }); new ResizeObserver(soon).observe(document.body);
+}
+
 // Project pages: once the main buttons scroll away, their links stay on screen in a bar
 const pbar = $('[data-pbar]');
 if (pbar) {
